@@ -8,6 +8,7 @@ use core::fmt::Debug;
 
 use crate::{
     elem::{One, Zero},
+    fns::SignFns,
     ops::{AddGroupOps, FieldOps, RingOps},
 };
 
@@ -29,8 +30,8 @@ impl<T: Ord + FieldOpsIds> TofieldOpsIds for T {}
 /// Having field operations alone doesn't imply being a field -- it may as well
 /// be a meadow or skewfield, or something else entirely. This is why there's
 /// "bundle" in this trait's name.
-pub trait TofieldKit: Sensible + TofieldOpsIds {}
-impl<T: Sensible + TofieldOpsIds> TofieldKit for T {}
+pub trait TofieldKit: Sensible + SignFns + TofieldOpsIds {}
+impl<T: Sensible + SignFns + TofieldOpsIds> TofieldKit for T {}
 
 /// Has partial order, has field operations and identity elements.
 ///
@@ -83,8 +84,8 @@ impl<T: Ord + RingOpsIds> ToringOpsIds for T {}
 /// Having ring operations alone doesn't imply being a ring -- it may as well
 /// be a near-ring, semiring, hemiring, or something else entirely. This is why
 /// there's "bundle" in this trait's name.
-pub trait ToringKit: Sensible + ToringOpsIds {}
-impl<T: Sensible + ToringOpsIds> ToringKit for T {}
+pub trait ToringKit: Sensible + SignFns + ToringOpsIds {}
+impl<T: Sensible + SignFns + ToringOpsIds> ToringKit for T {}
 
 /// Has partial order, has ring operations and identity elements.
 ///

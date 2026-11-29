@@ -73,7 +73,7 @@ impl<T: Sub<Output = T> + Mul<Output = T>> Vector2<T> {
     }
 }
 
-impl<T: Sub<Output = T> + Mul<Output = T> + Clone> Vector2<T> {
+impl<T: Clone + Sub<Output = T> + Mul<Output = T>> Vector2<T> {
     /// Perp dot product of the vectors `v1 - v0` and `v2 - v0`.
     ///
     /// `tpdp` stands for "Ternary Perp Dot Product".
