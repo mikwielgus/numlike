@@ -66,8 +66,10 @@ impl<B: Cbrt> Object<B> {
 
 /// Returns the square root of a number.
 ///
-/// Returns `None` if the result is not finite (including when `self` is a
-/// negative number other than `-0.0`).
+/// For floats, this returns `None` if the result is not finite (including when
+/// `self` is a negative number other than `-0.0`).
+///
+/// For ints, this is the same as `isqrt` and panics if `self` is negative.
 pub trait CheckedSqrt {
     /// The resulting type after evaluating the function.
     type Output;
@@ -88,8 +90,10 @@ impl<B: CheckedSqrt> CheckedSqrt for Object<B> {
 impl<B: CheckedSqrt> Object<B> {
     /// Returns the square root of a number.
     ///
-    /// Returns `None` if the result is not finite (including when `self` is a
-    /// negative number other than `-0.0`).
+    /// For floats, this returns `None` if the result is not finite (including when
+    /// `self` is a negative number other than `-0.0`).
+    ///
+    /// For ints, this is the same as `isqrt` and panics if `self` is negative.
     #[inline(always)]
     pub fn checked_sqrt(self) -> Option<Object<<B as CheckedSqrt>::Output>> {
         <B as CheckedSqrt>::checked_sqrt(self.0).map(Object)
@@ -389,6 +393,19 @@ impl_root_traits_for_float!(
     f64_negative_tests
 );
 
+macro_rules! impl_sqrt_trait_for_int {
+    ($ty:ty) => {
+        impl Sqrt for $ty {
+            type Output = $ty;
+
+            #[inline]
+            fn sqrt(self) -> Self::Output {
+                <$ty>::isqrt(self)
+            }
+        }
+    };
+}
+
 macro_rules! impl_isqrt_trait_for_int {
     ($ty:ty) => {
         impl Isqrt for $ty {
@@ -402,6 +419,19 @@ macro_rules! impl_isqrt_trait_for_int {
     };
 }
 
+macro_rules! impl_checked_sqrt_trait_for_signed_int {
+    ($ty:ty) => {
+        impl CheckedSqrt for $ty {
+            type Output = $ty;
+
+            #[inline]
+            fn checked_sqrt(self) -> Option<Self::Output> {
+                <$ty>::checked_isqrt(self)
+            }
+        }
+    };
+}
+
 macro_rules! impl_checked_isqrt_trait_for_signed_int {
     ($ty:ty) => {
         impl CheckedIsqrt for $ty {
@@ -410,6 +440,19 @@ macro_rules! impl_checked_isqrt_trait_for_signed_int {
             #[inline]
             fn checked_isqrt(self) -> Option<Self::Output> {
                 <$ty>::checked_isqrt(self)
+            }
+        }
+    };
+}
+
+macro_rules! impl_checked_sqrt_trait_for_unsigned_int {
+    ($ty:ty) => {
+        impl CheckedSqrt for $ty {
+            type Output = $ty;
+
+            #[inline]
+            fn checked_sqrt(self) -> Option<Self::Output> {
+                Some(<$ty>::isqrt(self))
             }
         }
     };
@@ -430,7 +473,9 @@ macro_rules! impl_checked_isqrt_trait_for_unsigned_int {
 
 macro_rules! impl_isqrt_traits_for_signed_int {
     ($ty:ty, $nonnegative_tests_mod:ident, $negative_tests_mod:ident) => {
+        impl_sqrt_trait_for_int!($ty);
         impl_isqrt_trait_for_int!($ty);
+        impl_checked_sqrt_trait_for_signed_int!($ty);
         impl_checked_isqrt_trait_for_signed_int!($ty);
 
         test_isqrt_traits_nonnegative!($ty, $nonnegative_tests_mod);
@@ -440,7 +485,9 @@ macro_rules! impl_isqrt_traits_for_signed_int {
 
 macro_rules! impl_isqrt_traits_for_unsigned_int {
     ($ty:ty, $tests_mod:ident) => {
+        impl_sqrt_trait_for_int!($ty);
         impl_isqrt_trait_for_int!($ty);
+        impl_checked_sqrt_trait_for_unsigned_int!($ty);
         impl_checked_isqrt_trait_for_unsigned_int!($ty);
 
         test_isqrt_traits_nonnegative!($ty, $tests_mod);
@@ -521,5 +568,4 @@ macro_rules! test_isqrt_traits_negative {
 }
 
 for_signed_ints!(impl_isqrt_traits_for_signed_int);
-
 for_unsigned_ints!(impl_isqrt_traits_for_unsigned_int);
