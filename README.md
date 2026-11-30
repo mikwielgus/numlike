@@ -48,7 +48,7 @@ decisions in the venerable `num-traits` crate.
   [`.to_ne_bytes()`](https://docs.rs/num-traits/latest/num_traits/ops/bytes/trait.ToBytes.html#method.to_ne_bytes),
   [`.from_be_bytes()`](https://docs.rs/num-traits/latest/num_traits/ops/bytes/trait.FromBytes.html#tymethod.from_be_bytes)
   (and many more) all take in `&self` instead of `self`. This forces the
-  implementors to needlessly clone the value each time any of these operations
+  implementors to often needlessly clone the value when any of these operations
   is performed, which degrades performance for arbitrary-precision numbers of
   non-trivial size.
     - `numlike` does not have this problem -- its trait functions always accept

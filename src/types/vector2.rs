@@ -49,6 +49,14 @@ impl<T> Vector2<T> {
     }
 }
 
+impl<T: Add<Output = T> + Clone + Mul<Output = T>> Vector2<T> {
+    /// Returns the squared magnitude of the vector.
+    #[inline]
+    pub fn sqr_mag(self) -> T {
+        self.x.clone() * self.x + self.y.clone() * self.y
+    }
+}
+
 impl<T: Add<Output = T> + Mul<Output = T>> Vector2<T> {
     /// Returns the dot product of two 2D vectors.
     ///
