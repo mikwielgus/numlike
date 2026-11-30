@@ -60,10 +60,10 @@ impl<T: Add<Output = T> + Clone + Mul<Output = T>> Vector2<T> {
     }
 }
 
-impl<T: Add<Output = T> + Clone + Mul<Output = T> + Sqrt<Output = T>> Vector2<T> {
+impl<T: Add<Output = T> + Clone + Mul<Output = T> + Sqrt> Vector2<T> {
     /// Returns the magnitude (i.e., the L2 norm) of the vector.
     #[inline]
-    pub fn mag(self) -> T {
+    pub fn mag(self) -> <T as Sqrt>::Output {
         (self.x.clone() * self.x + self.y.clone() * self.y).sqrt()
     }
 }
