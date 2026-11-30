@@ -6,7 +6,10 @@
 
 use core::ops::{Add, AddAssign, Div, DivAssign, Mul, MulAssign, Neg, Sub, SubAssign};
 
-use crate::ops::{CheckedAdd, CheckedDiv, CheckedNeg, CheckedSub, NegAssign};
+use crate::{
+    fns::Sqrt,
+    ops::{CheckedAdd, CheckedDiv, CheckedNeg, CheckedSub, NegAssign},
+};
 
 /// A two-dimensional vector, with arbitrary numeric type as field.
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
@@ -54,6 +57,14 @@ impl<T: Add<Output = T> + Clone + Mul<Output = T>> Vector2<T> {
     #[inline]
     pub fn sqr_mag(self) -> T {
         self.x.clone() * self.x + self.y.clone() * self.y
+    }
+}
+
+impl<T: Add<Output = T> + Clone + Mul<Output = T> + Sqrt<Output = T>> Vector2<T> {
+    /// Returns the magnitude (i.e., the L2 norm) of the vector.
+    #[inline]
+    pub fn mag(self) -> T {
+        (self.x.clone() * self.x + self.y.clone() * self.y).sqrt()
     }
 }
 
