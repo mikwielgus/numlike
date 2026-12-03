@@ -180,5 +180,13 @@ pub trait AddGroupOpsSensible: Sensible + AddGroupOps {}
 impl<T: Sensible + AddGroupOps> AddGroupOpsSensible for T {}
 
 /// Has addition and common sensible num traits.
-pub trait AddMagmaKit: Sensible + Add<Output = Self> {}
-impl<T: Sensible + Add<Output = Self>> AddMagmaKit for T {}
+pub trait AddMagmaKit: Sensible + Add<Output = Self> + Sized {}
+impl<T: Sensible + Add<Output = Self> + Sized> AddMagmaKit for T {}
+
+/// Has total order and addition, has common sensible num traits.
+pub trait AddTomagmaKit: Sensible + Ord + Add<Output = Self> + Sized {}
+impl<T: Sensible + Ord + Add<Output = Self> + Sized> AddTomagmaKit for T {}
+
+/// Has partial order and addition, has common sensible num traits.
+pub trait AddPomagmaKit: Sensible + PartialOrd + Add<Output = Self> + Sized {}
+impl<T: Sensible + PartialOrd + Add<Output = Self> + Sized> AddPomagmaKit for T {}
