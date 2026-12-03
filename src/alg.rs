@@ -4,7 +4,7 @@
 
 //! Trait bundles for common algebraic structures.
 
-use core::fmt::Debug;
+use core::{fmt::Debug, ops::Add};
 
 use crate::{
     elem::{One, Zero},
@@ -66,7 +66,8 @@ impl<T: Zero + One + FieldOps + Sized> FieldOpsIds for T {}
 pub trait FieldKit: Sensible + FieldOpsIds {}
 impl<T: Sensible + TofieldOpsIds> FieldKit for T {}
 
-/// Kit of field operations and identity elements and common sensible num traits.
+/// Bundle trait of field operations and identity elements and common sensible
+/// num traits.
 pub trait FieldOpsSensible: Sensible + FieldOps {}
 impl<T: Sensible + FieldOps> FieldOpsSensible for T {}
 
@@ -120,7 +121,7 @@ impl<T: Zero + One + RingOps + Sized> RingOpsIds for T {}
 pub trait RingKit: Sensible + RingOpsIds {}
 impl<T: Sensible + RingOpsIds> RingKit for T {}
 
-/// Kit of ring operations and common sensible num traits.
+/// Bundle trait of ring operations and common sensible num traits.
 pub trait RingOpsSensible: Sensible + RingOps {}
 impl<T: Sensible + RingOps> RingOpsSensible for T {}
 
@@ -174,6 +175,10 @@ impl<T: Zero + AddGroupOps + Sized> AddGroupOpsIds for T {}
 pub trait AddGroupKit: Sensible + AddGroupOpsIds {}
 impl<T: Sensible + AddGroupOpsIds> AddGroupKit for T {}
 
-/// Kit of additive group operations and common sensible num traits.
+/// Bundle trait of additive group operations and common sensible num traits.
 pub trait AddGroupOpsSensible: Sensible + AddGroupOps {}
 impl<T: Sensible + AddGroupOps> AddGroupOpsSensible for T {}
+
+/// Has addition and common sensible num traits.
+pub trait AddMagmaKit: Sensible + Add<Output = Self> {}
+impl<T: Sensible + Add<Output = Self>> AddMagmaKit for T {}
