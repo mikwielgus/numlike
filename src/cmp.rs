@@ -105,56 +105,49 @@ macro_rules! test_cmp0_trait_negative {
     };
 }
 
-/// Trait for partial equality, identical to [`PartialEq`], except that `NaN` is
-/// treated as equal to itself, in contradiction to the IEEE 754 floating point
-/// number standard.
+/// Bundle trait for the two NaN-fix orders: NaN-min order and NaN-max order.
+pub trait NanfixOrd<Rhs: ?Sized = Self>: NanminOrd<Rhs> + NanmaxOrd<Rhs> {}
+impl<Rhs, T: NanminOrd<Rhs> + NanmaxOrd<Rhs>> NanfixOrd<Rhs> for T {}
+
+/// Bundle trait for the two NaN-fix partial orders: NaN-min partial order and
+/// NaN-max partial order.
+pub trait NanfixPartialOrd<Rhs: ?Sized = Self>:
+    NanminPartialOrd<Rhs> + NanmaxPartialOrd<Rhs>
+{
+}
+impl<Rhs, T: NanminPartialOrd<Rhs> + NanmaxPartialOrd<Rhs>> NanfixPartialOrd<Rhs> for T {}
+
+/// Trait for total order where NaNs are fixed to be the smallest element in the
+/// set, smaller even than the negative infinity.
 ///
-/// NaN-fix equality is virtually always total, so you probably want to also
-/// implement [`NanfixEq`].
-pub trait NanfixPartialEq<Rhs: ?Sized = Self> {
-    /// Test whether self and the other value are equal, treating NaN as equal
-    /// to itself.
-    fn nanfix_eq(&self, other: &Rhs) -> bool;
+/// NaN-min order is virtually always total. The distinction between
+/// [`NanminPartialOrd`] and [`NanminOrd`] primarily exists to mirror Rust
+/// standard library's [`PartialOrd`] and [`Ord`].
+pub trait NanminOrd<Rhs: ?Sized = Self>: NanfixEq + NanminPartialOrd {
+    /// This method returns an (NaN-min) `Ordering` between `self` and `other`.
+    ///
+    /// By convention, `self.nanmin_cmp(&other)` returns the ordering matching
+    /// the expression `self <operator> other` if true.
+    fn nanmin_cmp(&self, other: &Rhs) -> Ordering;
+}
 
-    /// Test whether self and the other value not equal, treating NaN as equal
-    /// to itself.
-    #[inline]
-    fn nanfix_ne(&self, other: &Rhs) -> bool {
-        !self.nanfix_eq(other)
+impl<B: NanminOrd> NanminOrd for Object<B> {
+    #[inline(always)]
+    fn nanmin_cmp(&self, other: &Self) -> Ordering {
+        <B as NanminOrd>::nanmin_cmp(&self.0, &other.0)
     }
 }
 
-impl<B: NanfixPartialEq> NanfixPartialEq for Object<B> {
+impl<B: NanminOrd> Object<B> {
+    /// This method returns an (NaN-min) `Ordering` between `self` and `other`.
+    ///
+    /// By convention, `self.nanmin_cmp(&other)` returns the ordering matching
+    /// the expression `self <operator> other` if true.
     #[inline(always)]
-    fn nanfix_eq(&self, other: &Self) -> bool {
-        <B as NanfixPartialEq>::nanfix_eq(&self.0, &other.0)
+    pub fn nanmin_cmp(&self, other: &Self) -> Ordering {
+        <B as NanminOrd>::nanmin_cmp(&self.0, &other.0)
     }
 }
-
-impl<B: NanfixPartialEq> Object<B> {
-    /// Test whether self and the other value are equal, treating NaN as equal
-    /// to itself.
-    #[inline(always)]
-    pub fn nanfix_eq(&self, other: &Self) -> bool {
-        <B as NanfixPartialEq>::nanfix_eq(&self.0, &other.0)
-    }
-
-    /// Test whether self and the other value not equal, treating NaN as equal
-    /// to itself.
-    #[inline(always)]
-    pub fn nanfix_ne(&self, other: &Self) -> bool {
-        <B as NanfixPartialEq>::nanfix_ne(&self.0, &other.0)
-    }
-}
-
-/// Trait to be implemented if [`NanfixPartialEq`] is a total equality
-/// (virtually always it is).
-///
-/// The distinction between [`NanfixPartialEq`] and [`NanfixEq`] primarily
-/// exists to mirror Rust standard library's [`PartialEq`] and [`Eq`].
-pub trait NanfixEq<Rhs: ?Sized = Self>: NanfixPartialEq {}
-
-impl<B: NanfixEq> NanfixEq for Object<B> {}
 
 /// Trait for partial order where NaNs are fixed to be the smallest element in
 /// the set, smaller even than the negative infinity.
@@ -231,35 +224,35 @@ impl<B: NanminPartialOrd> Object<B> {
     }
 }
 
-/// Trait for total order where NaNs are fixed to be the smallest element in the
-/// set, smaller even than the negative infinity.
+/// Trait for total order where NaNs are fixed to be the greatest element in the
+/// set, greater even than the positive infinity.
 ///
-/// NaN-min order is virtually always total. The distinction between
-/// [`NanminPartialOrd`] and [`NanminOrd`] primarily exists to mirror Rust
+/// NaN-max order is virtually always total. The distinction between
+/// [`NanmaxPartialOrd`] and [`NanmaxOrd`] primarily exists to mirror Rust
 /// standard library's [`PartialOrd`] and [`Ord`].
-pub trait NanminOrd<Rhs: ?Sized = Self>: NanfixEq + NanminPartialOrd {
-    /// This method returns an (NaN-min) `Ordering` between `self` and `other`.
+pub trait NanmaxOrd<Rhs: ?Sized = Self>: NanfixEq + NanmaxPartialOrd {
+    /// This method returns an (NaN-max) `Ordering` between `self` and `other`.
     ///
-    /// By convention, `self.nanmin_cmp(&other)` returns the ordering matching
+    /// By convention, `self.nanmax_cmp(&other)` returns the ordering matching
     /// the expression `self <operator> other` if true.
-    fn nanmin_cmp(&self, other: &Rhs) -> Ordering;
+    fn nanmax_cmp(&self, other: &Rhs) -> Ordering;
 }
 
-impl<B: NanminOrd> NanminOrd for Object<B> {
+impl<B: NanmaxOrd> NanmaxOrd for Object<B> {
     #[inline(always)]
-    fn nanmin_cmp(&self, other: &Self) -> Ordering {
-        <B as NanminOrd>::nanmin_cmp(&self.0, &other.0)
+    fn nanmax_cmp(&self, other: &Self) -> Ordering {
+        <B as NanmaxOrd>::nanmax_cmp(&self.0, &other.0)
     }
 }
 
-impl<B: NanminOrd> Object<B> {
-    /// This method returns an (NaN-min) `Ordering` between `self` and `other`.
+impl<B: NanmaxOrd> Object<B> {
+    /// This method returns an (NaN-max) `Ordering` between `self` and `other`.
     ///
-    /// By convention, `self.nanmin_cmp(&other)` returns the ordering matching
+    /// By convention, `self.nanmax_cmp(&other)` returns the ordering matching
     /// the expression `self <operator> other` if true.
     #[inline(always)]
-    pub fn nanmin_cmp(&self, other: &Self) -> Ordering {
-        <B as NanminOrd>::nanmin_cmp(&self.0, &other.0)
+    pub fn nanmax_cmp(&self, other: &Self) -> Ordering {
+        <B as NanmaxOrd>::nanmax_cmp(&self.0, &other.0)
     }
 }
 
@@ -338,166 +331,56 @@ impl<B: NanmaxPartialOrd> Object<B> {
     }
 }
 
-/// Trait for total order where NaNs are fixed to be the greatest element in the
-/// set, greater even than the positive infinity.
+/// Trait for partial equality, identical to [`PartialEq`], except that `NaN` is
+/// treated as equal to itself, in contradiction to the IEEE 754 floating point
+/// number standard.
 ///
-/// NaN-max order is virtually always total. The distinction between
-/// [`NanmaxPartialOrd`] and [`NanmaxOrd`] primarily exists to mirror Rust
-/// standard library's [`PartialOrd`] and [`Ord`].
-pub trait NanmaxOrd<Rhs: ?Sized = Self>: NanfixEq + NanmaxPartialOrd {
-    /// This method returns an (NaN-max) `Ordering` between `self` and `other`.
-    ///
-    /// By convention, `self.nanmax_cmp(&other)` returns the ordering matching
-    /// the expression `self <operator> other` if true.
-    fn nanmax_cmp(&self, other: &Rhs) -> Ordering;
-}
+/// NaN-fix equality is virtually always total, so you probably want to also
+/// implement [`NanfixEq`].
+pub trait NanfixPartialEq<Rhs: ?Sized = Self> {
+    /// Test whether self and the other value are equal, treating NaN as equal
+    /// to itself.
+    fn nanfix_eq(&self, other: &Rhs) -> bool;
 
-impl<B: NanmaxOrd> NanmaxOrd for Object<B> {
-    #[inline(always)]
-    fn nanmax_cmp(&self, other: &Self) -> Ordering {
-        <B as NanmaxOrd>::nanmax_cmp(&self.0, &other.0)
+    /// Test whether self and the other value not equal, treating NaN as equal
+    /// to itself.
+    #[inline]
+    fn nanfix_ne(&self, other: &Rhs) -> bool {
+        !self.nanfix_eq(other)
     }
 }
 
-impl<B: NanmaxOrd> Object<B> {
-    /// This method returns an (NaN-max) `Ordering` between `self` and `other`.
-    ///
-    /// By convention, `self.nanmax_cmp(&other)` returns the ordering matching
-    /// the expression `self <operator> other` if true.
+impl<B: NanfixPartialEq> NanfixPartialEq for Object<B> {
     #[inline(always)]
-    pub fn nanmax_cmp(&self, other: &Self) -> Ordering {
-        <B as NanmaxOrd>::nanmax_cmp(&self.0, &other.0)
+    fn nanfix_eq(&self, other: &Self) -> bool {
+        <B as NanfixPartialEq>::nanfix_eq(&self.0, &other.0)
     }
 }
 
-macro_rules! impl_nanfix_eq_traits_for_ord {
-    ($ty:ty) => {
-        impl NanfixPartialEq<$ty> for $ty {
-            #[inline]
-            fn nanfix_eq(&self, other: &$ty) -> bool {
-                PartialEq::eq(self, other)
-            }
-        }
+impl<B: NanfixPartialEq> Object<B> {
+    /// Test whether self and the other value are equal, treating NaN as equal
+    /// to itself.
+    #[inline(always)]
+    pub fn nanfix_eq(&self, other: &Self) -> bool {
+        <B as NanfixPartialEq>::nanfix_eq(&self.0, &other.0)
+    }
 
-        impl NanfixEq<$ty> for $ty {}
-    };
-    ($ty:ty, $nonnegative_tests_mod:ident) => {
-        impl_nanfix_eq_traits_for_ord!($ty);
-
-        test_nanfix_eq_traits_nonnegative!($ty, $nonnegative_tests_mod);
-    };
-    ($ty:ty, $nonnegative_tests_mod:ident, $negative_tests_mod:ident) => {
-        impl_nanfix_eq_traits_for_ord!($ty, $nonnegative_tests_mod);
-
-        test_nanfix_eq_traits_negative!($ty, $negative_tests_mod);
-    };
+    /// Test whether self and the other value not equal, treating NaN as equal
+    /// to itself.
+    #[inline(always)]
+    pub fn nanfix_ne(&self, other: &Self) -> bool {
+        <B as NanfixPartialEq>::nanfix_ne(&self.0, &other.0)
+    }
 }
 
-macro_rules! test_nanfix_eq_traits_nonnegative {
-    ($ty:ty, $tests_mod:ident) => {
-        #[cfg(test)]
-        mod $tests_mod {
-            use crate::cmp::*;
-            use crate::elem::*;
-            use crate::types::Object;
+/// Trait to be implemented if [`NanfixPartialEq`] is a total equality
+/// (virtually always it is).
+///
+/// The distinction between [`NanfixPartialEq`] and [`NanfixEq`] primarily
+/// exists to mirror Rust standard library's [`PartialEq`] and [`Eq`].
+pub trait NanfixEq<Rhs: ?Sized = Self>: NanfixPartialEq {}
 
-            #[test]
-            fn test_nanfix_eq() {
-                let zero = <$ty as AssocConstZero>::ZERO;
-                let one = <$ty as AssocConstOne>::ONE;
-                let two = one + one;
-                let four = two + two;
-
-                assert!(NanfixPartialEq::nanfix_eq(&zero, &zero));
-                assert!(NanfixPartialEq::nanfix_eq(&one, &one));
-                assert!(NanfixPartialEq::nanfix_eq(&two, &two));
-                assert!(NanfixPartialEq::nanfix_eq(&four, &four));
-
-                assert!(!NanfixPartialEq::nanfix_eq(&zero, &one));
-                assert!(!NanfixPartialEq::nanfix_eq(&one, &two));
-                assert!(!NanfixPartialEq::nanfix_eq(&two, &four));
-
-                assert_eq!(
-                    Object::new(two).nanfix_eq(&Object::new(two)),
-                    NanfixPartialEq::nanfix_eq(&two, &two)
-                );
-            }
-
-            #[test]
-            fn test_nanfix_ne() {
-                let zero = <$ty as AssocConstZero>::ZERO;
-                let one = <$ty as AssocConstOne>::ONE;
-                let two = one + one;
-                let four = two + two;
-
-                assert!(!NanfixPartialEq::nanfix_ne(&zero, &zero));
-                assert!(!NanfixPartialEq::nanfix_ne(&one, &one));
-                assert!(!NanfixPartialEq::nanfix_ne(&two, &two));
-                assert!(!NanfixPartialEq::nanfix_ne(&four, &four));
-
-                assert!(NanfixPartialEq::nanfix_ne(&zero, &one));
-                assert!(NanfixPartialEq::nanfix_ne(&one, &two));
-                assert!(NanfixPartialEq::nanfix_ne(&two, &four));
-
-                assert_eq!(
-                    Object::new(two).nanfix_ne(&Object::new(four)),
-                    NanfixPartialEq::nanfix_ne(&two, &four)
-                );
-            }
-        }
-    };
-}
-
-macro_rules! test_nanfix_eq_traits_negative {
-    ($ty:ty, $tests_mod:ident) => {
-        #[cfg(test)]
-        mod $tests_mod {
-            use crate::cmp::*;
-            use crate::elem::*;
-            use crate::types::Object;
-
-            #[test]
-            fn test_nanfix_eq() {
-                let one = <$ty as AssocConstOne>::ONE;
-                let two = one + one;
-                let four = two + two;
-
-                assert!(NanfixPartialEq::nanfix_eq(&(-one), &(-one)));
-                assert!(NanfixPartialEq::nanfix_eq(&(-two), &(-two)));
-                assert!(NanfixPartialEq::nanfix_eq(&(-four), &(-four)));
-
-                assert!(!NanfixPartialEq::nanfix_eq(&(-one), &(-two)));
-                assert!(!NanfixPartialEq::nanfix_eq(&(-two), &(-four)));
-                assert!(!NanfixPartialEq::nanfix_eq(&(-one), &one));
-
-                assert_eq!(
-                    Object::new(-two).nanfix_eq(&Object::new(-two)),
-                    NanfixPartialEq::nanfix_eq(&(-two), &(-two))
-                );
-            }
-
-            #[test]
-            fn test_nanfix_ne() {
-                let one = <$ty as AssocConstOne>::ONE;
-                let two = one + one;
-                let four = two + two;
-
-                assert!(!NanfixPartialEq::nanfix_ne(&(-one), &(-one)));
-                assert!(!NanfixPartialEq::nanfix_ne(&(-two), &(-two)));
-                assert!(!NanfixPartialEq::nanfix_ne(&(-four), &(-four)));
-
-                assert!(NanfixPartialEq::nanfix_ne(&(-one), &(-two)));
-                assert!(NanfixPartialEq::nanfix_ne(&(-two), &(-four)));
-                assert!(NanfixPartialEq::nanfix_ne(&(-one), &one));
-
-                assert_eq!(
-                    Object::new(-two).nanfix_ne(&Object::new(-four)),
-                    NanfixPartialEq::nanfix_ne(&(-two), &(-four))
-                );
-            }
-        }
-    };
-}
+impl<B: NanfixEq> NanfixEq for Object<B> {}
 
 macro_rules! impl_nanmin_nanmax_ord_traits_for_ord {
     ($ty:ty) => {
@@ -538,22 +421,6 @@ macro_rules! impl_nanmin_nanmax_ord_traits_for_ord {
         impl_nanmin_nanmax_ord_traits_for_ord!($ty, $nonnegative_tests_mod);
 
         test_nanmin_nanmax_ord_traits_negative!($ty, $negative_tests_mod);
-    };
-}
-macro_rules! impl_nanfix_eq_traits_for_float {
-    ($ty:ty, $nonnegative_tests_mod:ident, $negative_tests_mod:ident, $nan_tests_mod:ident) => {
-        impl NanfixPartialEq<$ty> for $ty {
-            #[inline]
-            fn nanfix_eq(&self, other: &$ty) -> bool {
-                (self.is_nan() && other.is_nan()) || PartialEq::eq(self, other)
-            }
-        }
-
-        impl NanfixEq<$ty> for $ty {}
-
-        test_nanfix_eq_traits_nonnegative!($ty, $nonnegative_tests_mod);
-        test_nanfix_eq_traits_negative!($ty, $negative_tests_mod);
-        test_nanfix_eq_traits_nan!($ty, $nan_tests_mod);
     };
 }
 
@@ -600,49 +467,6 @@ macro_rules! impl_nanmin_nanmax_ord_traits_for_float {
         test_nanmin_nanmax_ord_traits_nonnegative!($ty, $nonnegative_tests_mod);
         test_nanmin_nanmax_ord_traits_negative!($ty, $negative_tests_mod);
         test_nan_for_nanmin_nanmax_ord_traits!($ty, $nan_tests_mod);
-    };
-}
-
-macro_rules! test_nanfix_eq_traits_nan {
-    ($ty:ty, $tests_mod:ident) => {
-        #[cfg(test)]
-        mod $tests_mod {
-            use crate::cmp::*;
-            use crate::elem::*;
-            use crate::types::Object;
-
-            #[test]
-            fn test_nan_nanfix_eq() {
-                let zero = <$ty as AssocConstZero>::ZERO;
-                let nan = <$ty>::NAN;
-
-                assert!(NanfixPartialEq::nanfix_eq(&nan, &nan));
-
-                assert!(!NanfixPartialEq::nanfix_eq(&nan, &zero));
-                assert!(!NanfixPartialEq::nanfix_eq(&zero, &nan));
-
-                assert_eq!(
-                    Object::new(nan).nanfix_eq(&Object::new(nan)),
-                    NanfixPartialEq::nanfix_eq(&nan, &nan)
-                );
-            }
-
-            #[test]
-            fn test_nan_nanfix_ne() {
-                let zero = <$ty as AssocConstZero>::ZERO;
-                let nan = <$ty>::NAN;
-
-                assert!(!NanfixPartialEq::nanfix_ne(&nan, &nan));
-
-                assert!(NanfixPartialEq::nanfix_ne(&nan, &zero));
-                assert!(NanfixPartialEq::nanfix_ne(&zero, &nan));
-
-                assert_eq!(
-                    Object::new(nan).nanfix_ne(&Object::new(zero)),
-                    NanfixPartialEq::nanfix_ne(&nan, &zero)
-                );
-            }
-        }
     };
 }
 
@@ -1020,28 +844,198 @@ macro_rules! test_nan_for_nanmin_nanmax_ord_traits {
     };
 }
 
-for_all_signed_ints!(impl_cmp0_trait_for_signed, cmp0);
+macro_rules! impl_nanfix_eq_traits_for_ord {
+    ($ty:ty) => {
+        impl NanfixPartialEq<$ty> for $ty {
+            #[inline]
+            fn nanfix_eq(&self, other: &$ty) -> bool {
+                PartialEq::eq(self, other)
+            }
+        }
 
-for_all_signed_ints!(impl_nanfix_eq_traits_for_ord);
-for_all_unsigned_ints!(impl_nanfix_eq_traits_for_ord);
-for_misc!(impl_nanfix_eq_traits_for_ord);
+        impl NanfixEq<$ty> for $ty {}
+    };
+    ($ty:ty, $nonnegative_tests_mod:ident) => {
+        impl_nanfix_eq_traits_for_ord!($ty);
+
+        test_nanfix_eq_traits_nonnegative!($ty, $nonnegative_tests_mod);
+    };
+    ($ty:ty, $nonnegative_tests_mod:ident, $negative_tests_mod:ident) => {
+        impl_nanfix_eq_traits_for_ord!($ty, $nonnegative_tests_mod);
+
+        test_nanfix_eq_traits_negative!($ty, $negative_tests_mod);
+    };
+}
+
+macro_rules! test_nanfix_eq_traits_nonnegative {
+    ($ty:ty, $tests_mod:ident) => {
+        #[cfg(test)]
+        mod $tests_mod {
+            use crate::cmp::*;
+            use crate::elem::*;
+            use crate::types::Object;
+
+            #[test]
+            fn test_nanfix_eq() {
+                let zero = <$ty as AssocConstZero>::ZERO;
+                let one = <$ty as AssocConstOne>::ONE;
+                let two = one + one;
+                let four = two + two;
+
+                assert!(NanfixPartialEq::nanfix_eq(&zero, &zero));
+                assert!(NanfixPartialEq::nanfix_eq(&one, &one));
+                assert!(NanfixPartialEq::nanfix_eq(&two, &two));
+                assert!(NanfixPartialEq::nanfix_eq(&four, &four));
+
+                assert!(!NanfixPartialEq::nanfix_eq(&zero, &one));
+                assert!(!NanfixPartialEq::nanfix_eq(&one, &two));
+                assert!(!NanfixPartialEq::nanfix_eq(&two, &four));
+
+                assert_eq!(
+                    Object::new(two).nanfix_eq(&Object::new(two)),
+                    NanfixPartialEq::nanfix_eq(&two, &two)
+                );
+            }
+
+            #[test]
+            fn test_nanfix_ne() {
+                let zero = <$ty as AssocConstZero>::ZERO;
+                let one = <$ty as AssocConstOne>::ONE;
+                let two = one + one;
+                let four = two + two;
+
+                assert!(!NanfixPartialEq::nanfix_ne(&zero, &zero));
+                assert!(!NanfixPartialEq::nanfix_ne(&one, &one));
+                assert!(!NanfixPartialEq::nanfix_ne(&two, &two));
+                assert!(!NanfixPartialEq::nanfix_ne(&four, &four));
+
+                assert!(NanfixPartialEq::nanfix_ne(&zero, &one));
+                assert!(NanfixPartialEq::nanfix_ne(&one, &two));
+                assert!(NanfixPartialEq::nanfix_ne(&two, &four));
+
+                assert_eq!(
+                    Object::new(two).nanfix_ne(&Object::new(four)),
+                    NanfixPartialEq::nanfix_ne(&two, &four)
+                );
+            }
+        }
+    };
+}
+
+macro_rules! test_nanfix_eq_traits_negative {
+    ($ty:ty, $tests_mod:ident) => {
+        #[cfg(test)]
+        mod $tests_mod {
+            use crate::cmp::*;
+            use crate::elem::*;
+            use crate::types::Object;
+
+            #[test]
+            fn test_nanfix_eq() {
+                let one = <$ty as AssocConstOne>::ONE;
+                let two = one + one;
+                let four = two + two;
+
+                assert!(NanfixPartialEq::nanfix_eq(&(-one), &(-one)));
+                assert!(NanfixPartialEq::nanfix_eq(&(-two), &(-two)));
+                assert!(NanfixPartialEq::nanfix_eq(&(-four), &(-four)));
+
+                assert!(!NanfixPartialEq::nanfix_eq(&(-one), &(-two)));
+                assert!(!NanfixPartialEq::nanfix_eq(&(-two), &(-four)));
+                assert!(!NanfixPartialEq::nanfix_eq(&(-one), &one));
+
+                assert_eq!(
+                    Object::new(-two).nanfix_eq(&Object::new(-two)),
+                    NanfixPartialEq::nanfix_eq(&(-two), &(-two))
+                );
+            }
+
+            #[test]
+            fn test_nanfix_ne() {
+                let one = <$ty as AssocConstOne>::ONE;
+                let two = one + one;
+                let four = two + two;
+
+                assert!(!NanfixPartialEq::nanfix_ne(&(-one), &(-one)));
+                assert!(!NanfixPartialEq::nanfix_ne(&(-two), &(-two)));
+                assert!(!NanfixPartialEq::nanfix_ne(&(-four), &(-four)));
+
+                assert!(NanfixPartialEq::nanfix_ne(&(-one), &(-two)));
+                assert!(NanfixPartialEq::nanfix_ne(&(-two), &(-four)));
+                assert!(NanfixPartialEq::nanfix_ne(&(-one), &one));
+
+                assert_eq!(
+                    Object::new(-two).nanfix_ne(&Object::new(-four)),
+                    NanfixPartialEq::nanfix_ne(&(-two), &(-four))
+                );
+            }
+        }
+    };
+}
+
+macro_rules! impl_nanfix_eq_traits_for_float {
+    ($ty:ty, $nonnegative_tests_mod:ident, $negative_tests_mod:ident, $nan_tests_mod:ident) => {
+        impl NanfixPartialEq<$ty> for $ty {
+            #[inline]
+            fn nanfix_eq(&self, other: &$ty) -> bool {
+                (self.is_nan() && other.is_nan()) || PartialEq::eq(self, other)
+            }
+        }
+
+        impl NanfixEq<$ty> for $ty {}
+
+        test_nanfix_eq_traits_nonnegative!($ty, $nonnegative_tests_mod);
+        test_nanfix_eq_traits_negative!($ty, $negative_tests_mod);
+        test_nanfix_eq_traits_nan!($ty, $nan_tests_mod);
+    };
+}
+
+macro_rules! test_nanfix_eq_traits_nan {
+    ($ty:ty, $tests_mod:ident) => {
+        #[cfg(test)]
+        mod $tests_mod {
+            use crate::cmp::*;
+            use crate::elem::*;
+            use crate::types::Object;
+
+            #[test]
+            fn test_nan_nanfix_eq() {
+                let zero = <$ty as AssocConstZero>::ZERO;
+                let nan = <$ty>::NAN;
+
+                assert!(NanfixPartialEq::nanfix_eq(&nan, &nan));
+
+                assert!(!NanfixPartialEq::nanfix_eq(&nan, &zero));
+                assert!(!NanfixPartialEq::nanfix_eq(&zero, &nan));
+
+                assert_eq!(
+                    Object::new(nan).nanfix_eq(&Object::new(nan)),
+                    NanfixPartialEq::nanfix_eq(&nan, &nan)
+                );
+            }
+
+            #[test]
+            fn test_nan_nanfix_ne() {
+                let zero = <$ty as AssocConstZero>::ZERO;
+                let nan = <$ty>::NAN;
+
+                assert!(!NanfixPartialEq::nanfix_ne(&nan, &nan));
+
+                assert!(NanfixPartialEq::nanfix_ne(&nan, &zero));
+                assert!(NanfixPartialEq::nanfix_ne(&zero, &nan));
+
+                assert_eq!(
+                    Object::new(nan).nanfix_ne(&Object::new(zero)),
+                    NanfixPartialEq::nanfix_ne(&nan, &zero)
+                );
+            }
+        }
+    };
+}
 
 for_all_signed_ints!(impl_nanmin_nanmax_ord_traits_for_ord, ord);
 for_all_unsigned_ints!(impl_nanmin_nanmax_ord_traits_for_ord, ord);
 for_misc!(impl_nanmin_nanmax_ord_traits_for_ord);
-
-impl_nanfix_eq_traits_for_float!(
-    f32,
-    f32_nonnegative_tests,
-    f32_negative_tests,
-    f32_nan_tests
-);
-impl_nanfix_eq_traits_for_float!(
-    f64,
-    f64_nonnegative_tests,
-    f64_negative_tests,
-    f64_nan_tests
-);
 
 impl_nanmin_nanmax_ord_traits_for_float!(
     f32,
@@ -1054,4 +1048,22 @@ impl_nanmin_nanmax_ord_traits_for_float!(
     f64_ord_nonnegative_tests,
     f64_ord_negative_tests,
     f64_ord_nan_tests
+);
+
+for_all_signed_ints!(impl_cmp0_trait_for_signed, cmp0);
+for_all_signed_ints!(impl_nanfix_eq_traits_for_ord);
+for_all_unsigned_ints!(impl_nanfix_eq_traits_for_ord);
+for_misc!(impl_nanfix_eq_traits_for_ord);
+
+impl_nanfix_eq_traits_for_float!(
+    f32,
+    f32_nonnegative_tests,
+    f32_negative_tests,
+    f32_nan_tests
+);
+impl_nanfix_eq_traits_for_float!(
+    f64,
+    f64_nonnegative_tests,
+    f64_negative_tests,
+    f64_nan_tests
 );
