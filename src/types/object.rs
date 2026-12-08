@@ -14,9 +14,12 @@ use super::nanfix::{NanmaxOrdered, NanminOrdered};
 /// A wrapper to turn this library's trait methods into inherent methods.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
-pub struct Object<B>(pub(crate) B);
+pub struct Object<B>(pub B);
 
 impl<B> Object<B> {
+    // TODO: Remove constructor and dissolve functions, these aren't typically
+    // provided for all-pub types.
+
     /// Wrap the backend inside an object type.
     #[inline(always)]
     pub fn new(backend: B) -> Self {

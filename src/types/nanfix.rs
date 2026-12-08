@@ -11,9 +11,12 @@ use crate::cmp::{
 /// A wrapper to provide NaN-min total order to types with only partial order but with NaNs.
 #[derive(Clone, Copy, Debug, Default)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
-pub struct NanminOrdered<B>(pub(crate) B);
+pub struct NanminOrdered<B>(pub B);
 
 impl<B> NanminOrdered<B> {
+    // TODO: Remove constructor and dissolve functions, these aren't typically
+    // provided for all-pub types.
+
     /// Wrap the backend inside the wrapper type.
     #[inline(always)]
     pub fn new(backend: B) -> Self {
@@ -50,9 +53,12 @@ impl<B: NanminOrd> Ord for NanminOrdered<B> {
 /// A wrapper to provide NaN-max total order to types with only partial order but with NaNs.
 #[derive(Clone, Copy, Debug, Default)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
-pub struct NanmaxOrdered<B>(pub(crate) B);
+pub struct NanmaxOrdered<B>(pub B);
 
 impl<B> NanmaxOrdered<B> {
+    // TODO: Remove constructor and dissolve functions, these aren't typically
+    // provided for all-pub types.
+
     /// Wrap the backend inside the wrapper type.
     #[inline(always)]
     pub fn new(backend: B) -> Self {
