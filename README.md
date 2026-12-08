@@ -31,7 +31,7 @@ abstract number traits, also check out another crate of ours,
 
 ```toml
 [dependencies]
-numlike = { version = "0.11.1" }
+numlike = { version = "0.11.2" }
 ```
 
 ## Comparison to other libraries
