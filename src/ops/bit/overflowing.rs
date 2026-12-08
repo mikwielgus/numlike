@@ -32,7 +32,7 @@ impl<B: OverflowingShl<Output = B>> OverflowingShl for Object<B> {
     }
 }
 
-impl<B: OverflowingShl<Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((OverflowingShl<Output = B>); [Object]; {
     /// Shifts self left by `rhs` bits.
     #[inline(always)]
     pub fn overflowing_shl(self, rhs: u32) -> (Self, bool) {
@@ -40,7 +40,8 @@ impl<B: OverflowingShl<Output = B>> Object<B> {
 
         (Object(value), overflow)
     }
-}
+
+});
 
 /// Shifts self right by `rhs` bits.
 ///
@@ -66,7 +67,7 @@ impl<B: OverflowingShr<Output = B>> OverflowingShr for Object<B> {
     }
 }
 
-impl<B: OverflowingShr<Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((OverflowingShr<Output = B>); [Object]; {
     /// Shifts self right by `rhs` bits.
     #[inline(always)]
     pub fn overflowing_shr(self, rhs: u32) -> (Self, bool) {
@@ -74,7 +75,8 @@ impl<B: OverflowingShr<Output = B>> Object<B> {
 
         (Object(value), overflow)
     }
-}
+
+});
 
 macro_rules! impl_overflowing_shift_traits_for_ints {
     ($ty:ty $(, $rest:ident)*) => {

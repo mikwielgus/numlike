@@ -66,13 +66,14 @@ impl<B: Ln> Ln for Object<B> {
     }
 }
 
-impl<B: Ln> Object<B> {
+impl_simple_trait_as_inherent!(Ln; [Object]; {
     /// Returns the natural logarithm of the number.
     #[inline(always)]
     pub fn ln(self) -> Object<<B as Ln>::Output> {
         Object(<B as Ln>::ln(self.0))
     }
-}
+
+});
 
 /// Returns the base 2 logarithm of the number.
 ///
@@ -94,13 +95,14 @@ impl<B: Log2> Log2 for Object<B> {
     }
 }
 
-impl<B: Log2> Object<B> {
+impl_simple_trait_as_inherent!(Log2; [Object]; {
     /// Returns the base 2 logarithm of the number.
     #[inline(always)]
     pub fn log2(self) -> Object<<B as Log2>::Output> {
         Object(<B as Log2>::log2(self.0))
     }
-}
+
+});
 
 /// Returns the base 10 logarithm of the number.
 ///
@@ -122,13 +124,14 @@ impl<B: Log10> Log10 for Object<B> {
     }
 }
 
-impl<B: Log10> Object<B> {
+impl_simple_trait_as_inherent!(Log10; [Object]; {
     /// Returns the base 10 logarithm of the number.
     #[inline(always)]
     pub fn log10(self) -> Object<<B as Log10>::Output> {
         Object(<B as Log10>::log10(self.0))
     }
-}
+
+});
 
 /// Returns `ln(1+n)` (natural logarithm) more accurately than if
 /// the operations were performed separately.
@@ -152,14 +155,15 @@ impl<B: Ln1p> Ln1p for Object<B> {
     }
 }
 
-impl<B: Ln1p> Object<B> {
+impl_simple_trait_as_inherent!(Ln1p; [Object]; {
     /// Returns `ln(1+n)` (natural logarithm) more accurately than if
     /// the operations were performed separately.
     #[inline(always)]
     pub fn ln_1p(self) -> Object<<B as Ln1p>::Output> {
         Object(<B as Ln1p>::ln_1p(self.0))
     }
-}
+
+});
 
 /// Kit of checked floating-point logarithm functions.
 pub trait CheckedLogFns<Rhs = Self>:
@@ -231,7 +235,7 @@ impl<B: CheckedLn> CheckedLn for Object<B> {
     }
 }
 
-impl<B: CheckedLn> Object<B> {
+impl_simple_trait_as_inherent!(CheckedLn; [Object]; {
     /// Returns the natural logarithm of the number.
     ///
     /// Returns `None` if the result is not finite.
@@ -239,7 +243,8 @@ impl<B: CheckedLn> Object<B> {
     pub fn checked_ln(self) -> Option<Object<<B as CheckedLn>::Output>> {
         <B as CheckedLn>::checked_ln(self.0).map(Object)
     }
-}
+
+});
 
 /// Returns the base 2 logarithm of the number.
 ///
@@ -261,7 +266,7 @@ impl<B: CheckedLog2> CheckedLog2 for Object<B> {
     }
 }
 
-impl<B: CheckedLog2> Object<B> {
+impl_simple_trait_as_inherent!(CheckedLog2; [Object]; {
     /// Returns the base 2 logarithm of the number.
     ///
     /// Returns `None` if the result is not finite.
@@ -269,7 +274,8 @@ impl<B: CheckedLog2> Object<B> {
     pub fn checked_log2(self) -> Option<Object<<B as CheckedLog2>::Output>> {
         <B as CheckedLog2>::checked_log2(self.0).map(Object)
     }
-}
+
+});
 
 /// Returns the base 10 logarithm of the number.
 ///
@@ -291,7 +297,7 @@ impl<B: CheckedLog10> CheckedLog10 for Object<B> {
     }
 }
 
-impl<B: CheckedLog10> Object<B> {
+impl_simple_trait_as_inherent!(CheckedLog10; [Object]; {
     /// Returns the base 10 logarithm of the number.
     ///
     /// Returns `None` if the result is not finite.
@@ -299,7 +305,8 @@ impl<B: CheckedLog10> Object<B> {
     pub fn checked_log10(self) -> Option<Object<<B as CheckedLog10>::Output>> {
         <B as CheckedLog10>::checked_log10(self.0).map(Object)
     }
-}
+
+});
 
 /// Returns `ln(1+n)` (natural logarithm) more accurately than if
 /// the operations were performed separately.
@@ -323,7 +330,7 @@ impl<B: CheckedLn1p> CheckedLn1p for Object<B> {
     }
 }
 
-impl<B: CheckedLn1p> Object<B> {
+impl_simple_trait_as_inherent!(CheckedLn1p; [Object]; {
     /// Returns `ln(1+n)` (natural logarithm) more accurately than if
     /// the operations were performed separately.
     ///
@@ -332,7 +339,8 @@ impl<B: CheckedLn1p> Object<B> {
     pub fn checked_ln_1p(self) -> Option<Object<<B as CheckedLn1p>::Output>> {
         <B as CheckedLn1p>::checked_ln_1p(self.0).map(Object)
     }
-}
+
+});
 
 /// Kit of integer logarithm functions.
 pub trait IlogFns<Rhs = Self>: Ilog<Rhs> + Ilog2 + Ilog10 {}
@@ -404,13 +412,14 @@ impl<B: Ilog2> Ilog2 for Object<B> {
     }
 }
 
-impl<B: Ilog2> Object<B> {
+impl_simple_trait_as_inherent!(Ilog2; [Object]; {
     /// Returns the base 2 logarithm of the number, rounded down.
     #[inline(always)]
     pub fn ilog2(self) -> Object<<B as Ilog2>::Output> {
         Object(<B as Ilog2>::ilog2(self.0))
     }
-}
+
+});
 
 /// Returns the base 10 logarithm of the number, rounded down.
 ///
@@ -434,13 +443,14 @@ impl<B: Ilog10> Ilog10 for Object<B> {
     }
 }
 
-impl<B: Ilog10> Object<B> {
+impl_simple_trait_as_inherent!(Ilog10; [Object]; {
     /// Returns the base 10 logarithm of the number, rounded down.
     #[inline(always)]
     pub fn ilog10(self) -> Object<<B as Ilog10>::Output> {
         Object(<B as Ilog10>::ilog10(self.0))
     }
-}
+
+});
 
 /// Kit of checked integer logarithm functions.
 pub trait CheckedIlogFns<Rhs = Self>: CheckedIlog<Rhs> + CheckedIlog2 + CheckedIlog10 {}
@@ -509,7 +519,7 @@ impl<B: CheckedIlog2> CheckedIlog2 for Object<B> {
     }
 }
 
-impl<B: CheckedIlog2> Object<B> {
+impl_simple_trait_as_inherent!(CheckedIlog2; [Object]; {
     /// Returns the base 2 logarithm of the number, rounded down.
     ///
     /// Returns `None` if `self` is less than or equal to zero.
@@ -517,7 +527,8 @@ impl<B: CheckedIlog2> Object<B> {
     pub fn checked_ilog2(self) -> Option<Object<<B as CheckedIlog2>::Output>> {
         <B as CheckedIlog2>::checked_ilog2(self.0).map(Object)
     }
-}
+
+});
 
 /// Returns the base 10 logarithm of the number, rounded down.
 ///
@@ -539,7 +550,7 @@ impl<B: CheckedIlog10> CheckedIlog10 for Object<B> {
     }
 }
 
-impl<B: CheckedIlog10> Object<B> {
+impl_simple_trait_as_inherent!(CheckedIlog10; [Object]; {
     /// Returns the base 10 logarithm of the number, rounded down.
     ///
     /// Returns `None` if `self` is less than or equal to zero.
@@ -547,7 +558,8 @@ impl<B: CheckedIlog10> Object<B> {
     pub fn checked_ilog10(self) -> Option<Object<<B as CheckedIlog10>::Output>> {
         <B as CheckedIlog10>::checked_ilog10(self.0).map(Object)
     }
-}
+
+});
 
 #[cfg(any(feature = "std", feature = "libm"))]
 macro_rules! impl_log_traits_for_float {

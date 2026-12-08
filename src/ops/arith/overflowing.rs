@@ -38,7 +38,7 @@ impl<B: OverflowingMulAdd<Output = B>> OverflowingMulAdd for Object<B> {
     }
 }
 
-impl<B: OverflowingMulAdd<Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((OverflowingMulAdd<Output = B>); [Object]; {
     /// Overflowing fused multiply-add. Computes `(self * a) + b`.
     #[inline(always)]
     pub fn overflowing_mul_add(self, a: Self, b: Self) -> (Self, bool) {
@@ -46,7 +46,8 @@ impl<B: OverflowingMulAdd<Output = B>> Object<B> {
 
         (Object(value), overflow)
     }
-}
+
+});
 
 /// Kit of overflowing arithmetic operations.
 pub trait OverflowingArithOps<Rhs = Self>:
@@ -93,7 +94,7 @@ impl<B: OverflowingRem<Output = B>> OverflowingRem for Object<B> {
     }
 }
 
-impl<B: OverflowingRem<Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((OverflowingRem<Output = B>); [Object]; {
     /// Calculates the remainder when `self` is divided by `other`.
     #[inline(always)]
     pub fn overflowing_rem(self, other: Self) -> (Self, bool) {
@@ -101,7 +102,8 @@ impl<B: OverflowingRem<Output = B>> Object<B> {
 
         (Object(value), overflow)
     }
-}
+
+});
 
 /// Calculates the quotient and remainder when `self` is divided by `other`.
 ///
@@ -130,7 +132,7 @@ impl<B: OverflowingDivRem<B, Output = B>> OverflowingDivRem<Object<B>> for Objec
     }
 }
 
-impl<B: OverflowingDivRem<B, Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((OverflowingDivRem<B, Output = B>); [Object]; {
     /// Calculates the quotient and remainder when `self` is divided by `other`.
     #[inline(always)]
     pub fn overflowing_div_rem(self, other: Self) -> ((Self, Self), bool) {
@@ -138,7 +140,8 @@ impl<B: OverflowingDivRem<B, Output = B>> Object<B> {
 
         ((Object(a), Object(b)), overflow)
     }
-}
+
+});
 
 /// Kit of overflowing Euclidean division operations.
 pub trait OverflowingEuclidOps<Rhs>:
@@ -178,7 +181,7 @@ impl<B: OverflowingDivEuclid<Output = B>> OverflowingDivEuclid for Object<B> {
     }
 }
 
-impl<B: OverflowingDivEuclid<Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((OverflowingDivEuclid<Output = B>); [Object]; {
     /// Calculates the quotient of Euclidean division `self.div_euclid(other)`.
     #[inline(always)]
     pub fn overflowing_div_euclid(self, other: Self) -> (Self, bool) {
@@ -187,7 +190,8 @@ impl<B: OverflowingDivEuclid<Output = B>> Object<B> {
 
         (Object(value), overflow)
     }
-}
+
+});
 
 /// Overflowing Euclidean remainder. Calculates `self.rem_euclid(other)`.
 ///
@@ -217,7 +221,7 @@ impl<B: OverflowingRemEuclid<Output = B>> OverflowingRemEuclid for Object<B> {
     }
 }
 
-impl<B: OverflowingRemEuclid<Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((OverflowingRemEuclid<Output = B>); [Object]; {
     /// Overflowing Euclidean remainder. Calculates `self.rem_euclid(other)`.
     #[inline(always)]
     pub fn overflowing_rem_euclid(self, other: Self) -> (Self, bool) {
@@ -226,7 +230,8 @@ impl<B: OverflowingRemEuclid<Output = B>> Object<B> {
 
         (Object(value), overflow)
     }
-}
+
+});
 
 /// Calculates the Euclidean quotient and remainder when `self` is divided by `other`.
 ///
@@ -256,7 +261,7 @@ impl<B: OverflowingDivRemEuclid<Output = B>> OverflowingDivRemEuclid for Object<
     }
 }
 
-impl<B: OverflowingDivRemEuclid<Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((OverflowingDivRemEuclid<Output = B>); [Object]; {
     /// Calculates the Euclidean quotient and remainder when `self` is divided by `other`.
     #[inline(always)]
     pub fn overflowing_div_rem_euclid(self, other: Self) -> ((Self, Self), bool) {
@@ -265,7 +270,8 @@ impl<B: OverflowingDivRemEuclid<Output = B>> Object<B> {
 
         ((Object(a), Object(b)), overflow)
     }
-}
+
+});
 
 /// Kit of overflowing field operations.
 pub trait OverflowingFieldOps<Rhs = Self>:
@@ -307,7 +313,7 @@ impl<B: OverflowingDiv<Output = B>> OverflowingDiv for Object<B> {
     }
 }
 
-impl<B: OverflowingDiv<Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((OverflowingDiv<Output = B>); [Object]; {
     /// Calculates the divisor when `self` is divided by `other`.
     #[inline(always)]
     pub fn overflowing_div(self, other: Self) -> (Self, bool) {
@@ -315,7 +321,8 @@ impl<B: OverflowingDiv<Output = B>> Object<B> {
 
         (Object(value), overflow)
     }
-}
+
+});
 
 /// Calculates the reciprocal of `self`.
 ///
@@ -345,7 +352,7 @@ impl<B: OverflowingRcp<Output = B>> OverflowingRcp for Object<B> {
     }
 }
 
-impl<B: OverflowingRcp<Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((OverflowingRcp<Output = B>); [Object]; {
     /// Calculates the reciprocal of `self`.
     #[inline(always)]
     pub fn overflowing_rcp(self) -> (Self, bool) {
@@ -353,7 +360,8 @@ impl<B: OverflowingRcp<Output = B>> Object<B> {
 
         (Object(value), overflow)
     }
-}
+
+});
 
 /// Kit of overflowing ring operations.
 pub trait OverflowingRingOps<Rhs = Self>:
@@ -406,7 +414,7 @@ impl<B: OverflowingAdd<Output = B>> OverflowingAdd for Object<B> {
     }
 }
 
-impl<B: OverflowingAdd<Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((OverflowingAdd<Output = B>); [Object]; {
     /// Returns a tuple of the addition along with a boolean indicating
     /// whether an arithmetic overflow would occur. If an overflow would have
     /// occurred then the wrapped value is returned.
@@ -416,7 +424,8 @@ impl<B: OverflowingAdd<Output = B>> Object<B> {
 
         (Object(value), overflow)
     }
-}
+
+});
 
 /// Returns a tuple of the subtraction along with a boolean indicating whether an arithmetic overflow
 /// would occur. If an overflow would have occurred then the wrapped value is returned.
@@ -440,7 +449,7 @@ impl<B: OverflowingSub<Output = B>> OverflowingSub for Object<B> {
     }
 }
 
-impl<B: OverflowingSub<Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((OverflowingSub<Output = B>); [Object]; {
     /// Returns a tuple of the subtraction along with a boolean indicating whether an arithmetic overflow
     /// would occur. If an overflow would have occurred then the wrapped value is returned.
     #[inline(always)]
@@ -449,7 +458,8 @@ impl<B: OverflowingSub<Output = B>> Object<B> {
 
         (Object(value), overflow)
     }
-}
+
+});
 
 /// Calculates the multiplication of `self` and `other`.
 ///
@@ -474,7 +484,7 @@ impl<B: OverflowingMul<Output = B>> OverflowingMul for Object<B> {
     }
 }
 
-impl<B: OverflowingMul<Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((OverflowingMul<Output = B>); [Object]; {
     /// Calculates the multiplication of `self` and `other`.
     #[inline(always)]
     pub fn overflowing_mul(self, other: Self) -> (Self, bool) {
@@ -482,7 +492,8 @@ impl<B: OverflowingMul<Output = B>> Object<B> {
 
         (Object(value), overflow)
     }
-}
+
+});
 
 /// Returns a tuple of the negated version of self along with a boolean indicating whether an overflow
 /// happened. If `self` is the minimum value, then the minimum value will be returned again and `true`
@@ -508,7 +519,7 @@ impl<B: OverflowingNeg<Output = B>> OverflowingNeg for Object<B> {
     }
 }
 
-impl<B: OverflowingNeg<Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((OverflowingNeg<Output = B>); [Object]; {
     /// Returns a tuple of the negated version of self along with a boolean indicating whether an overflow
     /// happened. If `self` is the minimum value, then the minimum value will be returned again and `true`
     /// will be returned for an overflow happening.
@@ -518,7 +529,8 @@ impl<B: OverflowingNeg<Output = B>> Object<B> {
 
         (Object(value), overflow)
     }
-}
+
+});
 
 macro_rules! impl_overflowing_field_traits_for_ints {
     ($($ty:ty),*) => {

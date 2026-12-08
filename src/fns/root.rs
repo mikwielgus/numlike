@@ -30,13 +30,14 @@ impl<B: Sqrt> Sqrt for Object<B> {
     }
 }
 
-impl<B: Sqrt> Object<B> {
+impl_simple_trait_as_inherent!(Sqrt; [Object]; {
     /// Returns the square root of a number.
     #[inline(always)]
     pub fn sqrt(self) -> Object<<B as Sqrt>::Output> {
         Object(<B as Sqrt>::sqrt(self.0))
     }
-}
+
+});
 
 /// Returns the cube root of a number.
 pub trait Cbrt {
@@ -56,13 +57,14 @@ impl<B: Cbrt> Cbrt for Object<B> {
     }
 }
 
-impl<B: Cbrt> Object<B> {
+impl_simple_trait_as_inherent!(Cbrt; [Object]; {
     /// Returns the cube root of a number.
     #[inline(always)]
     pub fn cbrt(self) -> Object<<B as Cbrt>::Output> {
         Object(<B as Cbrt>::cbrt(self.0))
     }
-}
+
+});
 
 /// Returns the square root of a number.
 ///
@@ -87,7 +89,7 @@ impl<B: CheckedSqrt> CheckedSqrt for Object<B> {
     }
 }
 
-impl<B: CheckedSqrt> Object<B> {
+impl_simple_trait_as_inherent!(CheckedSqrt; [Object]; {
     /// Returns the square root of a number.
     ///
     /// For floats, this returns `None` if the result is not finite (including when
@@ -98,7 +100,8 @@ impl<B: CheckedSqrt> Object<B> {
     pub fn checked_sqrt(self) -> Option<Object<<B as CheckedSqrt>::Output>> {
         <B as CheckedSqrt>::checked_sqrt(self.0).map(Object)
     }
-}
+
+});
 
 /// Returns the integer square root of the number, rounded down.
 ///
@@ -126,13 +129,14 @@ impl<B: Isqrt> Isqrt for Object<B> {
     }
 }
 
-impl<B: Isqrt> Object<B> {
+impl_simple_trait_as_inherent!(Isqrt; [Object]; {
     /// Returns the integer square root of the number, rounded down.
     #[inline(always)]
     pub fn isqrt(self) -> Object<<B as Isqrt>::Output> {
         Object(<B as Isqrt>::isqrt(self.0))
     }
-}
+
+});
 
 /// Returns the integer square root of the number, rounded down.
 ///
@@ -158,7 +162,7 @@ impl<B: CheckedIsqrt> CheckedIsqrt for Object<B> {
     }
 }
 
-impl<B: CheckedIsqrt> Object<B> {
+impl_simple_trait_as_inherent!(CheckedIsqrt; [Object]; {
     /// Returns the integer square root of the number, rounded down.
     ///
     /// Returns `None` if `self` is negative, or if the result is not finite.
@@ -166,7 +170,8 @@ impl<B: CheckedIsqrt> Object<B> {
     pub fn checked_isqrt(self) -> Option<Object<<B as CheckedIsqrt>::Output>> {
         <B as CheckedIsqrt>::checked_isqrt(self.0).map(Object)
     }
-}
+
+});
 
 #[cfg(any(feature = "std", feature = "libm"))]
 macro_rules! impl_root_traits_for_float {

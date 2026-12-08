@@ -36,7 +36,7 @@ impl<B: WrappingShl<Output = B>> WrappingShl for Object<B> {
     }
 }
 
-impl<B: WrappingShl<Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((WrappingShl<Output = B>); [Object]; {
     /// Panic-free bitwise shift-left; yields `self << mask(rhs)`, where `mask`
     /// removes any high-order bits of `rhs` that would cause the shift to exceed
     /// the bitwidth of the type.
@@ -44,7 +44,8 @@ impl<B: WrappingShl<Output = B>> Object<B> {
     pub fn wrapping_shl(self, rhs: u32) -> Self {
         Object(<B as WrappingShl>::wrapping_shl(self.0, rhs))
     }
-}
+
+});
 
 /// Panic-free bitwise shift-right; yields `self >> mask(rhs)`, where `mask`
 /// removes any high-order bits of `rhs` that would cause the shift to
@@ -78,7 +79,7 @@ impl<B: WrappingShr<Output = B>> WrappingShr for Object<B> {
     }
 }
 
-impl<B: WrappingShr<Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((WrappingShr<Output = B>); [Object]; {
     /// Panic-free bitwise shift-right; yields `self >> mask(rhs)`, where `mask`
     /// removes any high-order bits of `rhs` that would cause the shift to exceed
     /// the bitwidth of the type.
@@ -86,7 +87,8 @@ impl<B: WrappingShr<Output = B>> Object<B> {
     pub fn wrapping_shr(self, rhs: u32) -> Self {
         Object(<B as WrappingShr>::wrapping_shr(self.0, rhs))
     }
-}
+
+});
 
 macro_rules! impl_wrapping_shift_traits_for_ints {
     ($ty:ty $(, $rest:ident)*) => {

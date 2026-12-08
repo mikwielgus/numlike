@@ -23,14 +23,15 @@ impl<B: Cmp0> Cmp0 for Object<B> {
     }
 }
 
-impl<B: Cmp0> Object<B> {
+impl_simple_trait_as_inherent!(Cmp0; [Object]; {
     /// Compare the value to zero. This is just `sgn` function, but returns
     /// `Ordering`.
     #[inline(always)]
     pub fn cmp0(&self) -> Ordering {
         <B as Cmp0>::cmp0(&self.0)
     }
-}
+
+});
 
 macro_rules! impl_cmp0_trait_for_signed {
     ($ty:ty) => {
@@ -138,7 +139,7 @@ impl<B: NanminOrd> NanminOrd for Object<B> {
     }
 }
 
-impl<B: NanminOrd> Object<B> {
+impl_simple_trait_as_inherent!(NanminOrd; [Object]; {
     /// This method returns an (NaN-min) `Ordering` between `self` and `other`.
     ///
     /// By convention, `self.nanmin_cmp(&other)` returns the ordering matching
@@ -147,7 +148,8 @@ impl<B: NanminOrd> Object<B> {
     pub fn nanmin_cmp(&self, other: &Self) -> Ordering {
         <B as NanminOrd>::nanmin_cmp(&self.0, &other.0)
     }
-}
+
+});
 
 /// Trait for partial order where NaNs are fixed to be the smallest element in
 /// the set, smaller even than the negative infinity.
@@ -191,7 +193,7 @@ impl<B: NanminPartialOrd> NanminPartialOrd for Object<B> {
     }
 }
 
-impl<B: NanminPartialOrd> Object<B> {
+impl_simple_trait_as_inherent!(NanminPartialOrd; [Object]; {
     /// This method returns an (NaN-min) ordering between self and other values
     /// if one exists.
     #[inline(always)]
@@ -222,7 +224,8 @@ impl<B: NanminPartialOrd> Object<B> {
     pub fn nanmin_ge(&self, other: &Self) -> bool {
         <B as NanminPartialOrd>::nanmin_ge(&self.0, &other.0)
     }
-}
+
+});
 
 /// Trait for total order where NaNs are fixed to be the greatest element in the
 /// set, greater even than the positive infinity.
@@ -245,7 +248,7 @@ impl<B: NanmaxOrd> NanmaxOrd for Object<B> {
     }
 }
 
-impl<B: NanmaxOrd> Object<B> {
+impl_simple_trait_as_inherent!(NanmaxOrd; [Object]; {
     /// This method returns an (NaN-max) `Ordering` between `self` and `other`.
     ///
     /// By convention, `self.nanmax_cmp(&other)` returns the ordering matching
@@ -254,7 +257,8 @@ impl<B: NanmaxOrd> Object<B> {
     pub fn nanmax_cmp(&self, other: &Self) -> Ordering {
         <B as NanmaxOrd>::nanmax_cmp(&self.0, &other.0)
     }
-}
+
+});
 
 /// Trait for partial order where NaNs are fixed to be the greatest element in
 /// the set, greater even than the positive infinity.
@@ -298,7 +302,7 @@ impl<B: NanmaxPartialOrd> NanmaxPartialOrd for Object<B> {
     }
 }
 
-impl<B: NanmaxPartialOrd> Object<B> {
+impl_simple_trait_as_inherent!(NanmaxPartialOrd; [Object]; {
     /// This method returns an (NaN-max) ordering between self and other values
     /// if one exists.
     #[inline(always)]
@@ -329,7 +333,8 @@ impl<B: NanmaxPartialOrd> Object<B> {
     pub fn nanmax_ge(&self, other: &Self) -> bool {
         <B as NanmaxPartialOrd>::nanmax_ge(&self.0, &other.0)
     }
-}
+
+});
 
 /// Trait for partial equality, identical to [`PartialEq`], except that `NaN` is
 /// treated as equal to itself, in contradiction to the IEEE 754 floating point
@@ -357,7 +362,7 @@ impl<B: NanfixPartialEq> NanfixPartialEq for Object<B> {
     }
 }
 
-impl<B: NanfixPartialEq> Object<B> {
+impl_simple_trait_as_inherent!(NanfixPartialEq; [Object]; {
     /// Test whether self and the other value are equal, treating NaN as equal
     /// to itself.
     #[inline(always)]
@@ -371,7 +376,8 @@ impl<B: NanfixPartialEq> Object<B> {
     pub fn nanfix_ne(&self, other: &Self) -> bool {
         <B as NanfixPartialEq>::nanfix_ne(&self.0, &other.0)
     }
-}
+
+});
 
 /// Trait to be implemented if [`NanfixPartialEq`] is a total equality
 /// (virtually always it is).

@@ -30,14 +30,15 @@ impl<B: Round> Round for Object<B> {
     }
 }
 
-impl<B: Round> Object<B> {
+impl_simple_trait_as_inherent!(Round; [Object]; {
     /// Returns the nearest integer to `self`. If a value is half-way between two
     /// integers, round away from `0.0`.
     #[inline(always)]
     pub fn round(self) -> Object<<B as Round>::Output> {
         Object(<B as Round>::round(self.0))
     }
-}
+
+});
 
 /// Returns the integer part of `self`.
 /// This means that non-integer numbers are always truncated towards zero.
@@ -61,14 +62,15 @@ impl<B: Trunc> Trunc for Object<B> {
     }
 }
 
-impl<B: Trunc> Object<B> {
+impl_simple_trait_as_inherent!(Trunc; [Object]; {
     /// Returns the integer part of `self`.
     /// This means that non-integer numbers are always truncated towards zero.
     #[inline(always)]
     pub fn trunc(self) -> Object<<B as Trunc>::Output> {
         Object(<B as Trunc>::trunc(self.0))
     }
-}
+
+});
 
 /// Returns the nearest integer to a number. Rounds half-way cases to the number
 /// with an even least significant digit.
@@ -92,14 +94,15 @@ impl<B: RoundTiesEven> RoundTiesEven for Object<B> {
     }
 }
 
-impl<B: RoundTiesEven> Object<B> {
+impl_simple_trait_as_inherent!(RoundTiesEven; [Object]; {
     /// Returns the nearest integer to a number. Rounds half-way cases to the number
     /// with an even least significant digit.
     #[inline(always)]
     pub fn round_ties_even(self) -> Object<<B as RoundTiesEven>::Output> {
         Object(<B as RoundTiesEven>::round_ties_even(self.0))
     }
-}
+
+});
 
 /// Returns the largest integer that is less than or equal to `self`.
 ///
@@ -121,13 +124,14 @@ impl<B: Floor> Floor for Object<B> {
     }
 }
 
-impl<B: Floor> Object<B> {
+impl_simple_trait_as_inherent!(Floor; [Object]; {
     /// Returns the largest integer that is less than or equal to `self`.
     #[inline(always)]
     pub fn floor(self) -> Object<<B as Floor>::Output> {
         Object(<B as Floor>::floor(self.0))
     }
-}
+
+});
 
 /// Returns the smallest integer that is greater than or equal to `self`.
 ///
@@ -149,13 +153,14 @@ impl<B: Ceil> Ceil for Object<B> {
     }
 }
 
-impl<B: Ceil> Object<B> {
+impl_simple_trait_as_inherent!(Ceil; [Object]; {
     /// Returns the smallest integer that is greater than or equal to `self`.
     #[inline(always)]
     pub fn ceil(self) -> Object<<B as Ceil>::Output> {
         Object(<B as Ceil>::ceil(self.0))
     }
-}
+
+});
 
 macro_rules! impl_round_traits_for_int {
     (

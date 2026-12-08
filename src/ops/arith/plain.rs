@@ -47,14 +47,15 @@ impl<B: MulAdd<Output = B>> MulAdd for Object<B> {
     }
 }
 
-impl<B: MulAdd<Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((MulAdd<Output = B>); [Object]; {
     /// Fused multiply-add. Computes `(self * a) + b` with only one rounding
     /// error, yielding a more accurate result than an unfused multiply-add.
     #[inline(always)]
     pub fn mul_add(self, a: Self, b: Self) -> Self {
         Object(<B as MulAdd>::mul_add(self.0, a.0, b.0))
     }
-}
+
+});
 
 /// Kit of fused arithmetic assignment operations.
 pub trait FusedArithAssignOps<Rhs = Self>: MulAddAssign<Rhs, Rhs> {}
@@ -77,7 +78,7 @@ impl<B: MulAddAssign> MulAddAssign for Object<B> {
     }
 }
 
-impl<B: MulAddAssign> Object<B> {
+impl_simple_trait_as_inherent!(MulAddAssign; [Object]; {
     /// Fused multiply-add assignment. Computes `*self = (*self * a) + b` with
     /// only one rounding error, yielding a more accurate result than an unfused
     /// multiply-add.
@@ -85,7 +86,8 @@ impl<B: MulAddAssign> Object<B> {
     pub fn mul_add_assign(&mut self, a: Self, b: Self) {
         <B as MulAddAssign>::mul_add_assign(&mut self.0, a.0, b.0)
     }
-}
+
+});
 
 /// Kit of arithmetic operations.
 pub trait ArithOps<Rhs = Self>:
@@ -121,7 +123,7 @@ impl<B: DivRem<B, Output = B>> DivRem<Object<B>> for Object<B> {
     }
 }
 
-impl<B: DivRem<B, Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((DivRem<B, Output = B>); [Object]; {
     /// Simultaneously computes the quotient and remainder of `self` divided by
     /// `other`.
     #[inline(always)]
@@ -130,7 +132,8 @@ impl<B: DivRem<B, Output = B>> Object<B> {
 
         (Object(a), Object(b))
     }
-}
+
+});
 
 /// Kit of Euclidean division operations.
 pub trait EuclidOps<Rhs>: DivEuclid<Rhs> + RemEuclid<Rhs> + DivRemEuclid<Rhs> {}
@@ -169,13 +172,14 @@ impl<B: DivEuclid<Output = B>> DivEuclid for Object<B> {
     }
 }
 
-impl<B: DivEuclid<Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((DivEuclid<Output = B>); [Object]; {
     /// Calculates the quotient of Euclidean division of `self` by `other`.
     #[inline(always)]
     pub fn div_euclid(self, other: Self) -> Self {
         Object(<B as DivEuclid>::div_euclid(self.0, other.0))
     }
-}
+
+});
 
 /// Calculates the quotient of Euclidean division of `self` by `other`,
 /// writing the result back to `self`.
@@ -194,14 +198,15 @@ impl<B: DivEuclidAssign> DivEuclidAssign for Object<B> {
     }
 }
 
-impl<B: DivEuclidAssign> Object<B> {
+impl_simple_trait_as_inherent!(DivEuclidAssign; [Object]; {
     /// Calculates the quotient of Euclidean division of `self` by `other`,
     /// writing the result back to `self`.
     #[inline(always)]
     pub fn div_euclid_assign(&mut self, other: Self) {
         <B as DivEuclidAssign>::div_euclid_assign(&mut self.0, other.0)
     }
-}
+
+});
 
 /// Calculates the least nonnegative remainder of `self` when
 /// divided by `other`.
@@ -232,14 +237,15 @@ impl<B: RemEuclid<Output = B>> RemEuclid for Object<B> {
     }
 }
 
-impl<B: RemEuclid<Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((RemEuclid<Output = B>); [Object]; {
     /// Calculates the least nonnegative remainder of `self` when
     /// divided by `other`.
     #[inline(always)]
     pub fn rem_euclid(self, other: Self) -> Self {
         Object(<B as RemEuclid>::rem_euclid(self.0, other.0))
     }
-}
+
+});
 
 /// Calculates the least nonnegative remainder of `self` when divided by
 /// `other`, writing the result back to `self`.
@@ -258,14 +264,15 @@ impl<B: RemEuclidAssign> RemEuclidAssign for Object<B> {
     }
 }
 
-impl<B: RemEuclidAssign> Object<B> {
+impl_simple_trait_as_inherent!(RemEuclidAssign; [Object]; {
     /// Calculates the least nonnegative remainder of `self` when divided by
     /// `other`, writing the result back to `self`.
     #[inline(always)]
     pub fn rem_euclid_assign(&mut self, other: Self) {
         <B as RemEuclidAssign>::rem_euclid_assign(&mut self.0, other.0)
     }
-}
+
+});
 
 /// Simultaneously computes the Euclidean quotient and remainder of `self`
 /// divided by `other`.
@@ -291,7 +298,7 @@ impl<B: DivRemEuclid<Output = B>> DivRemEuclid for Object<B> {
     }
 }
 
-impl<B: DivRemEuclid<Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((DivRemEuclid<Output = B>); [Object]; {
     /// Simultaneously computes the Euclidean quotient and remainder of `self`
     /// divided by `other`.
     #[inline(always)]
@@ -300,7 +307,8 @@ impl<B: DivRemEuclid<Output = B>> Object<B> {
 
         (Object(a), Object(b))
     }
-}
+
+});
 
 /// Kit of arithmetic assignment operations.
 pub trait ArithAssignOps<Rhs = Self>: FieldAssignOps<Rhs> + RemAssign<Rhs> {}
@@ -333,13 +341,14 @@ impl<B: Rcp<Output = B>> Rcp for Object<B> {
     }
 }
 
-impl<B: Rcp<Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((Rcp<Output = B>); [Object]; {
     /// Reciprocal, also known as the multiplicative inverse. Computes `1 / self` (`= self^-1`).
     #[inline(always)]
     pub fn rcp(self) -> Self {
         Object(<B as Rcp>::rcp(self.0))
     }
-}
+
+});
 
 /// Kit of field assignment operations.
 pub trait FieldAssignOps<Rhs = Self>: RingAssignOps<Rhs> + DivAssign<Rhs> + RcpAssign {}
@@ -358,13 +367,14 @@ impl<B: RcpAssign> RcpAssign for Object<B> {
     }
 }
 
-impl<B: RcpAssign> Object<B> {
+impl_simple_trait_as_inherent!(RcpAssign; [Object]; {
     /// Computes reciprocal of `self` in place.
     #[inline(always)]
     pub fn rcp_assign(&mut self) {
         <B as RcpAssign>::rcp_assign(&mut self.0)
     }
-}
+
+});
 
 /// Kit of ring operations (addition, subtraction, multiplication, and negation).
 pub trait RingOps<Rhs = Self>: AddGroupOps<Rhs> + Mul<Rhs, Output = Self> {}
@@ -403,13 +413,14 @@ impl<B: NegAssign> NegAssign for Object<B> {
     }
 }
 
-impl<B: NegAssign> Object<B> {
+impl_simple_trait_as_inherent!(NegAssign; [Object]; {
     /// Negates `self` in place.
     #[inline(always)]
     pub fn neg_assign(&mut self) {
         <B as NegAssign>::neg_assign(&mut self.0)
     }
-}
+
+});
 
 macro_rules! impl_euclid_traits {
     ($ty:ty, $div_euclid:expr, $rem_euclid:expr) => {

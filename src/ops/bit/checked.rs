@@ -28,14 +28,15 @@ impl<B: CheckedShl<Output = B>> CheckedShl for Object<B> {
     }
 }
 
-impl<B: CheckedShl<Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((CheckedShl<Output = B>); [Object]; {
     /// Checked shift left. Computes `self << rhs`, returning `None` if `rhs` is larger
     /// than or equal to the number of bits in `self`.
     #[inline(always)]
     pub fn checked_shl(self, rhs: u32) -> Option<Self> {
         <B as CheckedShl>::checked_shl(self.0, rhs).map(Object)
     }
-}
+
+});
 
 /// Checked shift right. Computes `self >> rhs`, returning `None` if `rhs` is
 /// larger than or equal to the number of bits in `self`.
@@ -57,14 +58,15 @@ impl<B: CheckedShr<Output = B>> CheckedShr for Object<B> {
     }
 }
 
-impl<B: CheckedShr<Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((CheckedShr<Output = B>); [Object]; {
     /// Checked shift right. Computes `self >> rhs`, returning `None` if `rhs` is
     /// larger than or equal to the number of bits in `self`.
     #[inline(always)]
     pub fn checked_shr(self, rhs: u32) -> Option<Self> {
         <B as CheckedShr>::checked_shr(self.0, rhs).map(Object)
     }
-}
+
+});
 
 macro_rules! impl_checked_shift_traits_for_ints {
     ($ty:ty $(, $rest:ident)*) => {

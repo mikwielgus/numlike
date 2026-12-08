@@ -54,13 +54,14 @@ impl<B: NotAssign> NotAssign for Object<B> {
     }
 }
 
-impl<B: NotAssign> Object<B> {
+impl_simple_trait_as_inherent!(NotAssign; [Object]; {
     /// Inverts all bits of `self` in place.
     #[inline(always)]
     pub fn not_assign(&mut self) {
         <B as NotAssign>::not_assign(&mut self.0)
     }
-}
+
+});
 
 macro_rules! impl_not_assign_for_bitwisables {
     ($ty:ty $(, $rest:ident)*) => {

@@ -33,7 +33,7 @@ impl<B: SinCos> SinCos for Object<B> {
     }
 }
 
-impl<B: SinCos> Object<B> {
+impl_simple_trait_as_inherent!(SinCos; [Object]; {
     /// Simultaneously computes the sine and cosine of the number, `x`. Returns
     /// `(sin(x), cos(x))`.
     #[inline(always)]
@@ -42,7 +42,8 @@ impl<B: SinCos> Object<B> {
 
         (Object(sin), Object(cos))
     }
-}
+
+});
 
 /// Kit of classical trigonometric functions.
 pub trait ClassicalTrigFns: Sin + Cos + Tan {}
@@ -66,13 +67,14 @@ impl<B: Sin> Sin for Object<B> {
     }
 }
 
-impl<B: Sin> Object<B> {
+impl_simple_trait_as_inherent!(Sin; [Object]; {
     /// Computes the sine of a number (in radians).
     #[inline(always)]
     pub fn sin(self) -> Object<<B as Sin>::Output> {
         Object(<B as Sin>::sin(self.0))
     }
-}
+
+});
 
 /// Computes the cosine of a number (in radians).
 pub trait Cos {
@@ -92,13 +94,14 @@ impl<B: Cos> Cos for Object<B> {
     }
 }
 
-impl<B: Cos> Object<B> {
+impl_simple_trait_as_inherent!(Cos; [Object]; {
     /// Computes the cosine of a number (in radians).
     #[inline(always)]
     pub fn cos(self) -> Object<<B as Cos>::Output> {
         Object(<B as Cos>::cos(self.0))
     }
-}
+
+});
 
 /// Computes the tangent of a number (in radians).
 pub trait Tan {
@@ -118,13 +121,14 @@ impl<B: Tan> Tan for Object<B> {
     }
 }
 
-impl<B: Tan> Object<B> {
+impl_simple_trait_as_inherent!(Tan; [Object]; {
     /// Computes the tangent of a number (in radians).
     #[inline(always)]
     pub fn tan(self) -> Object<<B as Tan>::Output> {
         Object(<B as Tan>::tan(self.0))
     }
-}
+
+});
 
 /// Computes the tangent of a number (in radians).
 ///
@@ -146,7 +150,7 @@ impl<B: CheckedTan> CheckedTan for Object<B> {
     }
 }
 
-impl<B: CheckedTan> Object<B> {
+impl_simple_trait_as_inherent!(CheckedTan; [Object]; {
     /// Computes the tangent of a number (in radians).
     ///
     /// Returns `None` if the result is not finite.
@@ -154,7 +158,8 @@ impl<B: CheckedTan> Object<B> {
     pub fn checked_tan(self) -> Option<Object<<B as CheckedTan>::Output>> {
         <B as CheckedTan>::checked_tan(self.0).map(Object)
     }
-}
+
+});
 
 /// Kit of inverse trigonometric functions.
 pub trait InvTrigFns<Rhs = Self>: ClassicalInvTrigFns<Rhs> + Atan2<Rhs> {}
@@ -218,7 +223,7 @@ impl<B: Asin> Asin for Object<B> {
     }
 }
 
-impl<B: Asin> Object<B> {
+impl_simple_trait_as_inherent!(Asin; [Object]; {
     /// Computes the arcsine of a number. Return value is in radians in
     /// the range [-pi/2, pi/2] or NaN if the number is outside the range
     /// [-1, 1].
@@ -226,7 +231,8 @@ impl<B: Asin> Object<B> {
     pub fn asin(self) -> Object<<B as Asin>::Output> {
         Object(<B as Asin>::asin(self.0))
     }
-}
+
+});
 
 /// Computes the arccosine of a number. Return value is in radians in
 /// the range [0, pi] or NaN if the number is outside the range
@@ -250,7 +256,7 @@ impl<B: Acos> Acos for Object<B> {
     }
 }
 
-impl<B: Acos> Object<B> {
+impl_simple_trait_as_inherent!(Acos; [Object]; {
     /// Computes the arccosine of a number. Return value is in radians in
     /// the range [0, pi] or NaN if the number is outside the range
     /// [-1, 1].
@@ -258,7 +264,8 @@ impl<B: Acos> Object<B> {
     pub fn acos(self) -> Object<<B as Acos>::Output> {
         Object(<B as Acos>::acos(self.0))
     }
-}
+
+});
 
 /// Computes the arctangent of a number. Return value is in radians in the
 /// range [-pi/2, pi/2];
@@ -280,14 +287,15 @@ impl<B: Atan> Atan for Object<B> {
     }
 }
 
-impl<B: Atan> Object<B> {
+impl_simple_trait_as_inherent!(Atan; [Object]; {
     /// Computes the arctangent of a number. Return value is in radians in the
     /// range [-pi/2, pi/2];
     #[inline(always)]
     pub fn atan(self) -> Object<<B as Atan>::Output> {
         Object(<B as Atan>::atan(self.0))
     }
-}
+
+});
 
 /// Kit of checked classical inverse trigonometric functions.
 pub trait CheckedClassicalInvTrigFns<Rhs = Self>: CheckedAsin + CheckedAcos {}
@@ -316,7 +324,7 @@ impl<B: CheckedAsin> CheckedAsin for Object<B> {
     }
 }
 
-impl<B: CheckedAsin> Object<B> {
+impl_simple_trait_as_inherent!(CheckedAsin; [Object]; {
     /// Computes the arcsine of a number. Return value is in radians in
     /// the range [-pi/2, pi/2].
     ///
@@ -326,7 +334,8 @@ impl<B: CheckedAsin> Object<B> {
     pub fn checked_asin(self) -> Option<Object<<B as CheckedAsin>::Output>> {
         <B as CheckedAsin>::checked_asin(self.0).map(Object)
     }
-}
+
+});
 
 /// Computes the arccosine of a number. Return value is in radians in
 /// the range [0, pi].
@@ -351,7 +360,7 @@ impl<B: CheckedAcos> CheckedAcos for Object<B> {
     }
 }
 
-impl<B: CheckedAcos> Object<B> {
+impl_simple_trait_as_inherent!(CheckedAcos; [Object]; {
     /// Computes the arccosine of a number. Return value is in radians in
     /// the range [0, pi].
     ///
@@ -361,7 +370,8 @@ impl<B: CheckedAcos> Object<B> {
     pub fn checked_acos(self) -> Option<Object<<B as CheckedAcos>::Output>> {
         <B as CheckedAcos>::checked_acos(self.0).map(Object)
     }
-}
+
+});
 
 #[cfg(any(feature = "std", feature = "libm"))]
 macro_rules! impl_trig_traits_for_float {

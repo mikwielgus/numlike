@@ -218,6 +218,17 @@ macro_rules! for_misc {
     };
 }
 
+macro_rules! impl_simple_trait_as_inherent {
+    ($bound:tt; [$first:ident $(, $rest:ident)* $(,)?]; { $($items:item)* }) => {
+        #[allow(missing_docs)]
+        impl<B: $bound> $first<B> {
+            $($items)*
+        }
+        impl_simple_trait_as_inherent!($bound; [$($rest),*]; { $($items)* });
+    };
+    ($bound:tt; []; { $($items:item)* }) => {};
+}
+
 #[cfg(feature = "maplike")]
 macro_rules! impl_maplike_traits_for_scalar {
     ($t:ident, $type:ident) => {

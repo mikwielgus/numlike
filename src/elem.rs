@@ -33,10 +33,11 @@ impl<B: AssocConstZero<Value = B>> AssocConstZero for Object<B> {
     const ZERO: Self::Value = Object(B::ZERO);
 }
 
-impl<B: AssocConstZero<Value = B>> Object<B> {
+impl_simple_trait_as_inherent!((AssocConstZero<Value = B>); [Object]; {
     /// A distinguished `0` value.
     pub const ZERO: Self = Object(B::ZERO);
-}
+
+});
 
 /// Functions defining a distinguished `0` value.
 pub trait ZeroFns: FnZero + IsZero {}
@@ -55,13 +56,14 @@ impl<B: FnZero> FnZero for Object<B> {
     }
 }
 
-impl<B: FnZero> Object<B> {
+impl_simple_trait_as_inherent!(FnZero; [Object]; {
     /// Returns a distinguished `0` value.
     #[inline(always)]
     pub fn zero() -> Self {
         Object(B::zero())
     }
-}
+
+});
 
 /// Returns `true` if `self` is zero and `false` otherwise.
 pub trait IsZero {
@@ -76,13 +78,14 @@ impl<B: IsZero> IsZero for Object<B> {
     }
 }
 
-impl<B: IsZero> Object<B> {
+impl_simple_trait_as_inherent!(IsZero; [Object]; {
     /// Returns `true` if `self` is zero and `false` otherwise.
     #[inline(always)]
     pub fn is_zero(self) -> bool {
         <B as IsZero>::is_zero(self.0)
     }
-}
+
+});
 
 /// Defines a distinguished `1` value.
 ///
@@ -108,10 +111,11 @@ impl<B: AssocConstOne<Value = B>> AssocConstOne for Object<B> {
     const ONE: Self::Value = Object(B::ONE);
 }
 
-impl<B: AssocConstOne<Value = B>> Object<B> {
+impl_simple_trait_as_inherent!((AssocConstOne<Value = B>); [Object]; {
     /// A distinguished `1` value.
     pub const ONE: Self = Object(B::ONE);
-}
+
+});
 
 /// Functions defining a distinguished `1` value.
 pub trait OneFns: FnOne + IsOne {}
@@ -130,13 +134,14 @@ impl<B: FnOne> FnOne for Object<B> {
     }
 }
 
-impl<B: FnOne> Object<B> {
+impl_simple_trait_as_inherent!(FnOne; [Object]; {
     /// Returns a distinguished `1` value.
     #[inline(always)]
     pub fn one() -> Self {
         Object(B::one())
     }
-}
+
+});
 
 /// Returns `true` if `self` is one and `false` otherwise.
 pub trait IsOne {
@@ -151,13 +156,14 @@ impl<B: IsOne> IsOne for Object<B> {
     }
 }
 
-impl<B: IsOne> Object<B> {
+impl_simple_trait_as_inherent!(IsOne; [Object]; {
     /// Returns `true` if `self` is one and `false` otherwise.
     #[inline(always)]
     pub fn is_one(self) -> bool {
         <B as IsOne>::is_one(self.0)
     }
-}
+
+});
 
 /// Negative infinity (-∞).
 ///
@@ -182,10 +188,11 @@ impl<B: AssocConstMinusInfinity<Value = B>> AssocConstMinusInfinity for Object<B
     const MINUS_INFINITY: Self::Value = Object(B::MINUS_INFINITY);
 }
 
-impl<B: AssocConstMinusInfinity<Value = B>> Object<B> {
+impl_simple_trait_as_inherent!((AssocConstMinusInfinity<Value = B>); [Object]; {
     /// Negative infinity (-∞).
     pub const MINUS_INFINITY: Self = Object(B::MINUS_INFINITY);
-}
+
+});
 
 /// Functions defining negative infinity (-∞).
 pub trait MinusInfinityFns: FnMinusInfinity + IsMinusInfinity {}
@@ -204,13 +211,14 @@ impl<B: FnMinusInfinity> FnMinusInfinity for Object<B> {
     }
 }
 
-impl<B: FnMinusInfinity> Object<B> {
+impl_simple_trait_as_inherent!(FnMinusInfinity; [Object]; {
     /// Returns negative infinity (-∞).
     #[inline(always)]
     pub fn minus_infinity() -> Self {
         Object(B::minus_infinity())
     }
-}
+
+});
 
 /// Returns `true` if `self` is negative infinity and `false` otherwise.
 pub trait IsMinusInfinity {
@@ -225,13 +233,14 @@ impl<B: IsMinusInfinity> IsMinusInfinity for Object<B> {
     }
 }
 
-impl<B: IsMinusInfinity> Object<B> {
+impl_simple_trait_as_inherent!(IsMinusInfinity; [Object]; {
     /// Returns `true` if `self` is negative infinity and `false` otherwise.
     #[inline(always)]
     pub fn is_minus_infinity(self) -> bool {
         <B as IsMinusInfinity>::is_minus_infinity(self.0)
     }
-}
+
+});
 
 /// Positive infinity (+∞).
 ///
@@ -256,10 +265,11 @@ impl<B: AssocConstPlusInfinity<Value = B>> AssocConstPlusInfinity for Object<B> 
     const PLUS_INFINITY: Self::Value = Object(B::PLUS_INFINITY);
 }
 
-impl<B: AssocConstPlusInfinity<Value = B>> Object<B> {
+impl_simple_trait_as_inherent!((AssocConstPlusInfinity<Value = B>); [Object]; {
     /// Positive infinity (+∞).
     pub const PLUS_INFINITY: Self = Object(B::PLUS_INFINITY);
-}
+
+});
 
 /// Functions defining positive infinity (+∞).
 pub trait PlusInfinityFns: FnPlusInfinity + IsPlusInfinity {}
@@ -278,13 +288,14 @@ impl<B: FnPlusInfinity> FnPlusInfinity for Object<B> {
     }
 }
 
-impl<B: FnPlusInfinity> Object<B> {
+impl_simple_trait_as_inherent!(FnPlusInfinity; [Object]; {
     /// Returns positive infinity (+∞).
     #[inline(always)]
     pub fn plus_infinity() -> Self {
         Object(B::plus_infinity())
     }
-}
+
+});
 
 /// Returns `true` if `self` is positive infinity and `false` otherwise.
 pub trait IsPlusInfinity {
@@ -299,13 +310,14 @@ impl<B: IsPlusInfinity> IsPlusInfinity for Object<B> {
     }
 }
 
-impl<B: IsPlusInfinity> Object<B> {
+impl_simple_trait_as_inherent!(IsPlusInfinity; [Object]; {
     /// Returns `true` if `self` is positive infinity and `false` otherwise.
     #[inline(always)]
     pub fn is_plus_infinity(self) -> bool {
         <B as IsPlusInfinity>::is_plus_infinity(self.0)
     }
-}
+
+});
 
 /// Not a Number (NaN) value.
 pub trait Nan: AssocConstNan + NanFns {}
@@ -326,10 +338,11 @@ impl<B: AssocConstNan<Value = B>> AssocConstNan for Object<B> {
     const NAN: Self::Value = Object(B::NAN);
 }
 
-impl<B: AssocConstNan<Value = B>> Object<B> {
+impl_simple_trait_as_inherent!((AssocConstNan<Value = B>); [Object]; {
     /// Not a Number (NaN) value for as an associated constant.
     pub const NAN: Self = Object(B::NAN);
-}
+
+});
 
 /// Functions defining a Not a Number (NaN) value.
 pub trait NanFns: FnNan + IsNan {}
@@ -348,13 +361,14 @@ impl<B: FnNan> FnNan for Object<B> {
     }
 }
 
-impl<B: FnNan> Object<B> {
+impl_simple_trait_as_inherent!(FnNan; [Object]; {
     /// Not a Number (NaN) value.
     #[inline(always)]
     pub fn nan() -> Self {
         Object(B::nan())
     }
-}
+
+});
 
 /// Returns `true` if `self` is NaN and `false` otherwise.
 ///
@@ -372,13 +386,14 @@ impl<B: IsNan> IsNan for Object<B> {
     }
 }
 
-impl<B: IsNan> Object<B> {
+impl_simple_trait_as_inherent!(IsNan; [Object]; {
     /// Returns `true` if `self` is NaN and `false` otherwise.
     #[inline(always)]
     pub fn is_nan(self) -> bool {
         <B as IsNan>::is_nan(self.0)
     }
-}
+
+});
 
 macro_rules! impl_elem_traits_for_int {
     ($ty:ty) => {

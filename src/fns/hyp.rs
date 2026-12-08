@@ -29,13 +29,14 @@ impl<B: Sinh> Sinh for Object<B> {
     }
 }
 
-impl<B: Sinh> Object<B> {
+impl_simple_trait_as_inherent!(Sinh; [Object]; {
     /// Hyperbolic sine function.
     #[inline(always)]
     pub fn sinh(self) -> Object<<B as Sinh>::Output> {
         Object(<B as Sinh>::sinh(self.0))
     }
-}
+
+});
 
 /// Hyperbolic cosine function.
 pub trait Cosh {
@@ -55,13 +56,14 @@ impl<B: Cosh> Cosh for Object<B> {
     }
 }
 
-impl<B: Cosh> Object<B> {
+impl_simple_trait_as_inherent!(Cosh; [Object]; {
     /// Hyperbolic cosine function.
     #[inline(always)]
     pub fn cosh(self) -> Object<<B as Cosh>::Output> {
         Object(<B as Cosh>::cosh(self.0))
     }
-}
+
+});
 
 /// Hyperbolic tangent function.
 pub trait Tanh {
@@ -81,13 +83,14 @@ impl<B: Tanh> Tanh for Object<B> {
     }
 }
 
-impl<B: Tanh> Object<B> {
+impl_simple_trait_as_inherent!(Tanh; [Object]; {
     /// Hyperbolic tangent function.
     #[inline(always)]
     pub fn tanh(self) -> Object<<B as Tanh>::Output> {
         Object(<B as Tanh>::tanh(self.0))
     }
-}
+
+});
 
 /// Kit of checked hyperbolic functions.
 pub trait CheckedHypFns: CheckedSinh + CheckedCosh {}
@@ -113,7 +116,7 @@ impl<B: CheckedSinh> CheckedSinh for Object<B> {
     }
 }
 
-impl<B: CheckedSinh> Object<B> {
+impl_simple_trait_as_inherent!(CheckedSinh; [Object]; {
     /// Hyperbolic sine function.
     ///
     /// Returns `None` if the result is not finite.
@@ -121,7 +124,8 @@ impl<B: CheckedSinh> Object<B> {
     pub fn checked_sinh(self) -> Option<Object<<B as CheckedSinh>::Output>> {
         <B as CheckedSinh>::checked_sinh(self.0).map(Object)
     }
-}
+
+});
 
 /// Hyperbolic cosine function.
 ///
@@ -143,7 +147,7 @@ impl<B: CheckedCosh> CheckedCosh for Object<B> {
     }
 }
 
-impl<B: CheckedCosh> Object<B> {
+impl_simple_trait_as_inherent!(CheckedCosh; [Object]; {
     /// Hyperbolic cosine function.
     ///
     /// Returns `None` if the result is not finite.
@@ -151,7 +155,8 @@ impl<B: CheckedCosh> Object<B> {
     pub fn checked_cosh(self) -> Option<Object<<B as CheckedCosh>::Output>> {
         <B as CheckedCosh>::checked_cosh(self.0).map(Object)
     }
-}
+
+});
 
 // No checked `atanh` because it does not have restricted domain.
 
@@ -177,13 +182,14 @@ impl<B: Asinh> Asinh for Object<B> {
     }
 }
 
-impl<B: Asinh> Object<B> {
+impl_simple_trait_as_inherent!(Asinh; [Object]; {
     /// Inverse hyperbolic sine function.
     #[inline(always)]
     pub fn asinh(self) -> Object<<B as Asinh>::Output> {
         Object(<B as Asinh>::asinh(self.0))
     }
-}
+
+});
 
 /// Inverse hyperbolic cosine function.
 pub trait Acosh {
@@ -203,13 +209,14 @@ impl<B: Acosh> Acosh for Object<B> {
     }
 }
 
-impl<B: Acosh> Object<B> {
+impl_simple_trait_as_inherent!(Acosh; [Object]; {
     /// Inverse hyperbolic cosine function.
     #[inline(always)]
     pub fn acosh(self) -> Object<<B as Acosh>::Output> {
         Object(<B as Acosh>::acosh(self.0))
     }
-}
+
+});
 
 /// Inverse hyperbolic tangent function.
 pub trait Atanh {
@@ -229,13 +236,14 @@ impl<B: Atanh> Atanh for Object<B> {
     }
 }
 
-impl<B: Atanh> Object<B> {
+impl_simple_trait_as_inherent!(Atanh; [Object]; {
     /// Inverse hyperbolic tangent function.
     #[inline(always)]
     pub fn atanh(self) -> Object<<B as Atanh>::Output> {
         Object(<B as Atanh>::atanh(self.0))
     }
-}
+
+});
 
 /// Kit of checked inverse hyperbolic functions.
 pub trait CheckedInvHypFns<Rhs = Self>: /*CheckedAsinh +*/ CheckedAcosh + CheckedAtanh {}
@@ -270,7 +278,7 @@ impl<B: CheckedAcosh> CheckedAcosh for Object<B> {
     }
 }
 
-impl<B: CheckedAcosh> Object<B> {
+impl_simple_trait_as_inherent!(CheckedAcosh; [Object]; {
     /// Inverse hyperbolic cosine function.
     ///
     /// Returns `None` if the result is not finite.
@@ -278,7 +286,8 @@ impl<B: CheckedAcosh> Object<B> {
     pub fn checked_acosh(self) -> Option<Object<<B as CheckedAcosh>::Output>> {
         <B as CheckedAcosh>::checked_acosh(self.0).map(Object)
     }
-}
+
+});
 
 /// Inverse hyperbolic tangent function.
 ///
@@ -300,7 +309,7 @@ impl<B: CheckedAtanh> CheckedAtanh for Object<B> {
     }
 }
 
-impl<B: CheckedAtanh> Object<B> {
+impl_simple_trait_as_inherent!(CheckedAtanh; [Object]; {
     /// Inverse hyperbolic tangent function.
     ///
     /// Returns `None` if the result is not finite.
@@ -308,7 +317,8 @@ impl<B: CheckedAtanh> Object<B> {
     pub fn checked_atanh(self) -> Option<Object<<B as CheckedAtanh>::Output>> {
         <B as CheckedAtanh>::checked_atanh(self.0).map(Object)
     }
-}
+
+});
 
 #[cfg(any(feature = "std", feature = "libm"))]
 macro_rules! impl_hyp_traits_for_float {

@@ -38,14 +38,15 @@ impl<B: CheckedMulAdd<Output = B>> CheckedMulAdd for Object<B> {
     }
 }
 
-impl<B: CheckedMulAdd<Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((CheckedMulAdd<Output = B>); [Object]; {
     /// Checked fused multiply-add. Computes `(self * a) + b`, returning `None`
     /// if overflow occurred or the result is not finite.
     #[inline(always)]
     pub fn checked_mul_add(self, a: Self, b: Self) -> Option<Self> {
         <B as CheckedMulAdd>::checked_mul_add(self.0, a.0, b.0).map(Object)
     }
-}
+
+});
 
 /// Kit of checked arithmetic operations.
 pub trait CheckedArithOps<Rhs = Self>:
@@ -85,14 +86,15 @@ impl<B: CheckedRem<Output = B>> CheckedRem for Object<B> {
     }
 }
 
-impl<B: CheckedRem<Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((CheckedRem<Output = B>); [Object]; {
     /// Checked remainder. Computes `self % other`, returning `None` if `other
     /// == 0` or the division results in overflow.
     #[inline(always)]
     pub fn checked_rem(self, other: Self) -> Option<Self> {
         <B as CheckedRem>::checked_rem(self.0, other.0).map(Object)
     }
-}
+
+});
 
 /// Checked simultaneous quotient and remainder. Computes
 /// `(self / other, self % other)`, returning `None` if `other == 0` or the
@@ -117,7 +119,7 @@ impl<B: CheckedDivRem<B, Output = B>> CheckedDivRem<Object<B>> for Object<B> {
     }
 }
 
-impl<B: CheckedDivRem<B, Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((CheckedDivRem<B, Output = B>); [Object]; {
     /// Checked simultaneous quotient and remainder. Computes
     /// `(self / other, self % other)`, returning `None` if `other == 0` or the
     /// division results in overflow.
@@ -126,7 +128,8 @@ impl<B: CheckedDivRem<B, Output = B>> Object<B> {
         <B as CheckedDivRem<B>>::checked_div_rem(self.0, other.0)
             .map(|(a, b)| (Object(a), Object(b)))
     }
-}
+
+});
 
 /// Kit of checked Euclidean division operations.
 pub trait CheckedEuclidOps<Rhs>:
@@ -158,14 +161,15 @@ impl<B: CheckedDivEuclid<Output = B>> CheckedDivEuclid for Object<B> {
     }
 }
 
-impl<B: CheckedDivEuclid<Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((CheckedDivEuclid<Output = B>); [Object]; {
     /// Checked Euclidean division. Computes `self.div_euclid(other)`,
     /// returning `None` if `other == 0` or the division results in overflow.
     #[inline(always)]
     pub fn checked_div_euclid(self, other: Self) -> Option<Self> {
         <B as CheckedDivEuclid>::checked_div_euclid(self.0, other.0).map(Object)
     }
-}
+
+});
 
 /// Checked Euclidean remainder. Computes `self.rem_euclid(other)`, returning
 /// `None` if `other == 0` or the division results in overflow.
@@ -187,14 +191,15 @@ impl<B: CheckedRemEuclid<Output = B>> CheckedRemEuclid for Object<B> {
     }
 }
 
-impl<B: CheckedRemEuclid<Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((CheckedRemEuclid<Output = B>); [Object]; {
     /// Checked Euclidean remainder. Computes `self.rem_euclid(other)`,
     /// returning `None` if `other == 0` or the division results in overflow.
     #[inline(always)]
     pub fn checked_rem_euclid(self, other: Self) -> Option<Self> {
         <B as CheckedRemEuclid>::checked_rem_euclid(self.0, other.0).map(Object)
     }
-}
+
+});
 
 /// Checked simultaneous Euclidean quotient and remainder. Computes
 /// `(self.div_euclid(other), self.rem_euclid(other))`, returning `None` if
@@ -219,7 +224,7 @@ impl<B: CheckedDivRemEuclid<Output = B>> CheckedDivRemEuclid for Object<B> {
     }
 }
 
-impl<B: CheckedDivRemEuclid<Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((CheckedDivRemEuclid<Output = B>); [Object]; {
     /// Checked simultaneous Euclidean quotient and remainder. Computes
     /// `(self.div_euclid(other), self.rem_euclid(other))`, returning `None` if
     /// `other == 0` or the division results in overflow.
@@ -228,7 +233,8 @@ impl<B: CheckedDivRemEuclid<Output = B>> Object<B> {
         <B as CheckedDivRemEuclid>::checked_div_rem_euclid(self.0, other.0)
             .map(|(a, b)| (Object(a), Object(b)))
     }
-}
+
+});
 
 /// Kit of checked field operations.
 pub trait CheckedFieldOps<Rhs = Self>:
@@ -260,14 +266,15 @@ impl<B: CheckedDiv<Output = B>> CheckedDiv for Object<B> {
     }
 }
 
-impl<B: CheckedDiv<Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((CheckedDiv<Output = B>); [Object]; {
     /// Checked division. Computes `self / other`, returning `None` if `other ==
     /// 0` or the division results in overflow.
     #[inline(always)]
     pub fn checked_div(self, other: Self) -> Option<Self> {
         <B as CheckedDiv>::checked_div(self.0, other.0).map(Object)
     }
-}
+
+});
 
 /// Checked reciprocal. Computes `1 / self`, returning `None` if `self == 0`
 /// or the division results in overflow.
@@ -289,14 +296,15 @@ impl<B: CheckedRcp<Output = B>> CheckedRcp for Object<B> {
     }
 }
 
-impl<B: CheckedRcp<Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((CheckedRcp<Output = B>); [Object]; {
     /// Checked reciprocal. Computes `1 / self`, returning `None` if `self == 0`
     /// or the division results in overflow.
     #[inline(always)]
     pub fn checked_rcp(self) -> Option<Self> {
         <B as CheckedRcp>::checked_rcp(self.0).map(Object)
     }
-}
+
+});
 
 /// Kit of checked ring operations.
 pub trait CheckedRingOps<Rhs = Self>:
@@ -337,14 +345,15 @@ impl<B: CheckedAdd<Output = B>> CheckedAdd for Object<B> {
     }
 }
 
-impl<B: CheckedAdd<Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((CheckedAdd<Output = B>); [Object]; {
     /// Checked addition. Computes `self + other`, returning `None` if overflow
     /// or occurred.
     #[inline(always)]
     pub fn checked_add(self, other: Self) -> Option<Self> {
         <B as CheckedAdd>::checked_add(self.0, other.0).map(Object)
     }
-}
+
+});
 
 /// Checked subtraction. Computes `self - other`, returning `None` if
 /// overflow occurred.
@@ -366,14 +375,15 @@ impl<B: CheckedSub<Output = B>> CheckedSub for Object<B> {
     }
 }
 
-impl<B: CheckedSub<Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((CheckedSub<Output = B>); [Object]; {
     /// Checked subtraction. Computes `self - other`, returning `None` if
     /// overflow occurred.
     #[inline(always)]
     pub fn checked_sub(self, other: Self) -> Option<Self> {
         <B as CheckedSub>::checked_sub(self.0, other.0).map(Object)
     }
-}
+
+});
 
 /// Checked multiplication. Computes `self * other`, returning `None` if
 /// overflow occurred.
@@ -395,14 +405,15 @@ impl<B: CheckedMul<Output = B>> CheckedMul for Object<B> {
     }
 }
 
-impl<B: CheckedMul<Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((CheckedMul<Output = B>); [Object]; {
     /// Checked multiplication. Computes `self * other`, returning `None` if
     /// overflow occurred.
     #[inline(always)]
     pub fn checked_mul(self, other: Self) -> Option<Self> {
         <B as CheckedMul>::checked_mul(self.0, other.0).map(Object)
     }
-}
+
+});
 
 /// Checked negation. Computes `-self`, returning `None` if `self == MIN`.
 pub trait CheckedNeg {
@@ -422,13 +433,14 @@ impl<B: CheckedNeg<Output = B>> CheckedNeg for Object<B> {
     }
 }
 
-impl<B: CheckedNeg<Output = B>> Object<B> {
+impl_simple_trait_as_inherent!((CheckedNeg<Output = B>); [Object]; {
     /// Checked negation. Computes `-self`, returning `None` if `self == MIN`.
     #[inline(always)]
     pub fn checked_neg(self) -> Option<Self> {
         <B as CheckedNeg>::checked_neg(self.0).map(Object)
     }
-}
+
+});
 
 macro_rules! impl_checked_field_traits_for_ints {
     ($($ty:ty),*) => {

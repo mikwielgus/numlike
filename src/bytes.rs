@@ -29,14 +29,15 @@ impl<B: ToBeBytes> ToBeBytes for Object<B> {
     }
 }
 
-impl<B: ToBeBytes> Object<B> {
+impl_simple_trait_as_inherent!(ToBeBytes; [Object]; {
     /// Returns the memory representation of this number as a byte array in
     /// big-endian (network) byte order.
     #[inline(always)]
     pub fn to_be_bytes(self) -> <B as ToBeBytes>::Output {
         <B as ToBeBytes>::to_be_bytes(self.0)
     }
-}
+
+});
 
 /// Returns the memory representation of this value as a byte array in
 /// little-endian byte order.
@@ -58,14 +59,15 @@ impl<B: ToLeBytes> ToLeBytes for Object<B> {
     }
 }
 
-impl<B: ToLeBytes> Object<B> {
+impl_simple_trait_as_inherent!(ToLeBytes; [Object]; {
     /// Returns the memory representation of this number as a byte array in
     /// little-endian byte order.
     #[inline(always)]
     pub fn to_le_bytes(self) -> <B as ToLeBytes>::Output {
         <B as ToLeBytes>::to_le_bytes(self.0)
     }
-}
+
+});
 
 /// Returns the memory representation of this value as a byte array in native
 /// byte order.
@@ -90,14 +92,15 @@ impl<B: ToNeBytes> ToNeBytes for Object<B> {
     }
 }
 
-impl<B: ToNeBytes> Object<B> {
+impl_simple_trait_as_inherent!(ToNeBytes; [Object]; {
     /// Returns the memory representation of this number as a byte array in
     /// native byte order.
     #[inline(always)]
     pub fn to_ne_bytes(self) -> <B as ToNeBytes>::Output {
         <B as ToNeBytes>::to_ne_bytes(self.0)
     }
-}
+
+});
 
 /// Creates a value from its representation as a byte array in big-endian byte
 /// order.
@@ -119,14 +122,15 @@ impl<B: FromBeBytes> FromBeBytes for Object<B> {
     }
 }
 
-impl<B: FromBeBytes> Object<B> {
+impl_simple_trait_as_inherent!(FromBeBytes; [Object]; {
     /// Creates a value from its representation as a byte array in big-endian
     /// byte order.
     #[inline(always)]
     pub fn from_be_bytes(bytes: <B as FromBeBytes>::Output) -> Self {
         Object(<B as FromBeBytes>::from_be_bytes(bytes))
     }
-}
+
+});
 
 /// Creates a value from its representation as a byte array in little-endian
 /// byte order.
@@ -148,14 +152,15 @@ impl<B: FromLeBytes> FromLeBytes for Object<B> {
     }
 }
 
-impl<B: FromLeBytes> Object<B> {
+impl_simple_trait_as_inherent!(FromLeBytes; [Object]; {
     /// Creates a value from its representation as a byte array in little-endian
     /// byte order.
     #[inline(always)]
     pub fn from_le_bytes(bytes: <B as FromLeBytes>::Output) -> Self {
         Object(<B as FromLeBytes>::from_le_bytes(bytes))
     }
-}
+
+});
 
 /// Creates a value from its representation as a byte array in native byte
 /// order.
@@ -183,7 +188,7 @@ impl<B: FromNeBytes> FromNeBytes for Object<B> {
     }
 }
 
-impl<B: FromNeBytes> Object<B> {
+impl_simple_trait_as_inherent!(FromNeBytes; [Object]; {
     /// Creates a value from its representation as a byte array in native byte
     /// order.
     ///
@@ -193,7 +198,8 @@ impl<B: FromNeBytes> Object<B> {
     pub fn from_ne_bytes(bytes: <B as FromNeBytes>::Output) -> Self {
         Object(<B as FromNeBytes>::from_ne_bytes(bytes))
     }
-}
+
+});
 
 macro_rules! impl_bytes_traits {
     ($ty:ty) => {

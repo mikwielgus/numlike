@@ -26,13 +26,14 @@ impl<B: Exp> Exp for Object<B> {
     }
 }
 
-impl<B: Exp> Object<B> {
+impl_simple_trait_as_inherent!(Exp; [Object]; {
     /// Returns `e^(self)` (the exponential function).
     #[inline(always)]
     pub fn exp(self) -> Object<<B as Exp>::Output> {
         Object(<B as Exp>::exp(self.0))
     }
-}
+
+});
 
 /// Returns `2^(self)`.
 pub trait Exp2 {
@@ -52,13 +53,14 @@ impl<B: Exp2> Exp2 for Object<B> {
     }
 }
 
-impl<B: Exp2> Object<B> {
+impl_simple_trait_as_inherent!(Exp2; [Object]; {
     /// Returns `2^(self)`.
     #[inline(always)]
     pub fn exp2(self) -> Object<<B as Exp2>::Output> {
         Object(<B as Exp2>::exp2(self.0))
     }
-}
+
+});
 
 /// Returns `e^(self) - 1` in a way that is accurate even if the
 /// number is close to zero.
@@ -80,14 +82,15 @@ impl<B: ExpM1> ExpM1 for Object<B> {
     }
 }
 
-impl<B: ExpM1> Object<B> {
+impl_simple_trait_as_inherent!(ExpM1; [Object]; {
     /// Returns `e^(self) - 1` in a way that is accurate even if the
     /// number is close to zero.
     #[inline(always)]
     pub fn exp_m1(self) -> Object<<B as ExpM1>::Output> {
         Object(<B as ExpM1>::exp_m1(self.0))
     }
-}
+
+});
 
 /// Kit of checked exponential functions.
 pub trait CheckedExpFns: CheckedExp + CheckedExp2 + CheckedExpM1 {}
@@ -113,7 +116,7 @@ impl<B: CheckedExp> CheckedExp for Object<B> {
     }
 }
 
-impl<B: CheckedExp> Object<B> {
+impl_simple_trait_as_inherent!(CheckedExp; [Object]; {
     /// Returns `e^(self)`, (the exponential function).
     ///
     /// Returns `None` if the result is not finite.
@@ -121,7 +124,8 @@ impl<B: CheckedExp> Object<B> {
     pub fn checked_exp(self) -> Option<Object<<B as CheckedExp>::Output>> {
         <B as CheckedExp>::checked_exp(self.0).map(Object)
     }
-}
+
+});
 
 /// Returns `2^(self)`.
 ///
@@ -143,7 +147,7 @@ impl<B: CheckedExp2> CheckedExp2 for Object<B> {
     }
 }
 
-impl<B: CheckedExp2> Object<B> {
+impl_simple_trait_as_inherent!(CheckedExp2; [Object]; {
     /// Returns `2^(self)`.
     ///
     /// Returns `None` if the result is not finite.
@@ -151,7 +155,8 @@ impl<B: CheckedExp2> Object<B> {
     pub fn checked_exp2(self) -> Option<Object<<B as CheckedExp2>::Output>> {
         <B as CheckedExp2>::checked_exp2(self.0).map(Object)
     }
-}
+
+});
 
 /// Returns `e^(self) - 1` in a way that is accurate even if the
 /// number is close to zero.
@@ -175,7 +180,7 @@ impl<B: CheckedExpM1> CheckedExpM1 for Object<B> {
     }
 }
 
-impl<B: CheckedExpM1> Object<B> {
+impl_simple_trait_as_inherent!(CheckedExpM1; [Object]; {
     /// Returns `e^(self) - 1` in a way that is accurate even if the
     /// number is close to zero.
     ///
@@ -184,7 +189,8 @@ impl<B: CheckedExpM1> Object<B> {
     pub fn checked_exp_m1(self) -> Option<Object<<B as CheckedExpM1>::Output>> {
         <B as CheckedExpM1>::checked_exp_m1(self.0).map(Object)
     }
-}
+
+});
 
 #[cfg(any(feature = "std", feature = "libm"))]
 macro_rules! impl_exp_traits_for_float {

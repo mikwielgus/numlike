@@ -23,13 +23,14 @@ impl<B: IsPositive> IsPositive for Object<B> {
     }
 }
 
-impl<B: IsPositive> Object<B> {
+impl_simple_trait_as_inherent!(IsPositive; [Object]; {
     /// Returns `true` if `self` is positive and `false` otherwise.
     #[inline(always)]
     pub fn is_positive(self) -> bool {
         <B as IsPositive>::is_positive(self.0)
     }
-}
+
+});
 
 /// Returns `true` if `self` is negative and `false` otherwise.
 pub trait IsNegative {
@@ -44,13 +45,14 @@ impl<B: IsNegative> IsNegative for Object<B> {
     }
 }
 
-impl<B: IsNegative> Object<B> {
+impl_simple_trait_as_inherent!(IsNegative; [Object]; {
     /// Returns `true` if `self` is negative and `false` otherwise.
     #[inline(always)]
     pub fn is_negative(self) -> bool {
         <B as IsNegative>::is_negative(self.0)
     }
-}
+
+});
 
 /// Returns a number representing sign of `self`.
 ///
@@ -74,13 +76,14 @@ impl<B: Sgn> Sgn for Object<B> {
     }
 }
 
-impl<B: Sgn> Object<B> {
+impl_simple_trait_as_inherent!(Sgn; [Object]; {
     /// Returns a number representing sign of `self`.
     #[inline(always)]
     pub fn sgn(self) -> Object<<B as Sgn>::Output> {
         Object(<B as Sgn>::sgn(self.0))
     }
-}
+
+});
 
 /// Computes the absolute value of `self`.
 ///
@@ -108,13 +111,14 @@ impl<B: Abs> Abs for Object<B> {
     }
 }
 
-impl<B: Abs> Object<B> {
+impl_simple_trait_as_inherent!(Abs; [Object]; {
     /// Computes the absolute value of `self`.
     #[inline(always)]
     pub fn abs(self) -> Object<<B as Abs>::Output> {
         Object(<B as Abs>::abs(self.0))
     }
-}
+
+});
 
 /// Checked absolute value. Computes `self.abs()`, returning `None` if
 /// `self` is the minimum value of a signed integer type.
@@ -136,14 +140,15 @@ impl<B: CheckedAbs> CheckedAbs for Object<B> {
     }
 }
 
-impl<B: CheckedAbs> Object<B> {
+impl_simple_trait_as_inherent!(CheckedAbs; [Object]; {
     /// Checked absolute value. Computes `self.abs()`, returning `None` if
     /// `self` is the minimum value of a signed integer type.
     #[inline(always)]
     pub fn checked_abs(self) -> Option<Object<<B as CheckedAbs>::Output>> {
         <B as CheckedAbs>::checked_abs(self.0).map(Object)
     }
-}
+
+});
 
 macro_rules! impl_sign_traits_for_unsigned_int {
     ($ty:ty, $tests_mod:ident) => {

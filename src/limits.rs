@@ -52,10 +52,11 @@ impl<B: Digits> Digits for Object<B> {
     const DIGITS: u32 = <B as Digits>::DIGITS;
 }
 
-impl<B: Digits> Object<B> {
+impl_simple_trait_as_inherent!(Digits; [Object]; {
     /// Approximate number of significant digits in base 10 of a floating-point type.
     pub const DIGITS: u32 = <B as Digits>::DIGITS;
-}
+
+});
 
 /// Number of significant digits in base 2 of a floating-point type.
 ///
@@ -74,10 +75,11 @@ impl<B: MantissaDigits> MantissaDigits for Object<B> {
     const MANTISSA_DIGITS: u32 = <B as MantissaDigits>::MANTISSA_DIGITS;
 }
 
-impl<B: MantissaDigits> Object<B> {
+impl_simple_trait_as_inherent!(MantissaDigits; [Object]; {
     /// Number of significant digits in base 2 of a floating-point type.
     pub const MANTISSA_DIGITS: u32 = <B as MantissaDigits>::MANTISSA_DIGITS;
-}
+
+});
 
 /// [Machine epsilon](https://en.wikipedia.org/wiki/Machine_epsilon) value for
 /// this floating-point type.
@@ -97,11 +99,12 @@ impl<B: Epsilon> Epsilon for Object<B> {
     const EPSILON: Self = Object(<B as Epsilon>::EPSILON);
 }
 
-impl<B: Epsilon> Object<B> {
+impl_simple_trait_as_inherent!(Epsilon; [Object]; {
     /// [Machine epsilon](https://en.wikipedia.org/wiki/Machine_epsilon) value
     /// for this floating-point type.
     pub const EPSILON: Self = Object(<B as Epsilon>::EPSILON);
-}
+
+});
 
 /// The minimum base-2 exponent according to the C definition.
 ///
@@ -121,10 +124,11 @@ impl<B: MinExponent> MinExponent for Object<B> {
     const MIN_EXPONENT: i32 = <B as MinExponent>::MIN_EXPONENT;
 }
 
-impl<B: MinExponent> Object<B> {
+impl_simple_trait_as_inherent!(MinExponent; [Object]; {
     /// The minimum base-2 exponent according to C definition.
     pub const MIN_EXPONENT: i32 = <B as MinExponent>::MIN_EXPONENT;
-}
+
+});
 
 /// The maximum base-2 exponent according to the C definition.
 ///
@@ -144,10 +148,11 @@ impl<B: MaxExponent> MaxExponent for Object<B> {
     const MAX_EXPONENT: i32 = <B as MaxExponent>::MAX_EXPONENT;
 }
 
-impl<B: MaxExponent> Object<B> {
+impl_simple_trait_as_inherent!(MaxExponent; [Object]; {
     /// The maximum base-2 exponent according to the C definition.
     pub const MAX_EXPONENT: i32 = <B as MaxExponent>::MAX_EXPONENT;
-}
+
+});
 
 /// Minimum possible normal power of 10 exponent.
 pub trait MinBase10Exponent {
@@ -159,10 +164,11 @@ impl<B: MinBase10Exponent> MinBase10Exponent for Object<B> {
     const MIN_BASE_10_EXPONENT: i32 = <B as MinBase10Exponent>::MIN_BASE_10_EXPONENT;
 }
 
-impl<B: MinBase10Exponent> Object<B> {
+impl_simple_trait_as_inherent!(MinBase10Exponent; [Object]; {
     /// Minimum possible normal power of 10 exponent.
     pub const MIN_BASE_10_EXPONENT: i32 = <B as MinBase10Exponent>::MIN_BASE_10_EXPONENT;
-}
+
+});
 
 /// Maximum possible power of 10 exponent.
 pub trait MaxBase10Exponent {
@@ -174,10 +180,11 @@ impl<B: MaxBase10Exponent> MaxBase10Exponent for Object<B> {
     const MAX_BASE_10_EXPONENT: i32 = <B as MaxBase10Exponent>::MAX_BASE_10_EXPONENT;
 }
 
-impl<B: MaxBase10Exponent> Object<B> {
+impl_simple_trait_as_inherent!(MaxBase10Exponent; [Object]; {
     /// Maximum possible power of 10 exponent.
     pub const MAX_BASE_10_EXPONENT: i32 = <B as MaxBase10Exponent>::MAX_BASE_10_EXPONENT;
-}
+
+});
 
 /// Kit of all defined limits for a numeric type.
 pub trait Limits: Bounds + Bits {}
@@ -193,10 +200,11 @@ impl<B: Bits> Bits for Object<B> {
     const BITS: u32 = <B as Bits>::BITS;
 }
 
-impl<B: Bits> Object<B> {
+impl_simple_trait_as_inherent!(Bits; [Object]; {
     /// The size of this type in bits.
     pub const BITS: u32 = <B as Bits>::BITS;
-}
+
+});
 
 /// Kit of all defined minimum and maximum value limits for a numeric type.
 pub trait Bounds: FiniteBounds + ExtendedBounds + ExactIntegerBounds {}
@@ -216,10 +224,11 @@ impl<B: MinFinite> MinFinite for Object<B> {
     const MIN_FINITE: Self = Object(<B as MinFinite>::MIN_FINITE);
 }
 
-impl<B: MinFinite> Object<B> {
+impl_simple_trait_as_inherent!(MinFinite; [Object]; {
     /// Smallest finite value.
     pub const MIN_FINITE: Self = Object(<B as MinFinite>::MIN_FINITE);
-}
+
+});
 
 /// Largest finite value.
 pub trait MaxFinite {
@@ -231,10 +240,11 @@ impl<B: MaxFinite> MaxFinite for Object<B> {
     const MAX_FINITE: Self = Object(<B as MaxFinite>::MAX_FINITE);
 }
 
-impl<B: MaxFinite> Object<B> {
+impl_simple_trait_as_inherent!(MaxFinite; [Object]; {
     /// Largest finite value.
     pub const MAX_FINITE: Self = Object(<B as MaxFinite>::MAX_FINITE);
-}
+
+});
 
 /// Kit of the extended (i.e. also containing negative and positive
 /// infinities) minimum and maximum values of a numeric type.
@@ -251,10 +261,11 @@ impl<B: MinExtended> MinExtended for Object<B> {
     const MIN_EXTENDED: Self = Object(<B as MinExtended>::MIN_EXTENDED);
 }
 
-impl<B: MinExtended> Object<B> {
+impl_simple_trait_as_inherent!(MinExtended; [Object]; {
     /// Negative infinity if present in the type, otherwise smallest finite value.
     pub const MIN_EXTENDED: Self = Object(<B as MinExtended>::MIN_EXTENDED);
-}
+
+});
 
 /// Positive infinity if present in the type, otherwise greatest finite value.
 pub trait MaxExtended {
@@ -266,10 +277,11 @@ impl<B: MaxExtended> MaxExtended for Object<B> {
     const MAX_EXTENDED: Self = Object(<B as MaxExtended>::MAX_EXTENDED);
 }
 
-impl<B: MaxExtended> Object<B> {
+impl_simple_trait_as_inherent!(MaxExtended; [Object]; {
     /// Positive infinity if present in the type, otherwise greatest finite value.
     pub const MAX_EXTENDED: Self = Object(<B as MaxExtended>::MAX_EXTENDED);
-}
+
+});
 
 /// Kit of the minimum and maximum exact integer values of a numeric type.
 pub trait ExactIntegerBounds: MinExactInteger + MaxExactInteger {}
@@ -297,11 +309,12 @@ impl<B: MinExactInteger> MinExactInteger for Object<B> {
     const MIN_EXACT_INTEGER: Self = Object(<B as MinExactInteger>::MIN_EXACT_INTEGER);
 }
 
-impl<B: MinExactInteger> Object<B> {
+impl_simple_trait_as_inherent!(MinExactInteger; [Object]; {
     /// Minimum integer that can be represented exactly in this type, with no
     /// other integer converting to the same value.
     pub const MIN_EXACT_INTEGER: Self = Object(<B as MinExactInteger>::MIN_EXACT_INTEGER);
-}
+
+});
 
 /// Maximum integer that can be represented exactly in this type, with no other
 /// integer converting to the same value.
@@ -324,11 +337,12 @@ impl<B: MaxExactInteger> MaxExactInteger for Object<B> {
     const MAX_EXACT_INTEGER: Self = Object(<B as MaxExactInteger>::MAX_EXACT_INTEGER);
 }
 
-impl<B: MaxExactInteger> Object<B> {
+impl_simple_trait_as_inherent!(MaxExactInteger; [Object]; {
     /// Maximum integer that can be represented exactly in this type, with no
     /// other integer converting to the same value.
     pub const MAX_EXACT_INTEGER: Self = Object(<B as MaxExactInteger>::MAX_EXACT_INTEGER);
-}
+
+});
 
 /// Kit of the minimum positive and maximum negative values of a numeric
 /// type.
@@ -348,10 +362,11 @@ impl<B: MinPositive> MinPositive for Object<B> {
     const MIN_POSITIVE: Self = Object(<B as MinPositive>::MIN_POSITIVE);
 }
 
-impl<B: MinPositive> Object<B> {
+impl_simple_trait_as_inherent!(MinPositive; [Object]; {
     /// The minimum positive value of a numeric type.
     pub const MIN_POSITIVE: Self = Object(<B as MinPositive>::MIN_POSITIVE);
-}
+
+});
 
 /// The maximum negative value of a numeric type.
 ///
@@ -366,10 +381,11 @@ impl<B: MaxNegative> MaxNegative for Object<B> {
     const MAX_NEGATIVE: Self = Object(<B as MaxNegative>::MAX_NEGATIVE);
 }
 
-impl<B: MaxNegative> Object<B> {
+impl_simple_trait_as_inherent!(MaxNegative; [Object]; {
     /// The maximum negative value of a numeric type.
     pub const MAX_NEGATIVE: Self = Object(<B as MaxNegative>::MAX_NEGATIVE);
-}
+
+});
 
 /// Kit of the ratio-minimizing and -maximizing denominator values of a
 /// numeric type.
@@ -395,11 +411,12 @@ impl<B: MinimizerDenom> MinimizerDenom for Object<B> {
     const MINIMIZER_DENOM: Self = Object(<B as MinimizerDenom>::MINIMIZER_DENOM);
 }
 
-impl<B: MinimizerDenom> Object<B> {
+impl_simple_trait_as_inherent!(MinimizerDenom; [Object]; {
     /// Denominator of the minimum possible ratio with numerator and denominator of
     /// this type.
     pub const MINIMIZER_DENOM: Self = Object(<B as MinimizerDenom>::MINIMIZER_DENOM);
-}
+
+});
 
 /// Denominator of the maximum possible ratio with numerator and denominator of
 /// this type.
@@ -416,11 +433,12 @@ impl<B: MaximizerDenom> MaximizerDenom for Object<B> {
     const MAXIMIZER_DENOM: Self = Object(<B as MaximizerDenom>::MAXIMIZER_DENOM);
 }
 
-impl<B: MaximizerDenom> Object<B> {
+impl_simple_trait_as_inherent!(MaximizerDenom; [Object]; {
     /// Denominator of the maximum possible ratio with numerator and denominator
     /// of this type.
     pub const MAXIMIZER_DENOM: Self = Object(<B as MaximizerDenom>::MAXIMIZER_DENOM);
-}
+
+});
 
 macro_rules! impl_limits_traits_for_int {
     ($ty:ty) => {
