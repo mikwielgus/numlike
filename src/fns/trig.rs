@@ -179,19 +179,17 @@ pub trait Atan2<Rhs> {
     fn atan2(self, rhs: Rhs) -> Self::Output;
 }
 
-impl<B, Rhs> Atan2<Rhs> for Object<B>
-where
-    B: Atan2<Rhs>,
-{
+impl_rhs_trait_as_trait!(Atan2; [Object]; {
     type Output = Object<<B as Atan2<Rhs>>::Output>;
 
     #[inline(always)]
     fn atan2(self, rhs: Rhs) -> Self::Output {
         Object(<B as Atan2<Rhs>>::atan2(self.0, rhs))
     }
-}
 
-impl<B> Object<B> {
+});
+
+impl_rhs_trait_as_inherent!(Atan2; [Object]; {
     /// Computes the four quadrant arctangent of `self` (`y`) and `rhs` (`x`) in radians.
     #[inline(always)]
     pub fn atan2<Rhs>(self, rhs: Rhs) -> Object<<B as Atan2<Rhs>>::Output>
@@ -200,7 +198,8 @@ impl<B> Object<B> {
     {
         Object(<B as Atan2<Rhs>>::atan2(self.0, rhs))
     }
-}
+
+});
 
 /// Kit of classical inverse trigonometric functions.
 pub trait ClassicalInvTrigFns<Rhs = Self>: Asin + Acos + Atan {}

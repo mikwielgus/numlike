@@ -218,17 +218,6 @@ macro_rules! for_misc {
     };
 }
 
-macro_rules! impl_simple_trait_as_inherent {
-    ($bound:tt; [$first:ident $(, $rest:ident)* $(,)?]; { $($items:item)* }) => {
-        #[allow(missing_docs)]
-        impl<B: $bound> $first<B> {
-            $($items)*
-        }
-        impl_simple_trait_as_inherent!($bound; [$($rest),*]; { $($items)* });
-    };
-    ($bound:tt; []; { $($items:item)* }) => {};
-}
-
 macro_rules! impl_simple_trait_as_trait {
     ($trait:ident; [$first:ident $(, $rest:ident)* $(,)?]; { $($items:item)* }) => {
         impl_simple_trait_as_trait!($trait, $trait; [$first $(, $rest)*]; { $($items)* });
@@ -241,6 +230,42 @@ macro_rules! impl_simple_trait_as_trait {
         impl_simple_trait_as_trait!($trait, $bound; [$($rest),*]; { $($items)* });
     };
     ($trait:path, $bound:tt; []; { $($items:item)* }) => {};
+}
+
+macro_rules! impl_simple_trait_as_inherent {
+    ($bound:tt; [$first:ident $(, $rest:ident)* $(,)?]; { $($items:item)* }) => {
+        #[allow(missing_docs)]
+        impl<B: $bound> $first<B> {
+            $($items)*
+        }
+        impl_simple_trait_as_inherent!($bound; [$($rest),*]; { $($items)* });
+    };
+    ($bound:tt; []; { $($items:item)* }) => {};
+}
+
+macro_rules! impl_rhs_trait_as_trait {
+    ($trait:ident; [$first:ident $(, $rest:ident)* $(,)?]; { $($items:item)* }) => {
+        #[allow(missing_docs)]
+        impl<B, Rhs> $trait<Rhs> for $first<B>
+        where
+            B: $trait<Rhs>,
+        {
+            $($items)*
+        }
+        impl_rhs_trait_as_trait!($trait; [$($rest),*]; { $($items)* });
+    };
+    ($trait:ident; []; { $($items:item)* }) => {};
+}
+
+macro_rules! impl_rhs_trait_as_inherent {
+    ($trait:ident; [$first:ident $(, $rest:ident)* $(,)?]; { $($items:item)* }) => {
+        #[allow(missing_docs)]
+        impl<B> $first<B> {
+            $($items)*
+        }
+        impl_rhs_trait_as_inherent!($trait; [$($rest),*]; { $($items)* });
+    };
+    ($trait:ident; []; { $($items:item)* }) => {};
 }
 
 #[cfg(feature = "maplike")]

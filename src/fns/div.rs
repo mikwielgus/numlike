@@ -19,10 +19,7 @@ pub trait GcdLcm<Rhs = Self> {
     fn gcd_lcm(self, rhs: Rhs) -> (Self::Output, Self::Output);
 }
 
-impl<B, Rhs> GcdLcm<Rhs> for Object<B>
-where
-    B: GcdLcm<Rhs>,
-{
+impl_rhs_trait_as_trait!(GcdLcm; [Object]; {
     type Output = Object<<B as GcdLcm<Rhs>>::Output>;
 
     #[inline(always)]
@@ -31,9 +28,10 @@ where
 
         (Object(gcd), Object(lcm))
     }
-}
 
-impl<B> Object<B> {
+});
+
+impl_rhs_trait_as_inherent!(GcdLcm; [Object]; {
     /// Calculate the greatest common divisor (GCD) and least common multiple
     /// (LCM) together.
     #[inline(always)]
@@ -51,7 +49,8 @@ impl<B> Object<B> {
 
         (Object(gcd), Object(lcm))
     }
-}
+
+});
 
 /// Calculate the greatest common divisor (GCD).
 pub trait Gcd<Rhs = Self> {
@@ -62,19 +61,17 @@ pub trait Gcd<Rhs = Self> {
     fn gcd(self, rhs: Rhs) -> Self::Output;
 }
 
-impl<B, Rhs> Gcd<Rhs> for Object<B>
-where
-    B: Gcd<Rhs>,
-{
+impl_rhs_trait_as_trait!(Gcd; [Object]; {
     type Output = Object<<B as Gcd<Rhs>>::Output>;
 
     #[inline(always)]
     fn gcd(self, rhs: Rhs) -> Self::Output {
         Object(<B as Gcd<Rhs>>::gcd(self.0, rhs))
     }
-}
 
-impl<B> Object<B> {
+});
+
+impl_rhs_trait_as_inherent!(Gcd; [Object]; {
     /// Calculate the greatest common divisor (GCD).
     #[inline(always)]
     pub fn gcd<Rhs>(self, rhs: Rhs) -> Object<<B as Gcd<Rhs>>::Output>
@@ -83,7 +80,8 @@ impl<B> Object<B> {
     {
         Object(<B as Gcd<Rhs>>::gcd(self.0, rhs))
     }
-}
+
+});
 
 /// Calculate the least common multiple (LCM).
 pub trait Lcm<Rhs = Self> {
@@ -94,19 +92,17 @@ pub trait Lcm<Rhs = Self> {
     fn lcm(self, rhs: Rhs) -> Self::Output;
 }
 
-impl<B, Rhs> Lcm<Rhs> for Object<B>
-where
-    B: Lcm<Rhs>,
-{
+impl_rhs_trait_as_trait!(Lcm; [Object]; {
     type Output = Object<<B as Lcm<Rhs>>::Output>;
 
     #[inline(always)]
     fn lcm(self, rhs: Rhs) -> Self::Output {
         Object(<B as Lcm<Rhs>>::lcm(self.0, rhs))
     }
-}
 
-impl<B> Object<B> {
+});
+
+impl_rhs_trait_as_inherent!(Lcm; [Object]; {
     /// Calculate the least common multiple (LCM).
     #[inline(always)]
     pub fn lcm<Rhs>(self, rhs: Rhs) -> Object<<B as Lcm<Rhs>>::Output>
@@ -115,7 +111,8 @@ impl<B> Object<B> {
     {
         Object(<B as Lcm<Rhs>>::lcm(self.0, rhs))
     }
-}
+
+});
 
 macro_rules! impl_gcd_lcm_for_int {
     ($t:ty) => {

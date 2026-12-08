@@ -23,19 +23,17 @@ pub trait Log<Rhs = Self> {
     fn log(self, base: Rhs) -> Self::Output;
 }
 
-impl<B, Rhs> Log<Rhs> for Object<B>
-where
-    B: Log<Rhs>,
-{
+impl_rhs_trait_as_trait!(Log; [Object]; {
     type Output = Object<<B as Log<Rhs>>::Output>;
 
     #[inline(always)]
     fn log(self, base: Rhs) -> Self::Output {
         Object(<B as Log<Rhs>>::log(self.0, base))
     }
-}
 
-impl<B> Object<B> {
+});
+
+impl_rhs_trait_as_inherent!(Log; [Object]; {
     /// Returns the logarithm of the number with respect to an arbitrary base.
     #[inline(always)]
     pub fn log<Rhs>(self, base: Rhs) -> Object<<B as Log<Rhs>>::Output>
@@ -44,7 +42,8 @@ impl<B> Object<B> {
     {
         Object(<B as Log<Rhs>>::log(self.0, base))
     }
-}
+
+});
 
 /// Returns the natural logarithm of the number.
 ///
@@ -194,19 +193,17 @@ pub trait CheckedLog<Rhs = Self> {
     fn checked_log(self, base: Rhs) -> Option<Self::Output>;
 }
 
-impl<B, Rhs> CheckedLog<Rhs> for Object<B>
-where
-    B: CheckedLog<Rhs>,
-{
+impl_rhs_trait_as_trait!(CheckedLog; [Object]; {
     type Output = Object<<B as CheckedLog<Rhs>>::Output>;
 
     #[inline(always)]
     fn checked_log(self, base: Rhs) -> Option<Self::Output> {
         <B as CheckedLog<Rhs>>::checked_log(self.0, base).map(Object)
     }
-}
 
-impl<B> Object<B> {
+});
+
+impl_rhs_trait_as_inherent!(CheckedLog; [Object]; {
     /// Returns the logarithm of the number with respect to an arbitrary base.
     ///
     /// Returns `None` if the result is not finite.
@@ -217,7 +214,8 @@ impl<B> Object<B> {
     {
         <B as CheckedLog<Rhs>>::checked_log(self.0, base).map(Object)
     }
-}
+
+});
 
 /// Returns the natural logarithm of the number.
 ///
@@ -374,19 +372,17 @@ pub trait Ilog<Rhs = Self> {
     fn ilog(self, base: Rhs) -> Self::Output;
 }
 
-impl<B, Rhs> Ilog<Rhs> for Object<B>
-where
-    B: Ilog<Rhs>,
-{
+impl_rhs_trait_as_trait!(Ilog; [Object]; {
     type Output = Object<<B as Ilog<Rhs>>::Output>;
 
     #[inline(always)]
     fn ilog(self, base: Rhs) -> Self::Output {
         Object(<B as Ilog<Rhs>>::ilog(self.0, base))
     }
-}
 
-impl<B> Object<B> {
+});
+
+impl_rhs_trait_as_inherent!(Ilog; [Object]; {
     /// Returns the logarithm of the number with respect to an arbitrary base,
     /// rounded down.
     #[inline(always)]
@@ -396,7 +392,8 @@ impl<B> Object<B> {
     {
         Object(<B as Ilog<Rhs>>::ilog(self.0, base))
     }
-}
+
+});
 
 /// Returns the base 2 logarithm of the number, rounded down.
 ///
@@ -483,19 +480,17 @@ pub trait CheckedIlog<Rhs = Self> {
     fn checked_ilog(self, base: Rhs) -> Option<Self::Output>;
 }
 
-impl<B, Rhs> CheckedIlog<Rhs> for Object<B>
-where
-    B: CheckedIlog<Rhs>,
-{
+impl_rhs_trait_as_trait!(CheckedIlog; [Object]; {
     type Output = Object<<B as CheckedIlog<Rhs>>::Output>;
 
     #[inline(always)]
     fn checked_ilog(self, base: Rhs) -> Option<Self::Output> {
         <B as CheckedIlog<Rhs>>::checked_ilog(self.0, base).map(Object)
     }
-}
 
-impl<B> Object<B> {
+});
+
+impl_rhs_trait_as_inherent!(CheckedIlog; [Object]; {
     /// Returns the logarithm of the number with respect to an arbitrary base,
     /// rounded down.
     ///
@@ -507,7 +502,8 @@ impl<B> Object<B> {
     {
         <B as CheckedIlog<Rhs>>::checked_ilog(self.0, base).map(Object)
     }
-}
+
+});
 
 /// Returns the base 2 logarithm of the number, rounded down.
 ///
