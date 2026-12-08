@@ -175,8 +175,8 @@ impl<T: Sensible + SignFns + AddTogroupOpsIds> AddTogroupKit for T {}
 /// Having additive group operations alone doesn't imply being an (abelian) group
 /// -- it may as well be a monoid, magma, or something else entirely. This is why
 /// there's "Kit" in this trait's name.
-pub trait NanfixAddTogroupKit: Sensible + SignFns + NanfixAddTogroupOpsIds {}
-impl<T: Sensible + SignFns + NanfixAddTogroupOpsIds> NanfixAddTogroupKit for T {}
+pub trait AddNanfixTogroupKit: Sensible + SignFns + AddNanfixTogroupOpsIds {}
+impl<T: Sensible + SignFns + AddNanfixTogroupOpsIds> AddNanfixTogroupKit for T {}
 
 /// Has total order, has additive group operations and a zero element.
 ///
@@ -191,8 +191,8 @@ impl<T: Ord + AddGroupOpsIds> AddTogroupOpsIds for T {}
 /// Having additive group operations alone doesn't imply being an (abelian) group
 /// -- it may as well be a monoid, magma, or something else entirely. This is why
 /// there's "OpsIds" in this trait's name.
-pub trait NanfixAddTogroupOpsIds: NanfixOrd + AddGroupOpsIds {}
-impl<T: NanfixOrd + AddGroupOpsIds> NanfixAddTogroupOpsIds for T {}
+pub trait AddNanfixTogroupOpsIds: NanfixOrd + AddGroupOpsIds {}
+impl<T: NanfixOrd + AddGroupOpsIds> AddNanfixTogroupOpsIds for T {}
 
 /// Has partial order, has additive group operations and a zero element, has common
 /// sensible num traits.
@@ -240,8 +240,8 @@ pub trait AddTomagmaKit: Sensible + Ord + Add<Output = Self> + Sized {}
 impl<T: Sensible + Ord + Add<Output = Self> + Sized> AddTomagmaKit for T {}
 
 /// Has NaN-fixed total order and addition, has common sensible num traits.
-pub trait NanfixAddTomagmaKit: Sensible + NanfixOrd + Add<Output = Self> + Sized {}
-impl<T: Sensible + NanfixOrd + Add<Output = Self> + Sized> NanfixAddTomagmaKit for T {}
+pub trait AddNanfixTomagmaKit: Sensible + NanfixOrd + Add<Output = Self> + Sized {}
+impl<T: Sensible + NanfixOrd + Add<Output = Self> + Sized> AddNanfixTomagmaKit for T {}
 
 /// Has partial order and addition, has common sensible num traits.
 pub trait AddPomagmaKit: Sensible + PartialOrd + Add<Output = Self> + Sized {}
