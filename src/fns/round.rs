@@ -21,14 +21,15 @@ pub trait Round {
     fn round(self) -> Self::Output;
 }
 
-impl<B: Round> Round for Object<B> {
+impl_simple_trait_as_trait!(Round; [Object]; {
     type Output = Object<<B as Round>::Output>;
 
     #[inline(always)]
     fn round(self) -> Self::Output {
         Object(<B as Round>::round(self.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(Round; [Object]; {
     /// Returns the nearest integer to `self`. If a value is half-way between two
@@ -53,14 +54,15 @@ pub trait Trunc {
     fn trunc(self) -> Self::Output;
 }
 
-impl<B: Trunc> Trunc for Object<B> {
+impl_simple_trait_as_trait!(Trunc; [Object]; {
     type Output = Object<<B as Trunc>::Output>;
 
     #[inline(always)]
     fn trunc(self) -> Self::Output {
         Object(<B as Trunc>::trunc(self.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(Trunc; [Object]; {
     /// Returns the integer part of `self`.
@@ -85,14 +87,15 @@ pub trait RoundTiesEven {
     fn round_ties_even(self) -> Self::Output;
 }
 
-impl<B: RoundTiesEven> RoundTiesEven for Object<B> {
+impl_simple_trait_as_trait!(RoundTiesEven; [Object]; {
     type Output = Object<<B as RoundTiesEven>::Output>;
 
     #[inline(always)]
     fn round_ties_even(self) -> Self::Output {
         Object(<B as RoundTiesEven>::round_ties_even(self.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(RoundTiesEven; [Object]; {
     /// Returns the nearest integer to a number. Rounds half-way cases to the number
@@ -115,14 +118,15 @@ pub trait Floor {
     fn floor(self) -> Self::Output;
 }
 
-impl<B: Floor> Floor for Object<B> {
+impl_simple_trait_as_trait!(Floor; [Object]; {
     type Output = Object<<B as Floor>::Output>;
 
     #[inline(always)]
     fn floor(self) -> Self::Output {
         Object(<B as Floor>::floor(self.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(Floor; [Object]; {
     /// Returns the largest integer that is less than or equal to `self`.
@@ -144,14 +148,15 @@ pub trait Ceil {
     fn ceil(self) -> Self::Output;
 }
 
-impl<B: Ceil> Ceil for Object<B> {
+impl_simple_trait_as_trait!(Ceil; [Object]; {
     type Output = Object<<B as Ceil>::Output>;
 
     #[inline(always)]
     fn ceil(self) -> Self::Output {
         Object(<B as Ceil>::ceil(self.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(Ceil; [Object]; {
     /// Returns the smallest integer that is greater than or equal to `self`.

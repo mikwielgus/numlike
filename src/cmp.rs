@@ -16,12 +16,13 @@ pub trait Cmp0 {
     fn cmp0(&self) -> Ordering;
 }
 
-impl<B: Cmp0> Cmp0 for Object<B> {
+impl_simple_trait_as_trait!(Cmp0; [Object]; {
     #[inline(always)]
     fn cmp0(&self) -> Ordering {
         <B as Cmp0>::cmp0(&self.0)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(Cmp0; [Object]; {
     /// Compare the value to zero. This is just `sgn` function, but returns
@@ -132,12 +133,13 @@ pub trait NanminOrd<Rhs: ?Sized = Self>: NanfixEq + NanminPartialOrd {
     fn nanmin_cmp(&self, other: &Rhs) -> Ordering;
 }
 
-impl<B: NanminOrd> NanminOrd for Object<B> {
+impl_simple_trait_as_trait!(NanminOrd; [Object]; {
     #[inline(always)]
     fn nanmin_cmp(&self, other: &Self) -> Ordering {
         <B as NanminOrd>::nanmin_cmp(&self.0, &other.0)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(NanminOrd; [Object]; {
     /// This method returns an (NaN-min) `Ordering` between `self` and `other`.
@@ -186,12 +188,13 @@ pub trait NanminPartialOrd<Rhs: ?Sized = Self>: NanfixPartialEq {
     }
 }
 
-impl<B: NanminPartialOrd> NanminPartialOrd for Object<B> {
+impl_simple_trait_as_trait!(NanminPartialOrd; [Object]; {
     #[inline(always)]
     fn nanmin_partial_cmp(&self, other: &Self) -> Option<Ordering> {
         <B as NanminPartialOrd>::nanmin_partial_cmp(&self.0, &other.0)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(NanminPartialOrd; [Object]; {
     /// This method returns an (NaN-min) ordering between self and other values
@@ -241,12 +244,13 @@ pub trait NanmaxOrd<Rhs: ?Sized = Self>: NanfixEq + NanmaxPartialOrd {
     fn nanmax_cmp(&self, other: &Rhs) -> Ordering;
 }
 
-impl<B: NanmaxOrd> NanmaxOrd for Object<B> {
+impl_simple_trait_as_trait!(NanmaxOrd; [Object]; {
     #[inline(always)]
     fn nanmax_cmp(&self, other: &Self) -> Ordering {
         <B as NanmaxOrd>::nanmax_cmp(&self.0, &other.0)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(NanmaxOrd; [Object]; {
     /// This method returns an (NaN-max) `Ordering` between `self` and `other`.
@@ -295,12 +299,13 @@ pub trait NanmaxPartialOrd<Rhs: ?Sized = Self>: NanfixPartialEq {
     }
 }
 
-impl<B: NanmaxPartialOrd> NanmaxPartialOrd for Object<B> {
+impl_simple_trait_as_trait!(NanmaxPartialOrd; [Object]; {
     #[inline(always)]
     fn nanmax_partial_cmp(&self, other: &Self) -> Option<Ordering> {
         <B as NanmaxPartialOrd>::nanmax_partial_cmp(&self.0, &other.0)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(NanmaxPartialOrd; [Object]; {
     /// This method returns an (NaN-max) ordering between self and other values
@@ -355,12 +360,13 @@ pub trait NanfixPartialEq<Rhs: ?Sized = Self> {
     }
 }
 
-impl<B: NanfixPartialEq> NanfixPartialEq for Object<B> {
+impl_simple_trait_as_trait!(NanfixPartialEq; [Object]; {
     #[inline(always)]
     fn nanfix_eq(&self, other: &Self) -> bool {
         <B as NanfixPartialEq>::nanfix_eq(&self.0, &other.0)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(NanfixPartialEq; [Object]; {
     /// Test whether self and the other value are equal, treating NaN as equal
@@ -386,7 +392,7 @@ impl_simple_trait_as_inherent!(NanfixPartialEq; [Object]; {
 /// exists to mirror Rust standard library's [`PartialEq`] and [`Eq`].
 pub trait NanfixEq<Rhs: ?Sized = Self>: NanfixPartialEq {}
 
-impl<B: NanfixEq> NanfixEq for Object<B> {}
+impl_simple_trait_as_trait!(NanfixEq; [Object]; {});
 
 macro_rules! impl_nanmin_nanmax_ord_traits_for_ord {
     ($ty:ty) => {

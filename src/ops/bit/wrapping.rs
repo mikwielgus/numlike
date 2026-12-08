@@ -27,14 +27,15 @@ pub trait WrappingShl {
     fn wrapping_shl(self, rhs: u32) -> Self::Output;
 }
 
-impl<B: WrappingShl<Output = B>> WrappingShl for Object<B> {
+impl_simple_trait_as_trait!(WrappingShl, (WrappingShl<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
     fn wrapping_shl(self, rhs: u32) -> Self::Output {
         Object(<B as WrappingShl>::wrapping_shl(self.0, rhs))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!((WrappingShl<Output = B>); [Object]; {
     /// Panic-free bitwise shift-left; yields `self << mask(rhs)`, where `mask`
@@ -70,14 +71,15 @@ pub trait WrappingShr {
     fn wrapping_shr(self, rhs: u32) -> Self::Output;
 }
 
-impl<B: WrappingShr<Output = B>> WrappingShr for Object<B> {
+impl_simple_trait_as_trait!(WrappingShr, (WrappingShr<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
     fn wrapping_shr(self, rhs: u32) -> Self::Output {
         Object(<B as WrappingShr>::wrapping_shr(self.0, rhs))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!((WrappingShr<Output = B>); [Object]; {
     /// Panic-free bitwise shift-right; yields `self >> mask(rhs)`, where `mask`

@@ -20,14 +20,15 @@ pub trait ToBeBytes {
     fn to_be_bytes(self) -> Self::Output;
 }
 
-impl<B: ToBeBytes> ToBeBytes for Object<B> {
+impl_simple_trait_as_trait!(ToBeBytes; [Object]; {
     type Output = <B as ToBeBytes>::Output;
 
     #[inline(always)]
     fn to_be_bytes(self) -> Self::Output {
         <B as ToBeBytes>::to_be_bytes(self.0)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(ToBeBytes; [Object]; {
     /// Returns the memory representation of this number as a byte array in
@@ -50,14 +51,15 @@ pub trait ToLeBytes {
     fn to_le_bytes(self) -> Self::Output;
 }
 
-impl<B: ToLeBytes> ToLeBytes for Object<B> {
+impl_simple_trait_as_trait!(ToLeBytes; [Object]; {
     type Output = <B as ToLeBytes>::Output;
 
     #[inline(always)]
     fn to_le_bytes(self) -> Self::Output {
         <B as ToLeBytes>::to_le_bytes(self.0)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(ToLeBytes; [Object]; {
     /// Returns the memory representation of this number as a byte array in
@@ -83,14 +85,15 @@ pub trait ToNeBytes {
     fn to_ne_bytes(self) -> Self::Output;
 }
 
-impl<B: ToNeBytes> ToNeBytes for Object<B> {
+impl_simple_trait_as_trait!(ToNeBytes; [Object]; {
     type Output = <B as ToNeBytes>::Output;
 
     #[inline(always)]
     fn to_ne_bytes(self) -> Self::Output {
         <B as ToNeBytes>::to_ne_bytes(self.0)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(ToNeBytes; [Object]; {
     /// Returns the memory representation of this number as a byte array in
@@ -113,14 +116,15 @@ pub trait FromBeBytes {
     fn from_be_bytes(bytes: Self::Output) -> Self;
 }
 
-impl<B: FromBeBytes> FromBeBytes for Object<B> {
+impl_simple_trait_as_trait!(FromBeBytes; [Object]; {
     type Output = <B as FromBeBytes>::Output;
 
     #[inline(always)]
     fn from_be_bytes(bytes: Self::Output) -> Self {
         Object(<B as FromBeBytes>::from_be_bytes(bytes))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(FromBeBytes; [Object]; {
     /// Creates a value from its representation as a byte array in big-endian
@@ -143,14 +147,15 @@ pub trait FromLeBytes {
     fn from_le_bytes(bytes: Self::Output) -> Self;
 }
 
-impl<B: FromLeBytes> FromLeBytes for Object<B> {
+impl_simple_trait_as_trait!(FromLeBytes; [Object]; {
     type Output = <B as FromLeBytes>::Output;
 
     #[inline(always)]
     fn from_le_bytes(bytes: Self::Output) -> Self {
         Object(<B as FromLeBytes>::from_le_bytes(bytes))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(FromLeBytes; [Object]; {
     /// Creates a value from its representation as a byte array in little-endian
@@ -179,14 +184,15 @@ pub trait FromNeBytes {
     fn from_ne_bytes(bytes: Self::Output) -> Self;
 }
 
-impl<B: FromNeBytes> FromNeBytes for Object<B> {
+impl_simple_trait_as_trait!(FromNeBytes; [Object]; {
     type Output = <B as FromNeBytes>::Output;
 
     #[inline(always)]
     fn from_ne_bytes(bytes: Self::Output) -> Self {
         Object(<B as FromNeBytes>::from_ne_bytes(bytes))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(FromNeBytes; [Object]; {
     /// Creates a value from its representation as a byte array in native byte

@@ -229,6 +229,20 @@ macro_rules! impl_simple_trait_as_inherent {
     ($bound:tt; []; { $($items:item)* }) => {};
 }
 
+macro_rules! impl_simple_trait_as_trait {
+    ($trait:ident; [$first:ident $(, $rest:ident)* $(,)?]; { $($items:item)* }) => {
+        impl_simple_trait_as_trait!($trait, $trait; [$first $(, $rest)*]; { $($items)* });
+    };
+    ($trait:path, $bound:tt; [$first:ident $(, $rest:ident)* $(,)?]; { $($items:item)* }) => {
+        #[allow(missing_docs)]
+        impl<B: $bound> $trait for $first<B> {
+            $($items)*
+        }
+        impl_simple_trait_as_trait!($trait, $bound; [$($rest),*]; { $($items)* });
+    };
+    ($trait:path, $bound:tt; []; { $($items:item)* }) => {};
+}
+
 #[cfg(feature = "maplike")]
 macro_rules! impl_maplike_traits_for_scalar {
     ($t:ident, $type:ident) => {

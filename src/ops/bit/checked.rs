@@ -19,14 +19,15 @@ pub trait CheckedShl {
     fn checked_shl(self, rhs: u32) -> Option<Self::Output>;
 }
 
-impl<B: CheckedShl<Output = B>> CheckedShl for Object<B> {
+impl_simple_trait_as_trait!(CheckedShl, (CheckedShl<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
     fn checked_shl(self, rhs: u32) -> Option<Self::Output> {
         <B as CheckedShl>::checked_shl(self.0, rhs).map(Object)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!((CheckedShl<Output = B>); [Object]; {
     /// Checked shift left. Computes `self << rhs`, returning `None` if `rhs` is larger
@@ -49,14 +50,15 @@ pub trait CheckedShr {
     fn checked_shr(self, rhs: u32) -> Option<Self::Output>;
 }
 
-impl<B: CheckedShr<Output = B>> CheckedShr for Object<B> {
+impl_simple_trait_as_trait!(CheckedShr, (CheckedShr<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
     fn checked_shr(self, rhs: u32) -> Option<Self::Output> {
         <B as CheckedShr>::checked_shr(self.0, rhs).map(Object)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!((CheckedShr<Output = B>); [Object]; {
     /// Checked shift right. Computes `self >> rhs`, returning `None` if `rhs` is

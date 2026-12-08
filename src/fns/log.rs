@@ -57,14 +57,15 @@ pub trait Ln {
     fn ln(self) -> Self::Output;
 }
 
-impl<B: Ln> Ln for Object<B> {
+impl_simple_trait_as_trait!(Ln; [Object]; {
     type Output = Object<<B as Ln>::Output>;
 
     #[inline(always)]
     fn ln(self) -> Self::Output {
         Object(<B as Ln>::ln(self.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(Ln; [Object]; {
     /// Returns the natural logarithm of the number.
@@ -86,14 +87,15 @@ pub trait Log2 {
     fn log2(self) -> Self::Output;
 }
 
-impl<B: Log2> Log2 for Object<B> {
+impl_simple_trait_as_trait!(Log2; [Object]; {
     type Output = Object<<B as Log2>::Output>;
 
     #[inline(always)]
     fn log2(self) -> Self::Output {
         Object(<B as Log2>::log2(self.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(Log2; [Object]; {
     /// Returns the base 2 logarithm of the number.
@@ -115,14 +117,15 @@ pub trait Log10 {
     fn log10(self) -> Self::Output;
 }
 
-impl<B: Log10> Log10 for Object<B> {
+impl_simple_trait_as_trait!(Log10; [Object]; {
     type Output = Object<<B as Log10>::Output>;
 
     #[inline(always)]
     fn log10(self) -> Self::Output {
         Object(<B as Log10>::log10(self.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(Log10; [Object]; {
     /// Returns the base 10 logarithm of the number.
@@ -146,14 +149,15 @@ pub trait Ln1p {
     fn ln_1p(self) -> Self::Output;
 }
 
-impl<B: Ln1p> Ln1p for Object<B> {
+impl_simple_trait_as_trait!(Ln1p; [Object]; {
     type Output = Object<<B as Ln1p>::Output>;
 
     #[inline(always)]
     fn ln_1p(self) -> Self::Output {
         Object(<B as Ln1p>::ln_1p(self.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(Ln1p; [Object]; {
     /// Returns `ln(1+n)` (natural logarithm) more accurately than if
@@ -226,14 +230,15 @@ pub trait CheckedLn {
     fn checked_ln(self) -> Option<Self::Output>;
 }
 
-impl<B: CheckedLn> CheckedLn for Object<B> {
+impl_simple_trait_as_trait!(CheckedLn; [Object]; {
     type Output = Object<<B as CheckedLn>::Output>;
 
     #[inline(always)]
     fn checked_ln(self) -> Option<Self::Output> {
         <B as CheckedLn>::checked_ln(self.0).map(Object)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(CheckedLn; [Object]; {
     /// Returns the natural logarithm of the number.
@@ -257,14 +262,15 @@ pub trait CheckedLog2 {
     fn checked_log2(self) -> Option<Self::Output>;
 }
 
-impl<B: CheckedLog2> CheckedLog2 for Object<B> {
+impl_simple_trait_as_trait!(CheckedLog2; [Object]; {
     type Output = Object<<B as CheckedLog2>::Output>;
 
     #[inline(always)]
     fn checked_log2(self) -> Option<Self::Output> {
         <B as CheckedLog2>::checked_log2(self.0).map(Object)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(CheckedLog2; [Object]; {
     /// Returns the base 2 logarithm of the number.
@@ -288,14 +294,15 @@ pub trait CheckedLog10 {
     fn checked_log10(self) -> Option<Self::Output>;
 }
 
-impl<B: CheckedLog10> CheckedLog10 for Object<B> {
+impl_simple_trait_as_trait!(CheckedLog10; [Object]; {
     type Output = Object<<B as CheckedLog10>::Output>;
 
     #[inline(always)]
     fn checked_log10(self) -> Option<Self::Output> {
         <B as CheckedLog10>::checked_log10(self.0).map(Object)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(CheckedLog10; [Object]; {
     /// Returns the base 10 logarithm of the number.
@@ -321,14 +328,15 @@ pub trait CheckedLn1p {
     fn checked_ln_1p(self) -> Option<Self::Output>;
 }
 
-impl<B: CheckedLn1p> CheckedLn1p for Object<B> {
+impl_simple_trait_as_trait!(CheckedLn1p; [Object]; {
     type Output = Object<<B as CheckedLn1p>::Output>;
 
     #[inline(always)]
     fn checked_ln_1p(self) -> Option<Self::Output> {
         <B as CheckedLn1p>::checked_ln_1p(self.0).map(Object)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(CheckedLn1p; [Object]; {
     /// Returns `ln(1+n)` (natural logarithm) more accurately than if
@@ -403,14 +411,15 @@ pub trait Ilog2 {
     fn ilog2(self) -> Self::Output;
 }
 
-impl<B: Ilog2> Ilog2 for Object<B> {
+impl_simple_trait_as_trait!(Ilog2; [Object]; {
     type Output = Object<<B as Ilog2>::Output>;
 
     #[inline(always)]
     fn ilog2(self) -> Self::Output {
         Object(<B as Ilog2>::ilog2(self.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(Ilog2; [Object]; {
     /// Returns the base 2 logarithm of the number, rounded down.
@@ -434,14 +443,15 @@ pub trait Ilog10 {
     fn ilog10(self) -> Self::Output;
 }
 
-impl<B: Ilog10> Ilog10 for Object<B> {
+impl_simple_trait_as_trait!(Ilog10; [Object]; {
     type Output = Object<<B as Ilog10>::Output>;
 
     #[inline(always)]
     fn ilog10(self) -> Self::Output {
         Object(<B as Ilog10>::ilog10(self.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(Ilog10; [Object]; {
     /// Returns the base 10 logarithm of the number, rounded down.
@@ -510,14 +520,15 @@ pub trait CheckedIlog2 {
     fn checked_ilog2(self) -> Option<Self::Output>;
 }
 
-impl<B: CheckedIlog2> CheckedIlog2 for Object<B> {
+impl_simple_trait_as_trait!(CheckedIlog2; [Object]; {
     type Output = Object<<B as CheckedIlog2>::Output>;
 
     #[inline(always)]
     fn checked_ilog2(self) -> Option<Self::Output> {
         <B as CheckedIlog2>::checked_ilog2(self.0).map(Object)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(CheckedIlog2; [Object]; {
     /// Returns the base 2 logarithm of the number, rounded down.
@@ -541,14 +552,15 @@ pub trait CheckedIlog10 {
     fn checked_ilog10(self) -> Option<Self::Output>;
 }
 
-impl<B: CheckedIlog10> CheckedIlog10 for Object<B> {
+impl_simple_trait_as_trait!(CheckedIlog10; [Object]; {
     type Output = Object<<B as CheckedIlog10>::Output>;
 
     #[inline(always)]
     fn checked_ilog10(self) -> Option<Self::Output> {
         <B as CheckedIlog10>::checked_ilog10(self.0).map(Object)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(CheckedIlog10; [Object]; {
     /// Returns the base 10 logarithm of the number, rounded down.

@@ -22,7 +22,7 @@ pub trait SinCos {
     fn sin_cos(self) -> (Self::Output, Self::Output);
 }
 
-impl<B: SinCos> SinCos for Object<B> {
+impl_simple_trait_as_trait!(SinCos; [Object]; {
     type Output = Object<<B as SinCos>::Output>;
 
     #[inline(always)]
@@ -31,7 +31,8 @@ impl<B: SinCos> SinCos for Object<B> {
 
         (Object(sin), Object(cos))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(SinCos; [Object]; {
     /// Simultaneously computes the sine and cosine of the number, `x`. Returns
@@ -58,14 +59,15 @@ pub trait Sin {
     fn sin(self) -> Self::Output;
 }
 
-impl<B: Sin> Sin for Object<B> {
+impl_simple_trait_as_trait!(Sin; [Object]; {
     type Output = Object<<B as Sin>::Output>;
 
     #[inline(always)]
     fn sin(self) -> Self::Output {
         Object(<B as Sin>::sin(self.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(Sin; [Object]; {
     /// Computes the sine of a number (in radians).
@@ -85,14 +87,15 @@ pub trait Cos {
     fn cos(self) -> Self::Output;
 }
 
-impl<B: Cos> Cos for Object<B> {
+impl_simple_trait_as_trait!(Cos; [Object]; {
     type Output = Object<<B as Cos>::Output>;
 
     #[inline(always)]
     fn cos(self) -> Self::Output {
         Object(<B as Cos>::cos(self.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(Cos; [Object]; {
     /// Computes the cosine of a number (in radians).
@@ -112,14 +115,15 @@ pub trait Tan {
     fn tan(self) -> Self::Output;
 }
 
-impl<B: Tan> Tan for Object<B> {
+impl_simple_trait_as_trait!(Tan; [Object]; {
     type Output = Object<<B as Tan>::Output>;
 
     #[inline(always)]
     fn tan(self) -> Self::Output {
         Object(<B as Tan>::tan(self.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(Tan; [Object]; {
     /// Computes the tangent of a number (in radians).
@@ -141,14 +145,15 @@ pub trait CheckedTan {
     fn checked_tan(self) -> Option<Self::Output>;
 }
 
-impl<B: CheckedTan> CheckedTan for Object<B> {
+impl_simple_trait_as_trait!(CheckedTan; [Object]; {
     type Output = Object<<B as CheckedTan>::Output>;
 
     #[inline(always)]
     fn checked_tan(self) -> Option<Self::Output> {
         <B as CheckedTan>::checked_tan(self.0).map(Object)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(CheckedTan; [Object]; {
     /// Computes the tangent of a number (in radians).
@@ -214,14 +219,15 @@ pub trait Asin {
     fn asin(self) -> Self::Output;
 }
 
-impl<B: Asin> Asin for Object<B> {
+impl_simple_trait_as_trait!(Asin; [Object]; {
     type Output = Object<<B as Asin>::Output>;
 
     #[inline(always)]
     fn asin(self) -> Self::Output {
         Object(<B as Asin>::asin(self.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(Asin; [Object]; {
     /// Computes the arcsine of a number. Return value is in radians in
@@ -247,14 +253,15 @@ pub trait Acos {
     fn acos(self) -> Self::Output;
 }
 
-impl<B: Acos> Acos for Object<B> {
+impl_simple_trait_as_trait!(Acos; [Object]; {
     type Output = Object<<B as Acos>::Output>;
 
     #[inline(always)]
     fn acos(self) -> Self::Output {
         Object(<B as Acos>::acos(self.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(Acos; [Object]; {
     /// Computes the arccosine of a number. Return value is in radians in
@@ -278,14 +285,15 @@ pub trait Atan {
     fn atan(self) -> Self::Output;
 }
 
-impl<B: Atan> Atan for Object<B> {
+impl_simple_trait_as_trait!(Atan; [Object]; {
     type Output = Object<<B as Atan>::Output>;
 
     #[inline(always)]
     fn atan(self) -> Self::Output {
         Object(<B as Atan>::atan(self.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(Atan; [Object]; {
     /// Computes the arctangent of a number. Return value is in radians in the
@@ -315,14 +323,15 @@ pub trait CheckedAsin {
     fn checked_asin(self) -> Option<Self::Output>;
 }
 
-impl<B: CheckedAsin> CheckedAsin for Object<B> {
+impl_simple_trait_as_trait!(CheckedAsin; [Object]; {
     type Output = Object<<B as CheckedAsin>::Output>;
 
     #[inline(always)]
     fn checked_asin(self) -> Option<Self::Output> {
         <B as CheckedAsin>::checked_asin(self.0).map(Object)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(CheckedAsin; [Object]; {
     /// Computes the arcsine of a number. Return value is in radians in
@@ -351,14 +360,15 @@ pub trait CheckedAcos {
     fn checked_acos(self) -> Option<Self::Output>;
 }
 
-impl<B: CheckedAcos> CheckedAcos for Object<B> {
+impl_simple_trait_as_trait!(CheckedAcos; [Object]; {
     type Output = Object<<B as CheckedAcos>::Output>;
 
     #[inline(always)]
     fn checked_acos(self) -> Option<Self::Output> {
         <B as CheckedAcos>::checked_acos(self.0).map(Object)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(CheckedAcos; [Object]; {
     /// Computes the arccosine of a number. Return value is in radians in

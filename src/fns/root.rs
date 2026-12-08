@@ -21,14 +21,15 @@ pub trait Sqrt {
     fn sqrt(self) -> Self::Output;
 }
 
-impl<B: Sqrt> Sqrt for Object<B> {
+impl_simple_trait_as_trait!(Sqrt; [Object]; {
     type Output = Object<<B as Sqrt>::Output>;
 
     #[inline(always)]
     fn sqrt(self) -> Self::Output {
         Object(<B as Sqrt>::sqrt(self.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(Sqrt; [Object]; {
     /// Returns the square root of a number.
@@ -48,14 +49,15 @@ pub trait Cbrt {
     fn cbrt(self) -> Self::Output;
 }
 
-impl<B: Cbrt> Cbrt for Object<B> {
+impl_simple_trait_as_trait!(Cbrt; [Object]; {
     type Output = Object<<B as Cbrt>::Output>;
 
     #[inline(always)]
     fn cbrt(self) -> Self::Output {
         Object(<B as Cbrt>::cbrt(self.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(Cbrt; [Object]; {
     /// Returns the cube root of a number.
@@ -80,14 +82,15 @@ pub trait CheckedSqrt {
     fn checked_sqrt(self) -> Option<Self::Output>;
 }
 
-impl<B: CheckedSqrt> CheckedSqrt for Object<B> {
+impl_simple_trait_as_trait!(CheckedSqrt; [Object]; {
     type Output = Object<<B as CheckedSqrt>::Output>;
 
     #[inline(always)]
     fn checked_sqrt(self) -> Option<Self::Output> {
         <B as CheckedSqrt>::checked_sqrt(self.0).map(Object)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(CheckedSqrt; [Object]; {
     /// Returns the square root of a number.
@@ -120,14 +123,15 @@ pub trait Isqrt {
     fn isqrt(self) -> Self::Output;
 }
 
-impl<B: Isqrt> Isqrt for Object<B> {
+impl_simple_trait_as_trait!(Isqrt; [Object]; {
     type Output = Object<<B as Isqrt>::Output>;
 
     #[inline(always)]
     fn isqrt(self) -> Self::Output {
         Object(<B as Isqrt>::isqrt(self.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(Isqrt; [Object]; {
     /// Returns the integer square root of the number, rounded down.
@@ -153,14 +157,15 @@ pub trait CheckedIsqrt {
     fn checked_isqrt(self) -> Option<Self::Output>;
 }
 
-impl<B: CheckedIsqrt> CheckedIsqrt for Object<B> {
+impl_simple_trait_as_trait!(CheckedIsqrt; [Object]; {
     type Output = Object<<B as CheckedIsqrt>::Output>;
 
     #[inline(always)]
     fn checked_isqrt(self) -> Option<Self::Output> {
         <B as CheckedIsqrt>::checked_isqrt(self.0).map(Object)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(CheckedIsqrt; [Object]; {
     /// Returns the integer square root of the number, rounded down.

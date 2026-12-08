@@ -27,7 +27,7 @@ pub trait OverflowingMulAdd<A = Self, B = Self> {
     fn overflowing_mul_add(self, a: A, b: B) -> (Self::Output, bool);
 }
 
-impl<B: OverflowingMulAdd<Output = B>> OverflowingMulAdd for Object<B> {
+impl_simple_trait_as_trait!(OverflowingMulAdd, (OverflowingMulAdd<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
@@ -36,7 +36,8 @@ impl<B: OverflowingMulAdd<Output = B>> OverflowingMulAdd for Object<B> {
 
         (Object(value), overflow)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!((OverflowingMulAdd<Output = B>); [Object]; {
     /// Overflowing fused multiply-add. Computes `(self * a) + b`.
@@ -83,7 +84,7 @@ pub trait OverflowingRem<Rhs = Self> {
     fn overflowing_rem(self, other: Rhs) -> (Self::Output, bool);
 }
 
-impl<B: OverflowingRem<Output = B>> OverflowingRem for Object<B> {
+impl_simple_trait_as_trait!(OverflowingRem, (OverflowingRem<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
@@ -92,7 +93,8 @@ impl<B: OverflowingRem<Output = B>> OverflowingRem for Object<B> {
 
         (Object(value), overflow)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!((OverflowingRem<Output = B>); [Object]; {
     /// Calculates the remainder when `self` is divided by `other`.
@@ -121,7 +123,7 @@ pub trait OverflowingDivRem<Rhs> {
     fn overflowing_div_rem(self, other: Rhs) -> ((Self::Output, Self::Output), bool);
 }
 
-impl<B: OverflowingDivRem<B, Output = B>> OverflowingDivRem<Object<B>> for Object<B> {
+impl_simple_trait_as_trait!(OverflowingDivRem<Object<B>>, (OverflowingDivRem<B, Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
@@ -130,7 +132,8 @@ impl<B: OverflowingDivRem<B, Output = B>> OverflowingDivRem<Object<B>> for Objec
 
         ((Object(a), Object(b)), overflow)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!((OverflowingDivRem<B, Output = B>); [Object]; {
     /// Calculates the quotient and remainder when `self` is divided by `other`.
@@ -169,7 +172,7 @@ pub trait OverflowingDivEuclid<Rhs = Self> {
     fn overflowing_div_euclid(self, other: Rhs) -> (Self::Output, bool);
 }
 
-impl<B: OverflowingDivEuclid<Output = B>> OverflowingDivEuclid for Object<B> {
+impl_simple_trait_as_trait!(OverflowingDivEuclid, (OverflowingDivEuclid<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
@@ -179,7 +182,8 @@ impl<B: OverflowingDivEuclid<Output = B>> OverflowingDivEuclid for Object<B> {
 
         (Object(value), overflow)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!((OverflowingDivEuclid<Output = B>); [Object]; {
     /// Calculates the quotient of Euclidean division `self.div_euclid(other)`.
@@ -209,7 +213,7 @@ pub trait OverflowingRemEuclid<Rhs = Self> {
     fn overflowing_rem_euclid(self, other: Rhs) -> (Self::Output, bool);
 }
 
-impl<B: OverflowingRemEuclid<Output = B>> OverflowingRemEuclid for Object<B> {
+impl_simple_trait_as_trait!(OverflowingRemEuclid, (OverflowingRemEuclid<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
@@ -219,7 +223,8 @@ impl<B: OverflowingRemEuclid<Output = B>> OverflowingRemEuclid for Object<B> {
 
         (Object(value), overflow)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!((OverflowingRemEuclid<Output = B>); [Object]; {
     /// Overflowing Euclidean remainder. Calculates `self.rem_euclid(other)`.
@@ -249,7 +254,7 @@ pub trait OverflowingDivRemEuclid<Rhs = Self> {
     fn overflowing_div_rem_euclid(self, other: Rhs) -> ((Self::Output, Self::Output), bool);
 }
 
-impl<B: OverflowingDivRemEuclid<Output = B>> OverflowingDivRemEuclid for Object<B> {
+impl_simple_trait_as_trait!(OverflowingDivRemEuclid, (OverflowingDivRemEuclid<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
@@ -259,7 +264,8 @@ impl<B: OverflowingDivRemEuclid<Output = B>> OverflowingDivRemEuclid for Object<
 
         ((Object(a), Object(b)), overflow)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!((OverflowingDivRemEuclid<Output = B>); [Object]; {
     /// Calculates the Euclidean quotient and remainder when `self` is divided by `other`.
@@ -302,7 +308,7 @@ pub trait OverflowingDiv<Rhs = Self> {
     fn overflowing_div(self, other: Rhs) -> (Self::Output, bool);
 }
 
-impl<B: OverflowingDiv<Output = B>> OverflowingDiv for Object<B> {
+impl_simple_trait_as_trait!(OverflowingDiv, (OverflowingDiv<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
@@ -311,7 +317,8 @@ impl<B: OverflowingDiv<Output = B>> OverflowingDiv for Object<B> {
 
         (Object(value), overflow)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!((OverflowingDiv<Output = B>); [Object]; {
     /// Calculates the divisor when `self` is divided by `other`.
@@ -341,7 +348,7 @@ pub trait OverflowingRcp {
     fn overflowing_rcp(self) -> (Self::Output, bool);
 }
 
-impl<B: OverflowingRcp<Output = B>> OverflowingRcp for Object<B> {
+impl_simple_trait_as_trait!(OverflowingRcp, (OverflowingRcp<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
@@ -350,7 +357,8 @@ impl<B: OverflowingRcp<Output = B>> OverflowingRcp for Object<B> {
 
         (Object(value), overflow)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!((OverflowingRcp<Output = B>); [Object]; {
     /// Calculates the reciprocal of `self`.
@@ -403,7 +411,7 @@ pub trait OverflowingAdd<Rhs = Self> {
     fn overflowing_add(self, other: Rhs) -> (Self::Output, bool);
 }
 
-impl<B: OverflowingAdd<Output = B>> OverflowingAdd for Object<B> {
+impl_simple_trait_as_trait!(OverflowingAdd, (OverflowingAdd<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
@@ -412,7 +420,8 @@ impl<B: OverflowingAdd<Output = B>> OverflowingAdd for Object<B> {
 
         (Object(value), overflow)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!((OverflowingAdd<Output = B>); [Object]; {
     /// Returns a tuple of the addition along with a boolean indicating
@@ -438,7 +447,7 @@ pub trait OverflowingSub<Rhs = Self> {
     fn overflowing_sub(self, other: Rhs) -> (Self::Output, bool);
 }
 
-impl<B: OverflowingSub<Output = B>> OverflowingSub for Object<B> {
+impl_simple_trait_as_trait!(OverflowingSub, (OverflowingSub<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
@@ -447,7 +456,8 @@ impl<B: OverflowingSub<Output = B>> OverflowingSub for Object<B> {
 
         (Object(value), overflow)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!((OverflowingSub<Output = B>); [Object]; {
     /// Returns a tuple of the subtraction along with a boolean indicating whether an arithmetic overflow
@@ -473,7 +483,7 @@ pub trait OverflowingMul<Rhs = Self> {
     fn overflowing_mul(self, other: Rhs) -> (Self::Output, bool);
 }
 
-impl<B: OverflowingMul<Output = B>> OverflowingMul for Object<B> {
+impl_simple_trait_as_trait!(OverflowingMul, (OverflowingMul<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
@@ -482,7 +492,8 @@ impl<B: OverflowingMul<Output = B>> OverflowingMul for Object<B> {
 
         (Object(value), overflow)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!((OverflowingMul<Output = B>); [Object]; {
     /// Calculates the multiplication of `self` and `other`.
@@ -508,7 +519,7 @@ pub trait OverflowingNeg {
     fn overflowing_neg(self) -> (Self::Output, bool);
 }
 
-impl<B: OverflowingNeg<Output = B>> OverflowingNeg for Object<B> {
+impl_simple_trait_as_trait!(OverflowingNeg, (OverflowingNeg<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
@@ -517,7 +528,8 @@ impl<B: OverflowingNeg<Output = B>> OverflowingNeg for Object<B> {
 
         (Object(value), overflow)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!((OverflowingNeg<Output = B>); [Object]; {
     /// Returns a tuple of the negated version of self along with a boolean indicating whether an overflow

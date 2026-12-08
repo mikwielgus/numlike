@@ -28,183 +28,205 @@ impl<B> Object<B> {
     }
 }
 
-impl<B: Add<Output = B>> Add for Object<B> {
+impl_simple_trait_as_trait!(Add, (Add<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
     fn add(self, rhs: Self) -> Self::Output {
         Self(self.0 + rhs.0)
     }
-}
 
-impl<B: AddAssign> AddAssign for Object<B> {
+});
+
+impl_simple_trait_as_trait!(AddAssign; [Object]; {
     #[inline(always)]
     fn add_assign(&mut self, rhs: Self) {
         self.0 += rhs.0;
     }
-}
 
-impl<B: Sub<Output = B>> Sub for Object<B> {
+});
+
+impl_simple_trait_as_trait!(Sub, (Sub<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
     fn sub(self, rhs: Self) -> Self::Output {
         Self(self.0 - rhs.0)
     }
-}
 
-impl<B: SubAssign> SubAssign for Object<B> {
+});
+
+impl_simple_trait_as_trait!(SubAssign; [Object]; {
     #[inline(always)]
     fn sub_assign(&mut self, rhs: Self) {
         self.0 -= rhs.0;
     }
-}
 
-impl<B: Mul<Output = B>> Mul for Object<B> {
+});
+
+impl_simple_trait_as_trait!(Mul, (Mul<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
     fn mul(self, rhs: Self) -> Self::Output {
         Self(self.0 * rhs.0)
     }
-}
 
-impl<B: MulAssign> MulAssign for Object<B> {
+});
+
+impl_simple_trait_as_trait!(MulAssign; [Object]; {
     #[inline(always)]
     fn mul_assign(&mut self, rhs: Self) {
         self.0 *= rhs.0;
     }
-}
 
-impl<B: Div<Output = B>> Div for Object<B> {
+});
+
+impl_simple_trait_as_trait!(Div, (Div<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
     fn div(self, rhs: Self) -> Self::Output {
         Self(self.0 / rhs.0)
     }
-}
 
-impl<B: DivAssign> DivAssign for Object<B> {
+});
+
+impl_simple_trait_as_trait!(DivAssign; [Object]; {
     #[inline(always)]
     fn div_assign(&mut self, rhs: Self) {
         self.0 /= rhs.0;
     }
-}
 
-impl<B: Rem<Output = B>> Rem for Object<B> {
+});
+
+impl_simple_trait_as_trait!(Rem, (Rem<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
     fn rem(self, rhs: Self) -> Self::Output {
         Self(self.0 % rhs.0)
     }
-}
 
-impl<B: RemAssign> RemAssign for Object<B> {
+});
+
+impl_simple_trait_as_trait!(RemAssign; [Object]; {
     #[inline(always)]
     fn rem_assign(&mut self, rhs: Self) {
         self.0 %= rhs.0;
     }
-}
 
-impl<B: Neg<Output = B>> Neg for Object<B> {
+});
+
+impl_simple_trait_as_trait!(Neg, (Neg<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
     fn neg(self) -> Self::Output {
         Self(-self.0)
     }
-}
 
-impl<B: BitAnd<Output = B>> BitAnd for Object<B> {
+});
+
+impl_simple_trait_as_trait!(BitAnd, (BitAnd<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
     fn bitand(self, rhs: Self) -> Self::Output {
         Self(self.0 & rhs.0)
     }
-}
 
-impl<B: BitAndAssign> BitAndAssign for Object<B> {
+});
+
+impl_simple_trait_as_trait!(BitAndAssign; [Object]; {
     #[inline(always)]
     fn bitand_assign(&mut self, rhs: Self) {
         self.0 &= rhs.0;
     }
-}
 
-impl<B: BitOr<Output = B>> BitOr for Object<B> {
+});
+
+impl_simple_trait_as_trait!(BitOr, (BitOr<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
     fn bitor(self, rhs: Self) -> Self::Output {
         Self(self.0 | rhs.0)
     }
-}
 
-impl<B: BitOrAssign> BitOrAssign for Object<B> {
+});
+
+impl_simple_trait_as_trait!(BitOrAssign; [Object]; {
     #[inline(always)]
     fn bitor_assign(&mut self, rhs: Self) {
         self.0 |= rhs.0;
     }
-}
 
-impl<B: BitXor<Output = B>> BitXor for Object<B> {
+});
+
+impl_simple_trait_as_trait!(BitXor, (BitXor<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
     fn bitxor(self, rhs: Self) -> Self::Output {
         Self(self.0 ^ rhs.0)
     }
-}
 
-impl<B: BitXorAssign> BitXorAssign for Object<B> {
+});
+
+impl_simple_trait_as_trait!(BitXorAssign; [Object]; {
     #[inline(always)]
     fn bitxor_assign(&mut self, rhs: Self) {
         self.0 ^= rhs.0;
     }
-}
 
-impl<B: Not<Output = B>> Not for Object<B> {
+});
+
+impl_simple_trait_as_trait!(Not, (Not<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
     fn not(self) -> Self::Output {
         Self(!self.0)
     }
-}
 
-impl<B: Shl<Output = B>> Shl for Object<B> {
+});
+
+impl_simple_trait_as_trait!(Shl, (Shl<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
     fn shl(self, rhs: Self) -> Self::Output {
         Self(self.0 << rhs.0)
     }
-}
 
-impl<B: ShlAssign> ShlAssign for Object<B> {
+});
+
+impl_simple_trait_as_trait!(ShlAssign; [Object]; {
     #[inline(always)]
     fn shl_assign(&mut self, rhs: Self) {
         self.0 <<= rhs.0;
     }
-}
 
-impl<B: Shr<Output = B>> Shr for Object<B> {
+});
+
+impl_simple_trait_as_trait!(Shr, (Shr<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
     fn shr(self, rhs: Self) -> Self::Output {
         Self(self.0 >> rhs.0)
     }
-}
 
-impl<B: ShrAssign> ShrAssign for Object<B> {
+});
+
+impl_simple_trait_as_trait!(ShrAssign; [Object]; {
     #[inline(always)]
     fn shr_assign(&mut self, rhs: Self) {
         self.0 >>= rhs.0;
     }
-}
+
+});
 
 #[cfg(feature = "maplike")]
 impl_maplike_traits_for_scalar!(T, Object);

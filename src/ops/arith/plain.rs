@@ -38,14 +38,15 @@ pub trait MulAdd<A = Self, B = Self> {
     fn mul_add(self, a: A, b: B) -> Self::Output;
 }
 
-impl<B: MulAdd<Output = B>> MulAdd for Object<B> {
+impl_simple_trait_as_trait!(MulAdd, (MulAdd<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
     fn mul_add(self, a: Self, b: Self) -> Self::Output {
         Object(<B as MulAdd>::mul_add(self.0, a.0, b.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!((MulAdd<Output = B>); [Object]; {
     /// Fused multiply-add. Computes `(self * a) + b` with only one rounding
@@ -71,12 +72,13 @@ pub trait MulAddAssign<A = Self, B = Self> {
     fn mul_add_assign(&mut self, a: A, b: B);
 }
 
-impl<B: MulAddAssign> MulAddAssign for Object<B> {
+impl_simple_trait_as_trait!(MulAddAssign; [Object]; {
     #[inline(always)]
     fn mul_add_assign(&mut self, a: Self, b: Self) {
         <B as MulAddAssign>::mul_add_assign(&mut self.0, a.0, b.0)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(MulAddAssign; [Object]; {
     /// Fused multiply-add assignment. Computes `*self = (*self * a) + b` with
@@ -112,7 +114,7 @@ pub trait DivRem<Rhs> {
     fn div_rem(self, other: Rhs) -> (Self::Output, Self::Output);
 }
 
-impl<B: DivRem<B, Output = B>> DivRem<Object<B>> for Object<B> {
+impl_simple_trait_as_trait!(DivRem<Object<B>>, (DivRem<B, Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
@@ -121,7 +123,8 @@ impl<B: DivRem<B, Output = B>> DivRem<Object<B>> for Object<B> {
 
         (Object(a), Object(b))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!((DivRem<B, Output = B>); [Object]; {
     /// Simultaneously computes the quotient and remainder of `self` divided by
@@ -163,14 +166,15 @@ pub trait DivEuclid<Rhs = Self> {
     fn div_euclid(self, other: Rhs) -> Self::Output;
 }
 
-impl<B: DivEuclid<Output = B>> DivEuclid for Object<B> {
+impl_simple_trait_as_trait!(DivEuclid, (DivEuclid<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
     fn div_euclid(self, other: Self) -> Self::Output {
         Object(<B as DivEuclid>::div_euclid(self.0, other.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!((DivEuclid<Output = B>); [Object]; {
     /// Calculates the quotient of Euclidean division of `self` by `other`.
@@ -191,12 +195,13 @@ pub trait DivEuclidAssign<Rhs = Self> {
     fn div_euclid_assign(&mut self, other: Rhs);
 }
 
-impl<B: DivEuclidAssign> DivEuclidAssign for Object<B> {
+impl_simple_trait_as_trait!(DivEuclidAssign; [Object]; {
     #[inline(always)]
     fn div_euclid_assign(&mut self, other: Self) {
         <B as DivEuclidAssign>::div_euclid_assign(&mut self.0, other.0)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(DivEuclidAssign; [Object]; {
     /// Calculates the quotient of Euclidean division of `self` by `other`,
@@ -228,14 +233,15 @@ pub trait RemEuclid<Rhs = Self> {
     fn rem_euclid(self, other: Rhs) -> Self::Output;
 }
 
-impl<B: RemEuclid<Output = B>> RemEuclid for Object<B> {
+impl_simple_trait_as_trait!(RemEuclid, (RemEuclid<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
     fn rem_euclid(self, other: Self) -> Self::Output {
         Object(<B as RemEuclid>::rem_euclid(self.0, other.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!((RemEuclid<Output = B>); [Object]; {
     /// Calculates the least nonnegative remainder of `self` when
@@ -257,12 +263,13 @@ pub trait RemEuclidAssign<Rhs = Self> {
     fn rem_euclid_assign(&mut self, other: Rhs);
 }
 
-impl<B: RemEuclidAssign> RemEuclidAssign for Object<B> {
+impl_simple_trait_as_trait!(RemEuclidAssign; [Object]; {
     #[inline(always)]
     fn rem_euclid_assign(&mut self, other: Self) {
         <B as RemEuclidAssign>::rem_euclid_assign(&mut self.0, other.0)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(RemEuclidAssign; [Object]; {
     /// Calculates the least nonnegative remainder of `self` when divided by
@@ -287,7 +294,7 @@ pub trait DivRemEuclid<Rhs = Self> {
     fn div_rem_euclid(self, other: Rhs) -> (Self::Output, Self::Output);
 }
 
-impl<B: DivRemEuclid<Output = B>> DivRemEuclid for Object<B> {
+impl_simple_trait_as_trait!(DivRemEuclid, (DivRemEuclid<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
@@ -296,7 +303,8 @@ impl<B: DivRemEuclid<Output = B>> DivRemEuclid for Object<B> {
 
         (Object(a), Object(b))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!((DivRemEuclid<Output = B>); [Object]; {
     /// Simultaneously computes the Euclidean quotient and remainder of `self`
@@ -332,14 +340,15 @@ pub trait Rcp {
     fn rcp(self) -> Self::Output;
 }
 
-impl<B: Rcp<Output = B>> Rcp for Object<B> {
+impl_simple_trait_as_trait!(Rcp, (Rcp<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
     fn rcp(self) -> Self::Output {
         Object(<B as Rcp>::rcp(self.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!((Rcp<Output = B>); [Object]; {
     /// Reciprocal, also known as the multiplicative inverse. Computes `1 / self` (`= self^-1`).
@@ -360,12 +369,13 @@ pub trait RcpAssign {
     fn rcp_assign(&mut self);
 }
 
-impl<B: RcpAssign> RcpAssign for Object<B> {
+impl_simple_trait_as_trait!(RcpAssign; [Object]; {
     #[inline(always)]
     fn rcp_assign(&mut self) {
         <B as RcpAssign>::rcp_assign(&mut self.0)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(RcpAssign; [Object]; {
     /// Computes reciprocal of `self` in place.
@@ -406,12 +416,13 @@ pub trait NegAssign {
     fn neg_assign(&mut self);
 }
 
-impl<B: NegAssign> NegAssign for Object<B> {
+impl_simple_trait_as_trait!(NegAssign; [Object]; {
     #[inline(always)]
     fn neg_assign(&mut self) {
         <B as NegAssign>::neg_assign(&mut self.0)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(NegAssign; [Object]; {
     /// Negates `self` in place.

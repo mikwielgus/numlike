@@ -16,12 +16,13 @@ pub trait IsPositive {
     fn is_positive(self) -> bool;
 }
 
-impl<B: IsPositive> IsPositive for Object<B> {
+impl_simple_trait_as_trait!(IsPositive; [Object]; {
     #[inline(always)]
     fn is_positive(self) -> bool {
         <B as IsPositive>::is_positive(self.0)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(IsPositive; [Object]; {
     /// Returns `true` if `self` is positive and `false` otherwise.
@@ -38,12 +39,13 @@ pub trait IsNegative {
     fn is_negative(self) -> bool;
 }
 
-impl<B: IsNegative> IsNegative for Object<B> {
+impl_simple_trait_as_trait!(IsNegative; [Object]; {
     #[inline(always)]
     fn is_negative(self) -> bool {
         <B as IsNegative>::is_negative(self.0)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(IsNegative; [Object]; {
     /// Returns `true` if `self` is negative and `false` otherwise.
@@ -67,14 +69,15 @@ pub trait Sgn {
     fn sgn(self) -> Self::Output;
 }
 
-impl<B: Sgn> Sgn for Object<B> {
+impl_simple_trait_as_trait!(Sgn; [Object]; {
     type Output = Object<<B as Sgn>::Output>;
 
     #[inline(always)]
     fn sgn(self) -> Self::Output {
         Object(<B as Sgn>::sgn(self.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(Sgn; [Object]; {
     /// Returns a number representing sign of `self`.
@@ -102,14 +105,15 @@ pub trait Abs {
     fn abs(self) -> Self::Output;
 }
 
-impl<B: Abs> Abs for Object<B> {
+impl_simple_trait_as_trait!(Abs; [Object]; {
     type Output = Object<<B as Abs>::Output>;
 
     #[inline(always)]
     fn abs(self) -> Self::Output {
         Object(<B as Abs>::abs(self.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(Abs; [Object]; {
     /// Computes the absolute value of `self`.
@@ -131,14 +135,15 @@ pub trait CheckedAbs {
     fn checked_abs(self) -> Option<Self::Output>;
 }
 
-impl<B: CheckedAbs> CheckedAbs for Object<B> {
+impl_simple_trait_as_trait!(CheckedAbs; [Object]; {
     type Output = Object<<B as CheckedAbs>::Output>;
 
     #[inline(always)]
     fn checked_abs(self) -> Option<Self::Output> {
         <B as CheckedAbs>::checked_abs(self.0).map(Object)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(CheckedAbs; [Object]; {
     /// Checked absolute value. Computes `self.abs()`, returning `None` if

@@ -47,12 +47,13 @@ pub trait NotAssign {
     fn not_assign(&mut self);
 }
 
-impl<B: NotAssign> NotAssign for Object<B> {
+impl_simple_trait_as_trait!(NotAssign; [Object]; {
     #[inline(always)]
     fn not_assign(&mut self) {
         <B as NotAssign>::not_assign(&mut self.0)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(NotAssign; [Object]; {
     /// Inverts all bits of `self` in place.

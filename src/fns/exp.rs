@@ -17,14 +17,15 @@ pub trait Exp {
     fn exp(self) -> Self::Output;
 }
 
-impl<B: Exp> Exp for Object<B> {
+impl_simple_trait_as_trait!(Exp; [Object]; {
     type Output = Object<<B as Exp>::Output>;
 
     #[inline(always)]
     fn exp(self) -> Self::Output {
         Object(<B as Exp>::exp(self.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(Exp; [Object]; {
     /// Returns `e^(self)` (the exponential function).
@@ -44,14 +45,15 @@ pub trait Exp2 {
     fn exp2(self) -> Self::Output;
 }
 
-impl<B: Exp2> Exp2 for Object<B> {
+impl_simple_trait_as_trait!(Exp2; [Object]; {
     type Output = Object<<B as Exp2>::Output>;
 
     #[inline(always)]
     fn exp2(self) -> Self::Output {
         Object(<B as Exp2>::exp2(self.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(Exp2; [Object]; {
     /// Returns `2^(self)`.
@@ -73,14 +75,15 @@ pub trait ExpM1 {
     fn exp_m1(self) -> Self::Output;
 }
 
-impl<B: ExpM1> ExpM1 for Object<B> {
+impl_simple_trait_as_trait!(ExpM1; [Object]; {
     type Output = Object<<B as ExpM1>::Output>;
 
     #[inline(always)]
     fn exp_m1(self) -> Self::Output {
         Object(<B as ExpM1>::exp_m1(self.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(ExpM1; [Object]; {
     /// Returns `e^(self) - 1` in a way that is accurate even if the
@@ -107,14 +110,15 @@ pub trait CheckedExp {
     fn checked_exp(self) -> Option<Self::Output>;
 }
 
-impl<B: CheckedExp> CheckedExp for Object<B> {
+impl_simple_trait_as_trait!(CheckedExp; [Object]; {
     type Output = Object<<B as CheckedExp>::Output>;
 
     #[inline(always)]
     fn checked_exp(self) -> Option<Self::Output> {
         <B as CheckedExp>::checked_exp(self.0).map(Object)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(CheckedExp; [Object]; {
     /// Returns `e^(self)`, (the exponential function).
@@ -138,14 +142,15 @@ pub trait CheckedExp2 {
     fn checked_exp2(self) -> Option<Self::Output>;
 }
 
-impl<B: CheckedExp2> CheckedExp2 for Object<B> {
+impl_simple_trait_as_trait!(CheckedExp2; [Object]; {
     type Output = Object<<B as CheckedExp2>::Output>;
 
     #[inline(always)]
     fn checked_exp2(self) -> Option<Self::Output> {
         <B as CheckedExp2>::checked_exp2(self.0).map(Object)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(CheckedExp2; [Object]; {
     /// Returns `2^(self)`.
@@ -171,14 +176,15 @@ pub trait CheckedExpM1 {
     fn checked_exp_m1(self) -> Option<Self::Output>;
 }
 
-impl<B: CheckedExpM1> CheckedExpM1 for Object<B> {
+impl_simple_trait_as_trait!(CheckedExpM1; [Object]; {
     type Output = Object<<B as CheckedExpM1>::Output>;
 
     #[inline(always)]
     fn checked_exp_m1(self) -> Option<Self::Output> {
         <B as CheckedExpM1>::checked_exp_m1(self.0).map(Object)
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!(CheckedExpM1; [Object]; {
     /// Returns `e^(self) - 1` in a way that is accurate even if the

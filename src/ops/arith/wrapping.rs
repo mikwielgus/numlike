@@ -25,14 +25,15 @@ pub trait WrappingMulAdd<A = Self, B = Self> {
     fn wrapping_mul_add(self, a: A, b: B) -> Self::Output;
 }
 
-impl<B: WrappingMulAdd<Output = B>> WrappingMulAdd for Object<B> {
+impl_simple_trait_as_trait!(WrappingMulAdd, (WrappingMulAdd<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
     fn wrapping_mul_add(self, a: Self, b: Self) -> Self::Output {
         Object(<B as WrappingMulAdd>::wrapping_mul_add(self.0, a.0, b.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!((WrappingMulAdd<Output = B>); [Object]; {
     /// Wrapping (modular) fused multiply-add. Computes `(self * a) + b`,
@@ -81,14 +82,15 @@ pub trait WrappingRem<Rhs = Self> {
     fn wrapping_rem(self, other: Rhs) -> Self::Output;
 }
 
-impl<B: WrappingRem<Output = B>> WrappingRem for Object<B> {
+impl_simple_trait_as_trait!(WrappingRem, (WrappingRem<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
     fn wrapping_rem(self, other: Self) -> Self::Output {
         Object(<B as WrappingRem>::wrapping_rem(self.0, other.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!((WrappingRem<Output = B>); [Object]; {
     /// Wrapping (modular) remainder. Computes `self % other`, wrapping around at the
@@ -115,7 +117,7 @@ pub trait WrappingDivRem<Rhs> {
     fn wrapping_div_rem(self, other: Rhs) -> (Self::Output, Self::Output);
 }
 
-impl<B: WrappingDivRem<B, Output = B>> WrappingDivRem<Object<B>> for Object<B> {
+impl_simple_trait_as_trait!(WrappingDivRem<Object<B>>, (WrappingDivRem<B, Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
@@ -124,7 +126,8 @@ impl<B: WrappingDivRem<B, Output = B>> WrappingDivRem<Object<B>> for Object<B> {
 
         (Object(a), Object(b))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!((WrappingDivRem<B, Output = B>); [Object]; {
     /// Wrapping simultaneous quotient and remainder. Computes
@@ -167,7 +170,7 @@ pub trait WrappingDivEuclid<Rhs = Self> {
     fn wrapping_div_euclid(self, other: Rhs) -> Self::Output;
 }
 
-impl<B: WrappingDivEuclid<Output = B>> WrappingDivEuclid for Object<B> {
+impl_simple_trait_as_trait!(WrappingDivEuclid, (WrappingDivEuclid<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
@@ -176,7 +179,8 @@ impl<B: WrappingDivEuclid<Output = B>> WrappingDivEuclid for Object<B> {
             self.0, other.0,
         ))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!((WrappingDivEuclid<Output = B>); [Object]; {
     /// Wrapping Euclidean division. Computes `self.div_euclid(other)`,
@@ -208,7 +212,7 @@ pub trait WrappingRemEuclid<Rhs = Self> {
     fn wrapping_rem_euclid(self, other: Rhs) -> Self::Output;
 }
 
-impl<B: WrappingRemEuclid<Output = B>> WrappingRemEuclid for Object<B> {
+impl_simple_trait_as_trait!(WrappingRemEuclid, (WrappingRemEuclid<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
@@ -217,7 +221,8 @@ impl<B: WrappingRemEuclid<Output = B>> WrappingRemEuclid for Object<B> {
             self.0, other.0,
         ))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!((WrappingRemEuclid<Output = B>); [Object]; {
     /// Wrapping Euclidean remainder. Computes `self.rem_euclid(other)`, wrapping around
@@ -248,7 +253,7 @@ pub trait WrappingDivRemEuclid<Rhs = Self> {
     fn wrapping_div_rem_euclid(self, other: Rhs) -> (Self::Output, Self::Output);
 }
 
-impl<B: WrappingDivRemEuclid<Output = B>> WrappingDivRemEuclid for Object<B> {
+impl_simple_trait_as_trait!(WrappingDivRemEuclid, (WrappingDivRemEuclid<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
@@ -257,7 +262,8 @@ impl<B: WrappingDivRemEuclid<Output = B>> WrappingDivRemEuclid for Object<B> {
 
         (Object(a), Object(b))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!((WrappingDivRemEuclid<Output = B>); [Object]; {
     /// Wrapping simultaneous Euclidean quotient and remainder. Computes
@@ -298,14 +304,15 @@ pub trait WrappingDiv<Rhs = Self> {
     fn wrapping_div(self, other: Rhs) -> Self::Output;
 }
 
-impl<B: WrappingDiv<Output = B>> WrappingDiv for Object<B> {
+impl_simple_trait_as_trait!(WrappingDiv, (WrappingDiv<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
     fn wrapping_div(self, other: Self) -> Self::Output {
         Object(<B as WrappingDiv>::wrapping_div(self.0, other.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!((WrappingDiv<Output = B>); [Object]; {
     /// Wrapping (modular) division. Computes `self / other`, wrapping around at the
@@ -351,14 +358,15 @@ pub trait WrappingAdd<Rhs = Self> {
     fn wrapping_add(self, other: Rhs) -> Self::Output;
 }
 
-impl<B: WrappingAdd<Output = B>> WrappingAdd for Object<B> {
+impl_simple_trait_as_trait!(WrappingAdd, (WrappingAdd<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
     fn wrapping_add(self, other: Self) -> Self::Output {
         Object(<B as WrappingAdd>::wrapping_add(self.0, other.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!((WrappingAdd<Output = B>); [Object]; {
     /// Wrapping (modular) addition. Computes `self + other`, wrapping around at the
@@ -381,14 +389,15 @@ pub trait WrappingSub<Rhs = Self> {
     fn wrapping_sub(self, other: Rhs) -> Self::Output;
 }
 
-impl<B: WrappingSub<Output = B>> WrappingSub for Object<B> {
+impl_simple_trait_as_trait!(WrappingSub, (WrappingSub<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
     fn wrapping_sub(self, other: Self) -> Self::Output {
         Object(<B as WrappingSub>::wrapping_sub(self.0, other.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!((WrappingSub<Output = B>); [Object]; {
     /// Wrapping (modular) subtraction. Computes `self - other`, wrapping around at the
@@ -411,14 +420,15 @@ pub trait WrappingMul<Rhs = Self> {
     fn wrapping_mul(self, other: Rhs) -> Self::Output;
 }
 
-impl<B: WrappingMul<Output = B>> WrappingMul for Object<B> {
+impl_simple_trait_as_trait!(WrappingMul, (WrappingMul<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
     fn wrapping_mul(self, other: Self) -> Self::Output {
         Object(<B as WrappingMul>::wrapping_mul(self.0, other.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!((WrappingMul<Output = B>); [Object]; {
     /// Wrapping (modular) multiplication. Computes `self * other`, wrapping around at
@@ -445,14 +455,15 @@ pub trait WrappingNeg {
     fn wrapping_neg(self) -> Self::Output;
 }
 
-impl<B: WrappingNeg<Output = B>> WrappingNeg for Object<B> {
+impl_simple_trait_as_trait!(WrappingNeg, (WrappingNeg<Output = B>); [Object]; {
     type Output = Self;
 
     #[inline(always)]
     fn wrapping_neg(self) -> Self::Output {
         Object(<B as WrappingNeg>::wrapping_neg(self.0))
     }
-}
+
+});
 
 impl_simple_trait_as_inherent!((WrappingNeg<Output = B>); [Object]; {
     /// Wrapping (modular) negation. Computes `-self`, wrapping around at the boundary
