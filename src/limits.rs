@@ -6,7 +6,7 @@
 
 use core::num::{Saturating, Wrapping};
 
-use crate::types::Object;
+use crate::types::{NanmaxOrdered, NanminOrdered, Object};
 
 /// Kit of limits for a floating-point numeric type.
 pub trait FloatLimits:
@@ -48,12 +48,12 @@ pub trait Digits {
     const DIGITS: u32;
 }
 
-impl_simple_trait_as_trait!(Digits; [Object]; {
+impl_simple_trait_as_trait!(Digits; [Object, NanminOrdered, NanmaxOrdered]; {
     const DIGITS: u32 = <B as Digits>::DIGITS;
 
 });
 
-impl_simple_trait_as_inherent!(Digits; [Object]; {
+impl_simple_trait_as_inherent!(Digits; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Approximate number of significant digits in base 10 of a floating-point type.
     pub const DIGITS: u32 = <B as Digits>::DIGITS;
 
@@ -72,12 +72,12 @@ pub trait MantissaDigits {
     const MANTISSA_DIGITS: u32;
 }
 
-impl_simple_trait_as_trait!(MantissaDigits; [Object]; {
+impl_simple_trait_as_trait!(MantissaDigits; [Object, NanminOrdered, NanmaxOrdered]; {
     const MANTISSA_DIGITS: u32 = <B as MantissaDigits>::MANTISSA_DIGITS;
 
 });
 
-impl_simple_trait_as_inherent!(MantissaDigits; [Object]; {
+impl_simple_trait_as_inherent!(MantissaDigits; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Number of significant digits in base 2 of a floating-point type.
     pub const MANTISSA_DIGITS: u32 = <B as MantissaDigits>::MANTISSA_DIGITS;
 
@@ -97,15 +97,15 @@ pub trait Epsilon {
     const EPSILON: Self;
 }
 
-impl_simple_trait_as_trait!(Epsilon; [Object]; {
-    const EPSILON: Self = Object(<B as Epsilon>::EPSILON);
+impl_simple_trait_as_trait!(Epsilon; [Object, NanminOrdered, NanmaxOrdered]; {
+    const EPSILON: Self = Self(<B as Epsilon>::EPSILON);
 
 });
 
-impl_simple_trait_as_inherent!(Epsilon; [Object]; {
+impl_simple_trait_as_inherent!(Epsilon; [Object, NanminOrdered, NanmaxOrdered]; {
     /// [Machine epsilon](https://en.wikipedia.org/wiki/Machine_epsilon) value
     /// for this floating-point type.
-    pub const EPSILON: Self = Object(<B as Epsilon>::EPSILON);
+    pub const EPSILON: Self = Self(<B as Epsilon>::EPSILON);
 
 });
 
@@ -123,12 +123,12 @@ pub trait MinExponent {
     const MIN_EXPONENT: i32;
 }
 
-impl_simple_trait_as_trait!(MinExponent; [Object]; {
+impl_simple_trait_as_trait!(MinExponent; [Object, NanminOrdered, NanmaxOrdered]; {
     const MIN_EXPONENT: i32 = <B as MinExponent>::MIN_EXPONENT;
 
 });
 
-impl_simple_trait_as_inherent!(MinExponent; [Object]; {
+impl_simple_trait_as_inherent!(MinExponent; [Object, NanminOrdered, NanmaxOrdered]; {
     /// The minimum base-2 exponent according to C definition.
     pub const MIN_EXPONENT: i32 = <B as MinExponent>::MIN_EXPONENT;
 
@@ -148,12 +148,12 @@ pub trait MaxExponent {
     const MAX_EXPONENT: i32;
 }
 
-impl_simple_trait_as_trait!(MaxExponent; [Object]; {
+impl_simple_trait_as_trait!(MaxExponent; [Object, NanminOrdered, NanmaxOrdered]; {
     const MAX_EXPONENT: i32 = <B as MaxExponent>::MAX_EXPONENT;
 
 });
 
-impl_simple_trait_as_inherent!(MaxExponent; [Object]; {
+impl_simple_trait_as_inherent!(MaxExponent; [Object, NanminOrdered, NanmaxOrdered]; {
     /// The maximum base-2 exponent according to the C definition.
     pub const MAX_EXPONENT: i32 = <B as MaxExponent>::MAX_EXPONENT;
 
@@ -165,12 +165,12 @@ pub trait MinBase10Exponent {
     const MIN_BASE_10_EXPONENT: i32;
 }
 
-impl_simple_trait_as_trait!(MinBase10Exponent; [Object]; {
+impl_simple_trait_as_trait!(MinBase10Exponent; [Object, NanminOrdered, NanmaxOrdered]; {
     const MIN_BASE_10_EXPONENT: i32 = <B as MinBase10Exponent>::MIN_BASE_10_EXPONENT;
 
 });
 
-impl_simple_trait_as_inherent!(MinBase10Exponent; [Object]; {
+impl_simple_trait_as_inherent!(MinBase10Exponent; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Minimum possible normal power of 10 exponent.
     pub const MIN_BASE_10_EXPONENT: i32 = <B as MinBase10Exponent>::MIN_BASE_10_EXPONENT;
 
@@ -182,12 +182,12 @@ pub trait MaxBase10Exponent {
     const MAX_BASE_10_EXPONENT: i32;
 }
 
-impl_simple_trait_as_trait!(MaxBase10Exponent; [Object]; {
+impl_simple_trait_as_trait!(MaxBase10Exponent; [Object, NanminOrdered, NanmaxOrdered]; {
     const MAX_BASE_10_EXPONENT: i32 = <B as MaxBase10Exponent>::MAX_BASE_10_EXPONENT;
 
 });
 
-impl_simple_trait_as_inherent!(MaxBase10Exponent; [Object]; {
+impl_simple_trait_as_inherent!(MaxBase10Exponent; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Maximum possible power of 10 exponent.
     pub const MAX_BASE_10_EXPONENT: i32 = <B as MaxBase10Exponent>::MAX_BASE_10_EXPONENT;
 
@@ -203,12 +203,12 @@ pub trait Bits {
     const BITS: u32;
 }
 
-impl_simple_trait_as_trait!(Bits; [Object]; {
+impl_simple_trait_as_trait!(Bits; [Object, NanminOrdered, NanmaxOrdered]; {
     const BITS: u32 = <B as Bits>::BITS;
 
 });
 
-impl_simple_trait_as_inherent!(Bits; [Object]; {
+impl_simple_trait_as_inherent!(Bits; [Object, NanminOrdered, NanmaxOrdered]; {
     /// The size of this type in bits.
     pub const BITS: u32 = <B as Bits>::BITS;
 
@@ -228,14 +228,14 @@ pub trait MinFinite {
     const MIN_FINITE: Self;
 }
 
-impl_simple_trait_as_trait!(MinFinite; [Object]; {
-    const MIN_FINITE: Self = Object(<B as MinFinite>::MIN_FINITE);
+impl_simple_trait_as_trait!(MinFinite; [Object, NanminOrdered, NanmaxOrdered]; {
+    const MIN_FINITE: Self = Self(<B as MinFinite>::MIN_FINITE);
 
 });
 
-impl_simple_trait_as_inherent!(MinFinite; [Object]; {
+impl_simple_trait_as_inherent!(MinFinite; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Smallest finite value.
-    pub const MIN_FINITE: Self = Object(<B as MinFinite>::MIN_FINITE);
+    pub const MIN_FINITE: Self = Self(<B as MinFinite>::MIN_FINITE);
 
 });
 
@@ -245,14 +245,14 @@ pub trait MaxFinite {
     const MAX_FINITE: Self;
 }
 
-impl_simple_trait_as_trait!(MaxFinite; [Object]; {
-    const MAX_FINITE: Self = Object(<B as MaxFinite>::MAX_FINITE);
+impl_simple_trait_as_trait!(MaxFinite; [Object, NanminOrdered, NanmaxOrdered]; {
+    const MAX_FINITE: Self = Self(<B as MaxFinite>::MAX_FINITE);
 
 });
 
-impl_simple_trait_as_inherent!(MaxFinite; [Object]; {
+impl_simple_trait_as_inherent!(MaxFinite; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Largest finite value.
-    pub const MAX_FINITE: Self = Object(<B as MaxFinite>::MAX_FINITE);
+    pub const MAX_FINITE: Self = Self(<B as MaxFinite>::MAX_FINITE);
 
 });
 
@@ -267,14 +267,14 @@ pub trait MinExtended {
     const MIN_EXTENDED: Self;
 }
 
-impl_simple_trait_as_trait!(MinExtended; [Object]; {
-    const MIN_EXTENDED: Self = Object(<B as MinExtended>::MIN_EXTENDED);
+impl_simple_trait_as_trait!(MinExtended; [Object, NanminOrdered, NanmaxOrdered]; {
+    const MIN_EXTENDED: Self = Self(<B as MinExtended>::MIN_EXTENDED);
 
 });
 
-impl_simple_trait_as_inherent!(MinExtended; [Object]; {
+impl_simple_trait_as_inherent!(MinExtended; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Negative infinity if present in the type, otherwise smallest finite value.
-    pub const MIN_EXTENDED: Self = Object(<B as MinExtended>::MIN_EXTENDED);
+    pub const MIN_EXTENDED: Self = Self(<B as MinExtended>::MIN_EXTENDED);
 
 });
 
@@ -284,14 +284,14 @@ pub trait MaxExtended {
     const MAX_EXTENDED: Self;
 }
 
-impl_simple_trait_as_trait!(MaxExtended; [Object]; {
-    const MAX_EXTENDED: Self = Object(<B as MaxExtended>::MAX_EXTENDED);
+impl_simple_trait_as_trait!(MaxExtended; [Object, NanminOrdered, NanmaxOrdered]; {
+    const MAX_EXTENDED: Self = Self(<B as MaxExtended>::MAX_EXTENDED);
 
 });
 
-impl_simple_trait_as_inherent!(MaxExtended; [Object]; {
+impl_simple_trait_as_inherent!(MaxExtended; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Positive infinity if present in the type, otherwise greatest finite value.
-    pub const MAX_EXTENDED: Self = Object(<B as MaxExtended>::MAX_EXTENDED);
+    pub const MAX_EXTENDED: Self = Self(<B as MaxExtended>::MAX_EXTENDED);
 
 });
 
@@ -317,15 +317,15 @@ pub trait MinExactInteger {
     const MIN_EXACT_INTEGER: Self;
 }
 
-impl_simple_trait_as_trait!(MinExactInteger; [Object]; {
-    const MIN_EXACT_INTEGER: Self = Object(<B as MinExactInteger>::MIN_EXACT_INTEGER);
+impl_simple_trait_as_trait!(MinExactInteger; [Object, NanminOrdered, NanmaxOrdered]; {
+    const MIN_EXACT_INTEGER: Self = Self(<B as MinExactInteger>::MIN_EXACT_INTEGER);
 
 });
 
-impl_simple_trait_as_inherent!(MinExactInteger; [Object]; {
+impl_simple_trait_as_inherent!(MinExactInteger; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Minimum integer that can be represented exactly in this type, with no
     /// other integer converting to the same value.
-    pub const MIN_EXACT_INTEGER: Self = Object(<B as MinExactInteger>::MIN_EXACT_INTEGER);
+    pub const MIN_EXACT_INTEGER: Self = Self(<B as MinExactInteger>::MIN_EXACT_INTEGER);
 
 });
 
@@ -346,15 +346,15 @@ pub trait MaxExactInteger {
     const MAX_EXACT_INTEGER: Self;
 }
 
-impl_simple_trait_as_trait!(MaxExactInteger; [Object]; {
-    const MAX_EXACT_INTEGER: Self = Object(<B as MaxExactInteger>::MAX_EXACT_INTEGER);
+impl_simple_trait_as_trait!(MaxExactInteger; [Object, NanminOrdered, NanmaxOrdered]; {
+    const MAX_EXACT_INTEGER: Self = Self(<B as MaxExactInteger>::MAX_EXACT_INTEGER);
 
 });
 
-impl_simple_trait_as_inherent!(MaxExactInteger; [Object]; {
+impl_simple_trait_as_inherent!(MaxExactInteger; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Maximum integer that can be represented exactly in this type, with no
     /// other integer converting to the same value.
-    pub const MAX_EXACT_INTEGER: Self = Object(<B as MaxExactInteger>::MAX_EXACT_INTEGER);
+    pub const MAX_EXACT_INTEGER: Self = Self(<B as MaxExactInteger>::MAX_EXACT_INTEGER);
 
 });
 
@@ -372,14 +372,14 @@ pub trait MinPositive {
     const MIN_POSITIVE: Self;
 }
 
-impl_simple_trait_as_trait!(MinPositive; [Object]; {
-    const MIN_POSITIVE: Self = Object(<B as MinPositive>::MIN_POSITIVE);
+impl_simple_trait_as_trait!(MinPositive; [Object, NanminOrdered, NanmaxOrdered]; {
+    const MIN_POSITIVE: Self = Self(<B as MinPositive>::MIN_POSITIVE);
 
 });
 
-impl_simple_trait_as_inherent!(MinPositive; [Object]; {
+impl_simple_trait_as_inherent!(MinPositive; [Object, NanminOrdered, NanmaxOrdered]; {
     /// The minimum positive value of a numeric type.
-    pub const MIN_POSITIVE: Self = Object(<B as MinPositive>::MIN_POSITIVE);
+    pub const MIN_POSITIVE: Self = Self(<B as MinPositive>::MIN_POSITIVE);
 
 });
 
@@ -392,14 +392,14 @@ pub trait MaxNegative {
     const MAX_NEGATIVE: Self;
 }
 
-impl_simple_trait_as_trait!(MaxNegative; [Object]; {
-    const MAX_NEGATIVE: Self = Object(<B as MaxNegative>::MAX_NEGATIVE);
+impl_simple_trait_as_trait!(MaxNegative; [Object, NanminOrdered, NanmaxOrdered]; {
+    const MAX_NEGATIVE: Self = Self(<B as MaxNegative>::MAX_NEGATIVE);
 
 });
 
-impl_simple_trait_as_inherent!(MaxNegative; [Object]; {
+impl_simple_trait_as_inherent!(MaxNegative; [Object, NanminOrdered, NanmaxOrdered]; {
     /// The maximum negative value of a numeric type.
-    pub const MAX_NEGATIVE: Self = Object(<B as MaxNegative>::MAX_NEGATIVE);
+    pub const MAX_NEGATIVE: Self = Self(<B as MaxNegative>::MAX_NEGATIVE);
 
 });
 
@@ -423,15 +423,15 @@ pub trait MinimizerDenom {
     const MINIMIZER_DENOM: Self;
 }
 
-impl_simple_trait_as_trait!(MinimizerDenom; [Object]; {
-    const MINIMIZER_DENOM: Self = Object(<B as MinimizerDenom>::MINIMIZER_DENOM);
+impl_simple_trait_as_trait!(MinimizerDenom; [Object, NanminOrdered, NanmaxOrdered]; {
+    const MINIMIZER_DENOM: Self = Self(<B as MinimizerDenom>::MINIMIZER_DENOM);
 
 });
 
-impl_simple_trait_as_inherent!(MinimizerDenom; [Object]; {
+impl_simple_trait_as_inherent!(MinimizerDenom; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Denominator of the minimum possible ratio with numerator and denominator of
     /// this type.
-    pub const MINIMIZER_DENOM: Self = Object(<B as MinimizerDenom>::MINIMIZER_DENOM);
+    pub const MINIMIZER_DENOM: Self = Self(<B as MinimizerDenom>::MINIMIZER_DENOM);
 
 });
 
@@ -446,15 +446,15 @@ pub trait MaximizerDenom {
     const MAXIMIZER_DENOM: Self;
 }
 
-impl_simple_trait_as_trait!(MaximizerDenom; [Object]; {
-    const MAXIMIZER_DENOM: Self = Object(<B as MaximizerDenom>::MAXIMIZER_DENOM);
+impl_simple_trait_as_trait!(MaximizerDenom; [Object, NanminOrdered, NanmaxOrdered]; {
+    const MAXIMIZER_DENOM: Self = Self(<B as MaximizerDenom>::MAXIMIZER_DENOM);
 
 });
 
-impl_simple_trait_as_inherent!(MaximizerDenom; [Object]; {
+impl_simple_trait_as_inherent!(MaximizerDenom; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Denominator of the maximum possible ratio with numerator and denominator
     /// of this type.
-    pub const MAXIMIZER_DENOM: Self = Object(<B as MaximizerDenom>::MAXIMIZER_DENOM);
+    pub const MAXIMIZER_DENOM: Self = Self(<B as MaximizerDenom>::MAXIMIZER_DENOM);
 
 });
 

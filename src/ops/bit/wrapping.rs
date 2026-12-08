@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
-use crate::types::Object;
+use crate::types::{NanmaxOrdered, NanminOrdered, Object};
 
 /// Panic-free bitwise shift-left; yields `self << mask(rhs)`, where `mask`
 /// removes any high-order bits of `rhs` that would cause the shift to
@@ -27,23 +27,23 @@ pub trait WrappingShl {
     fn wrapping_shl(self, rhs: u32) -> Self::Output;
 }
 
-impl_simple_trait_as_trait!(WrappingShl, (WrappingShl<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(WrappingShl, (WrappingShl<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
     fn wrapping_shl(self, rhs: u32) -> Self::Output {
-        Object(<B as WrappingShl>::wrapping_shl(self.0, rhs))
+        Self(<B as WrappingShl>::wrapping_shl(self.0, rhs))
     }
 
 });
 
-impl_simple_trait_as_inherent!((WrappingShl<Output = B>); [Object]; {
+impl_simple_trait_as_inherent!((WrappingShl<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Panic-free bitwise shift-left; yields `self << mask(rhs)`, where `mask`
     /// removes any high-order bits of `rhs` that would cause the shift to exceed
     /// the bitwidth of the type.
     #[inline(always)]
     pub fn wrapping_shl(self, rhs: u32) -> Self {
-        Object(<B as WrappingShl>::wrapping_shl(self.0, rhs))
+        Self(<B as WrappingShl>::wrapping_shl(self.0, rhs))
     }
 
 });
@@ -71,23 +71,23 @@ pub trait WrappingShr {
     fn wrapping_shr(self, rhs: u32) -> Self::Output;
 }
 
-impl_simple_trait_as_trait!(WrappingShr, (WrappingShr<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(WrappingShr, (WrappingShr<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
     fn wrapping_shr(self, rhs: u32) -> Self::Output {
-        Object(<B as WrappingShr>::wrapping_shr(self.0, rhs))
+        Self(<B as WrappingShr>::wrapping_shr(self.0, rhs))
     }
 
 });
 
-impl_simple_trait_as_inherent!((WrappingShr<Output = B>); [Object]; {
+impl_simple_trait_as_inherent!((WrappingShr<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Panic-free bitwise shift-right; yields `self >> mask(rhs)`, where `mask`
     /// removes any high-order bits of `rhs` that would cause the shift to exceed
     /// the bitwidth of the type.
     #[inline(always)]
     pub fn wrapping_shr(self, rhs: u32) -> Self {
-        Object(<B as WrappingShr>::wrapping_shr(self.0, rhs))
+        Self(<B as WrappingShr>::wrapping_shr(self.0, rhs))
     }
 
 });

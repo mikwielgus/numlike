@@ -7,7 +7,7 @@
 use core::mem::size_of;
 use core::num::{Saturating, Wrapping};
 
-use crate::types::Object;
+use crate::types::{NanmaxOrdered, NanminOrdered, Object};
 
 /// Returns the memory representation of this value as a byte array in
 /// big-endian (network) byte order.
@@ -20,7 +20,7 @@ pub trait ToBeBytes {
     fn to_be_bytes(self) -> Self::Output;
 }
 
-impl_simple_trait_as_trait!(ToBeBytes; [Object]; {
+impl_simple_trait_as_trait!(ToBeBytes; [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = <B as ToBeBytes>::Output;
 
     #[inline(always)]
@@ -30,7 +30,7 @@ impl_simple_trait_as_trait!(ToBeBytes; [Object]; {
 
 });
 
-impl_simple_trait_as_inherent!(ToBeBytes; [Object]; {
+impl_simple_trait_as_inherent!(ToBeBytes; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns the memory representation of this number as a byte array in
     /// big-endian (network) byte order.
     #[inline(always)]
@@ -51,7 +51,7 @@ pub trait ToLeBytes {
     fn to_le_bytes(self) -> Self::Output;
 }
 
-impl_simple_trait_as_trait!(ToLeBytes; [Object]; {
+impl_simple_trait_as_trait!(ToLeBytes; [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = <B as ToLeBytes>::Output;
 
     #[inline(always)]
@@ -61,7 +61,7 @@ impl_simple_trait_as_trait!(ToLeBytes; [Object]; {
 
 });
 
-impl_simple_trait_as_inherent!(ToLeBytes; [Object]; {
+impl_simple_trait_as_inherent!(ToLeBytes; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns the memory representation of this number as a byte array in
     /// little-endian byte order.
     #[inline(always)]
@@ -85,7 +85,7 @@ pub trait ToNeBytes {
     fn to_ne_bytes(self) -> Self::Output;
 }
 
-impl_simple_trait_as_trait!(ToNeBytes; [Object]; {
+impl_simple_trait_as_trait!(ToNeBytes; [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = <B as ToNeBytes>::Output;
 
     #[inline(always)]
@@ -95,7 +95,7 @@ impl_simple_trait_as_trait!(ToNeBytes; [Object]; {
 
 });
 
-impl_simple_trait_as_inherent!(ToNeBytes; [Object]; {
+impl_simple_trait_as_inherent!(ToNeBytes; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns the memory representation of this number as a byte array in
     /// native byte order.
     #[inline(always)]
@@ -116,22 +116,22 @@ pub trait FromBeBytes {
     fn from_be_bytes(bytes: Self::Output) -> Self;
 }
 
-impl_simple_trait_as_trait!(FromBeBytes; [Object]; {
+impl_simple_trait_as_trait!(FromBeBytes; [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = <B as FromBeBytes>::Output;
 
     #[inline(always)]
     fn from_be_bytes(bytes: Self::Output) -> Self {
-        Object(<B as FromBeBytes>::from_be_bytes(bytes))
+        Self(<B as FromBeBytes>::from_be_bytes(bytes))
     }
 
 });
 
-impl_simple_trait_as_inherent!(FromBeBytes; [Object]; {
+impl_simple_trait_as_inherent!(FromBeBytes; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Creates a value from its representation as a byte array in big-endian
     /// byte order.
     #[inline(always)]
     pub fn from_be_bytes(bytes: <B as FromBeBytes>::Output) -> Self {
-        Object(<B as FromBeBytes>::from_be_bytes(bytes))
+        Self(<B as FromBeBytes>::from_be_bytes(bytes))
     }
 
 });
@@ -147,22 +147,22 @@ pub trait FromLeBytes {
     fn from_le_bytes(bytes: Self::Output) -> Self;
 }
 
-impl_simple_trait_as_trait!(FromLeBytes; [Object]; {
+impl_simple_trait_as_trait!(FromLeBytes; [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = <B as FromLeBytes>::Output;
 
     #[inline(always)]
     fn from_le_bytes(bytes: Self::Output) -> Self {
-        Object(<B as FromLeBytes>::from_le_bytes(bytes))
+        Self(<B as FromLeBytes>::from_le_bytes(bytes))
     }
 
 });
 
-impl_simple_trait_as_inherent!(FromLeBytes; [Object]; {
+impl_simple_trait_as_inherent!(FromLeBytes; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Creates a value from its representation as a byte array in little-endian
     /// byte order.
     #[inline(always)]
     pub fn from_le_bytes(bytes: <B as FromLeBytes>::Output) -> Self {
-        Object(<B as FromLeBytes>::from_le_bytes(bytes))
+        Self(<B as FromLeBytes>::from_le_bytes(bytes))
     }
 
 });
@@ -184,17 +184,17 @@ pub trait FromNeBytes {
     fn from_ne_bytes(bytes: Self::Output) -> Self;
 }
 
-impl_simple_trait_as_trait!(FromNeBytes; [Object]; {
+impl_simple_trait_as_trait!(FromNeBytes; [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = <B as FromNeBytes>::Output;
 
     #[inline(always)]
     fn from_ne_bytes(bytes: Self::Output) -> Self {
-        Object(<B as FromNeBytes>::from_ne_bytes(bytes))
+        Self(<B as FromNeBytes>::from_ne_bytes(bytes))
     }
 
 });
 
-impl_simple_trait_as_inherent!(FromNeBytes; [Object]; {
+impl_simple_trait_as_inherent!(FromNeBytes; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Creates a value from its representation as a byte array in native byte
     /// order.
     ///
@@ -202,7 +202,7 @@ impl_simple_trait_as_inherent!(FromNeBytes; [Object]; {
     /// use [`from_be_bytes`] or [`from_le_bytes`], as appropriate, instead.
     #[inline(always)]
     pub fn from_ne_bytes(bytes: <B as FromNeBytes>::Output) -> Self {
-        Object(<B as FromNeBytes>::from_ne_bytes(bytes))
+        Self(<B as FromNeBytes>::from_ne_bytes(bytes))
     }
 
 });

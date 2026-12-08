@@ -9,6 +9,8 @@ use core::ops::{
     Mul, MulAssign, Neg, Not, Rem, RemAssign, Shl, ShlAssign, Shr, ShrAssign, Sub, SubAssign,
 };
 
+use super::nanfix::{NanmaxOrdered, NanminOrdered};
+
 /// A wrapper to turn this library's trait methods into inherent methods.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
@@ -28,7 +30,7 @@ impl<B> Object<B> {
     }
 }
 
-impl_simple_trait_as_trait!(Add, (Add<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(Add, (Add<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
@@ -38,7 +40,7 @@ impl_simple_trait_as_trait!(Add, (Add<Output = B>); [Object]; {
 
 });
 
-impl_simple_trait_as_trait!(AddAssign; [Object]; {
+impl_simple_trait_as_trait!(AddAssign; [Object, NanminOrdered, NanmaxOrdered]; {
     #[inline(always)]
     fn add_assign(&mut self, rhs: Self) {
         self.0 += rhs.0;
@@ -46,7 +48,7 @@ impl_simple_trait_as_trait!(AddAssign; [Object]; {
 
 });
 
-impl_simple_trait_as_trait!(Sub, (Sub<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(Sub, (Sub<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
@@ -56,7 +58,7 @@ impl_simple_trait_as_trait!(Sub, (Sub<Output = B>); [Object]; {
 
 });
 
-impl_simple_trait_as_trait!(SubAssign; [Object]; {
+impl_simple_trait_as_trait!(SubAssign; [Object, NanminOrdered, NanmaxOrdered]; {
     #[inline(always)]
     fn sub_assign(&mut self, rhs: Self) {
         self.0 -= rhs.0;
@@ -64,7 +66,7 @@ impl_simple_trait_as_trait!(SubAssign; [Object]; {
 
 });
 
-impl_simple_trait_as_trait!(Mul, (Mul<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(Mul, (Mul<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
@@ -74,7 +76,7 @@ impl_simple_trait_as_trait!(Mul, (Mul<Output = B>); [Object]; {
 
 });
 
-impl_simple_trait_as_trait!(MulAssign; [Object]; {
+impl_simple_trait_as_trait!(MulAssign; [Object, NanminOrdered, NanmaxOrdered]; {
     #[inline(always)]
     fn mul_assign(&mut self, rhs: Self) {
         self.0 *= rhs.0;
@@ -82,7 +84,7 @@ impl_simple_trait_as_trait!(MulAssign; [Object]; {
 
 });
 
-impl_simple_trait_as_trait!(Div, (Div<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(Div, (Div<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
@@ -92,7 +94,7 @@ impl_simple_trait_as_trait!(Div, (Div<Output = B>); [Object]; {
 
 });
 
-impl_simple_trait_as_trait!(DivAssign; [Object]; {
+impl_simple_trait_as_trait!(DivAssign; [Object, NanminOrdered, NanmaxOrdered]; {
     #[inline(always)]
     fn div_assign(&mut self, rhs: Self) {
         self.0 /= rhs.0;
@@ -100,7 +102,7 @@ impl_simple_trait_as_trait!(DivAssign; [Object]; {
 
 });
 
-impl_simple_trait_as_trait!(Rem, (Rem<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(Rem, (Rem<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
@@ -110,7 +112,7 @@ impl_simple_trait_as_trait!(Rem, (Rem<Output = B>); [Object]; {
 
 });
 
-impl_simple_trait_as_trait!(RemAssign; [Object]; {
+impl_simple_trait_as_trait!(RemAssign; [Object, NanminOrdered, NanmaxOrdered]; {
     #[inline(always)]
     fn rem_assign(&mut self, rhs: Self) {
         self.0 %= rhs.0;
@@ -118,7 +120,7 @@ impl_simple_trait_as_trait!(RemAssign; [Object]; {
 
 });
 
-impl_simple_trait_as_trait!(Neg, (Neg<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(Neg, (Neg<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
@@ -128,7 +130,7 @@ impl_simple_trait_as_trait!(Neg, (Neg<Output = B>); [Object]; {
 
 });
 
-impl_simple_trait_as_trait!(BitAnd, (BitAnd<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(BitAnd, (BitAnd<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
@@ -138,7 +140,7 @@ impl_simple_trait_as_trait!(BitAnd, (BitAnd<Output = B>); [Object]; {
 
 });
 
-impl_simple_trait_as_trait!(BitAndAssign; [Object]; {
+impl_simple_trait_as_trait!(BitAndAssign; [Object, NanminOrdered, NanmaxOrdered]; {
     #[inline(always)]
     fn bitand_assign(&mut self, rhs: Self) {
         self.0 &= rhs.0;
@@ -146,7 +148,7 @@ impl_simple_trait_as_trait!(BitAndAssign; [Object]; {
 
 });
 
-impl_simple_trait_as_trait!(BitOr, (BitOr<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(BitOr, (BitOr<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
@@ -156,7 +158,7 @@ impl_simple_trait_as_trait!(BitOr, (BitOr<Output = B>); [Object]; {
 
 });
 
-impl_simple_trait_as_trait!(BitOrAssign; [Object]; {
+impl_simple_trait_as_trait!(BitOrAssign; [Object, NanminOrdered, NanmaxOrdered]; {
     #[inline(always)]
     fn bitor_assign(&mut self, rhs: Self) {
         self.0 |= rhs.0;
@@ -164,7 +166,7 @@ impl_simple_trait_as_trait!(BitOrAssign; [Object]; {
 
 });
 
-impl_simple_trait_as_trait!(BitXor, (BitXor<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(BitXor, (BitXor<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
@@ -174,7 +176,7 @@ impl_simple_trait_as_trait!(BitXor, (BitXor<Output = B>); [Object]; {
 
 });
 
-impl_simple_trait_as_trait!(BitXorAssign; [Object]; {
+impl_simple_trait_as_trait!(BitXorAssign; [Object, NanminOrdered, NanmaxOrdered]; {
     #[inline(always)]
     fn bitxor_assign(&mut self, rhs: Self) {
         self.0 ^= rhs.0;
@@ -182,7 +184,7 @@ impl_simple_trait_as_trait!(BitXorAssign; [Object]; {
 
 });
 
-impl_simple_trait_as_trait!(Not, (Not<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(Not, (Not<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
@@ -192,7 +194,7 @@ impl_simple_trait_as_trait!(Not, (Not<Output = B>); [Object]; {
 
 });
 
-impl_simple_trait_as_trait!(Shl, (Shl<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(Shl, (Shl<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
@@ -202,7 +204,7 @@ impl_simple_trait_as_trait!(Shl, (Shl<Output = B>); [Object]; {
 
 });
 
-impl_simple_trait_as_trait!(ShlAssign; [Object]; {
+impl_simple_trait_as_trait!(ShlAssign; [Object, NanminOrdered, NanmaxOrdered]; {
     #[inline(always)]
     fn shl_assign(&mut self, rhs: Self) {
         self.0 <<= rhs.0;
@@ -210,7 +212,7 @@ impl_simple_trait_as_trait!(ShlAssign; [Object]; {
 
 });
 
-impl_simple_trait_as_trait!(Shr, (Shr<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(Shr, (Shr<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
@@ -220,7 +222,7 @@ impl_simple_trait_as_trait!(Shr, (Shr<Output = B>); [Object]; {
 
 });
 
-impl_simple_trait_as_trait!(ShrAssign; [Object]; {
+impl_simple_trait_as_trait!(ShrAssign; [Object, NanminOrdered, NanmaxOrdered]; {
     #[inline(always)]
     fn shr_assign(&mut self, rhs: Self) {
         self.0 >>= rhs.0;

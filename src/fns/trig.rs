@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
-use crate::types::Object;
+use crate::types::{NanmaxOrdered, NanminOrdered, Object};
 
 /*pub trait FullTrigFns<Rhs = Self>: TrigFns + InvTrigFns<Rhs> {}
 impl<Rhs, T: TrigFns + InvTrigFns<Rhs>> FullTrigFns<Rhs> for T {}*/
@@ -22,26 +22,26 @@ pub trait SinCos {
     fn sin_cos(self) -> (Self::Output, Self::Output);
 }
 
-impl_simple_trait_as_trait!(SinCos; [Object]; {
-    type Output = Object<<B as SinCos>::Output>;
+impl_simple_trait_as_trait!(SinCos, (SinCos<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn sin_cos(self) -> (Self::Output, Self::Output) {
         let (sin, cos) = <B as SinCos>::sin_cos(self.0);
 
-        (Object(sin), Object(cos))
+        (Self(sin), Self(cos))
     }
 
 });
 
-impl_simple_trait_as_inherent!(SinCos; [Object]; {
+impl_simple_trait_as_inherent!((SinCos<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Simultaneously computes the sine and cosine of the number, `x`. Returns
     /// `(sin(x), cos(x))`.
     #[inline(always)]
-    pub fn sin_cos(self) -> (Object<<B as SinCos>::Output>, Object<<B as SinCos>::Output>) {
+    pub fn sin_cos(self) -> (Self, Self) {
         let (sin, cos) = <B as SinCos>::sin_cos(self.0);
 
-        (Object(sin), Object(cos))
+        (Self(sin), Self(cos))
     }
 
 });
@@ -59,21 +59,21 @@ pub trait Sin {
     fn sin(self) -> Self::Output;
 }
 
-impl_simple_trait_as_trait!(Sin; [Object]; {
-    type Output = Object<<B as Sin>::Output>;
+impl_simple_trait_as_trait!(Sin, (Sin<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn sin(self) -> Self::Output {
-        Object(<B as Sin>::sin(self.0))
+        Self(<B as Sin>::sin(self.0))
     }
 
 });
 
-impl_simple_trait_as_inherent!(Sin; [Object]; {
+impl_simple_trait_as_inherent!((Sin<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Computes the sine of a number (in radians).
     #[inline(always)]
-    pub fn sin(self) -> Object<<B as Sin>::Output> {
-        Object(<B as Sin>::sin(self.0))
+    pub fn sin(self) -> Self {
+        Self(<B as Sin>::sin(self.0))
     }
 
 });
@@ -87,21 +87,21 @@ pub trait Cos {
     fn cos(self) -> Self::Output;
 }
 
-impl_simple_trait_as_trait!(Cos; [Object]; {
-    type Output = Object<<B as Cos>::Output>;
+impl_simple_trait_as_trait!(Cos, (Cos<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn cos(self) -> Self::Output {
-        Object(<B as Cos>::cos(self.0))
+        Self(<B as Cos>::cos(self.0))
     }
 
 });
 
-impl_simple_trait_as_inherent!(Cos; [Object]; {
+impl_simple_trait_as_inherent!((Cos<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Computes the cosine of a number (in radians).
     #[inline(always)]
-    pub fn cos(self) -> Object<<B as Cos>::Output> {
-        Object(<B as Cos>::cos(self.0))
+    pub fn cos(self) -> Self {
+        Self(<B as Cos>::cos(self.0))
     }
 
 });
@@ -115,21 +115,21 @@ pub trait Tan {
     fn tan(self) -> Self::Output;
 }
 
-impl_simple_trait_as_trait!(Tan; [Object]; {
-    type Output = Object<<B as Tan>::Output>;
+impl_simple_trait_as_trait!(Tan, (Tan<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn tan(self) -> Self::Output {
-        Object(<B as Tan>::tan(self.0))
+        Self(<B as Tan>::tan(self.0))
     }
 
 });
 
-impl_simple_trait_as_inherent!(Tan; [Object]; {
+impl_simple_trait_as_inherent!((Tan<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Computes the tangent of a number (in radians).
     #[inline(always)]
-    pub fn tan(self) -> Object<<B as Tan>::Output> {
-        Object(<B as Tan>::tan(self.0))
+    pub fn tan(self) -> Self {
+        Self(<B as Tan>::tan(self.0))
     }
 
 });
@@ -145,23 +145,23 @@ pub trait CheckedTan {
     fn checked_tan(self) -> Option<Self::Output>;
 }
 
-impl_simple_trait_as_trait!(CheckedTan; [Object]; {
-    type Output = Object<<B as CheckedTan>::Output>;
+impl_simple_trait_as_trait!(CheckedTan, (CheckedTan<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn checked_tan(self) -> Option<Self::Output> {
-        <B as CheckedTan>::checked_tan(self.0).map(Object)
+        <B as CheckedTan>::checked_tan(self.0).map(|x| Self(x))
     }
 
 });
 
-impl_simple_trait_as_inherent!(CheckedTan; [Object]; {
+impl_simple_trait_as_inherent!((CheckedTan<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Computes the tangent of a number (in radians).
     ///
     /// Returns `None` if the result is not finite.
     #[inline(always)]
-    pub fn checked_tan(self) -> Option<Object<<B as CheckedTan>::Output>> {
-        <B as CheckedTan>::checked_tan(self.0).map(Object)
+    pub fn checked_tan(self) -> Option<Self> {
+        <B as CheckedTan>::checked_tan(self.0).map(|x| Self(x))
     }
 
 });
@@ -179,24 +179,24 @@ pub trait Atan2<Rhs> {
     fn atan2(self, rhs: Rhs) -> Self::Output;
 }
 
-impl_rhs_trait_as_trait!(Atan2; [Object]; {
-    type Output = Object<<B as Atan2<Rhs>>::Output>;
+impl_rhs_trait_as_trait!(Atan2, eq_output; [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn atan2(self, rhs: Rhs) -> Self::Output {
-        Object(<B as Atan2<Rhs>>::atan2(self.0, rhs))
+        Self(<B as Atan2<Rhs>>::atan2(self.0, rhs))
     }
 
 });
 
-impl_rhs_trait_as_inherent!(Atan2; [Object]; {
+impl_rhs_trait_as_inherent!(Atan2; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Computes the four quadrant arctangent of `self` (`y`) and `rhs` (`x`) in radians.
     #[inline(always)]
-    pub fn atan2<Rhs>(self, rhs: Rhs) -> Object<<B as Atan2<Rhs>>::Output>
+    pub fn atan2<Rhs>(self, rhs: Rhs) -> Self
     where
-        B: Atan2<Rhs>,
+        B: Atan2<Rhs, Output = B>,
     {
-        Object(<B as Atan2<Rhs>>::atan2(self.0, rhs))
+        Self(<B as Atan2<Rhs>>::atan2(self.0, rhs))
     }
 
 });
@@ -218,23 +218,23 @@ pub trait Asin {
     fn asin(self) -> Self::Output;
 }
 
-impl_simple_trait_as_trait!(Asin; [Object]; {
-    type Output = Object<<B as Asin>::Output>;
+impl_simple_trait_as_trait!(Asin, (Asin<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn asin(self) -> Self::Output {
-        Object(<B as Asin>::asin(self.0))
+        Self(<B as Asin>::asin(self.0))
     }
 
 });
 
-impl_simple_trait_as_inherent!(Asin; [Object]; {
+impl_simple_trait_as_inherent!((Asin<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Computes the arcsine of a number. Return value is in radians in
     /// the range [-pi/2, pi/2] or NaN if the number is outside the range
     /// [-1, 1].
     #[inline(always)]
-    pub fn asin(self) -> Object<<B as Asin>::Output> {
-        Object(<B as Asin>::asin(self.0))
+    pub fn asin(self) -> Self {
+        Self(<B as Asin>::asin(self.0))
     }
 
 });
@@ -252,23 +252,23 @@ pub trait Acos {
     fn acos(self) -> Self::Output;
 }
 
-impl_simple_trait_as_trait!(Acos; [Object]; {
-    type Output = Object<<B as Acos>::Output>;
+impl_simple_trait_as_trait!(Acos, (Acos<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn acos(self) -> Self::Output {
-        Object(<B as Acos>::acos(self.0))
+        Self(<B as Acos>::acos(self.0))
     }
 
 });
 
-impl_simple_trait_as_inherent!(Acos; [Object]; {
+impl_simple_trait_as_inherent!((Acos<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Computes the arccosine of a number. Return value is in radians in
     /// the range [0, pi] or NaN if the number is outside the range
     /// [-1, 1].
     #[inline(always)]
-    pub fn acos(self) -> Object<<B as Acos>::Output> {
-        Object(<B as Acos>::acos(self.0))
+    pub fn acos(self) -> Self {
+        Self(<B as Acos>::acos(self.0))
     }
 
 });
@@ -284,22 +284,22 @@ pub trait Atan {
     fn atan(self) -> Self::Output;
 }
 
-impl_simple_trait_as_trait!(Atan; [Object]; {
-    type Output = Object<<B as Atan>::Output>;
+impl_simple_trait_as_trait!(Atan, (Atan<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn atan(self) -> Self::Output {
-        Object(<B as Atan>::atan(self.0))
+        Self(<B as Atan>::atan(self.0))
     }
 
 });
 
-impl_simple_trait_as_inherent!(Atan; [Object]; {
+impl_simple_trait_as_inherent!((Atan<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Computes the arctangent of a number. Return value is in radians in the
     /// range [-pi/2, pi/2];
     #[inline(always)]
-    pub fn atan(self) -> Object<<B as Atan>::Output> {
-        Object(<B as Atan>::atan(self.0))
+    pub fn atan(self) -> Self {
+        Self(<B as Atan>::atan(self.0))
     }
 
 });
@@ -322,25 +322,25 @@ pub trait CheckedAsin {
     fn checked_asin(self) -> Option<Self::Output>;
 }
 
-impl_simple_trait_as_trait!(CheckedAsin; [Object]; {
-    type Output = Object<<B as CheckedAsin>::Output>;
+impl_simple_trait_as_trait!(CheckedAsin, (CheckedAsin<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn checked_asin(self) -> Option<Self::Output> {
-        <B as CheckedAsin>::checked_asin(self.0).map(Object)
+        <B as CheckedAsin>::checked_asin(self.0).map(|x| Self(x))
     }
 
 });
 
-impl_simple_trait_as_inherent!(CheckedAsin; [Object]; {
+impl_simple_trait_as_inherent!((CheckedAsin<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Computes the arcsine of a number. Return value is in radians in
     /// the range [-pi/2, pi/2].
     ///
     /// Returns `None` if the number is outside the range [-1, 1], or if the
     /// result is not finite.
     #[inline(always)]
-    pub fn checked_asin(self) -> Option<Object<<B as CheckedAsin>::Output>> {
-        <B as CheckedAsin>::checked_asin(self.0).map(Object)
+    pub fn checked_asin(self) -> Option<Self> {
+        <B as CheckedAsin>::checked_asin(self.0).map(|x| Self(x))
     }
 
 });
@@ -359,25 +359,25 @@ pub trait CheckedAcos {
     fn checked_acos(self) -> Option<Self::Output>;
 }
 
-impl_simple_trait_as_trait!(CheckedAcos; [Object]; {
-    type Output = Object<<B as CheckedAcos>::Output>;
+impl_simple_trait_as_trait!(CheckedAcos, (CheckedAcos<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn checked_acos(self) -> Option<Self::Output> {
-        <B as CheckedAcos>::checked_acos(self.0).map(Object)
+        <B as CheckedAcos>::checked_acos(self.0).map(|x| Self(x))
     }
 
 });
 
-impl_simple_trait_as_inherent!(CheckedAcos; [Object]; {
+impl_simple_trait_as_inherent!((CheckedAcos<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Computes the arccosine of a number. Return value is in radians in
     /// the range [0, pi].
     ///
     /// Returns `None` if the number is outside the range [-1, 1], or if the
     /// result is not finite.
     #[inline(always)]
-    pub fn checked_acos(self) -> Option<Object<<B as CheckedAcos>::Output>> {
-        <B as CheckedAcos>::checked_acos(self.0).map(Object)
+    pub fn checked_acos(self) -> Option<Self> {
+        <B as CheckedAcos>::checked_acos(self.0).map(|x| Self(x))
     }
 
 });

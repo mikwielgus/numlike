@@ -6,7 +6,7 @@ use core::ops::{
     Add, AddAssign, Div, DivAssign, Mul, MulAssign, Neg, Rem, RemAssign, Sub, SubAssign,
 };
 
-use crate::types::Object;
+use crate::types::{NanmaxOrdered, NanminOrdered, Object};
 
 /// Kit of arithmetic and fused arithmetic operations, including assign variants.
 pub trait FullArithOps<Rhs = Self>:
@@ -38,22 +38,22 @@ pub trait MulAdd<A = Self, B = Self> {
     fn mul_add(self, a: A, b: B) -> Self::Output;
 }
 
-impl_simple_trait_as_trait!(MulAdd, (MulAdd<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(MulAdd, (MulAdd<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
     fn mul_add(self, a: Self, b: Self) -> Self::Output {
-        Object(<B as MulAdd>::mul_add(self.0, a.0, b.0))
+        Self(<B as MulAdd>::mul_add(self.0, a.0, b.0))
     }
 
 });
 
-impl_simple_trait_as_inherent!((MulAdd<Output = B>); [Object]; {
+impl_simple_trait_as_inherent!((MulAdd<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Fused multiply-add. Computes `(self * a) + b` with only one rounding
     /// error, yielding a more accurate result than an unfused multiply-add.
     #[inline(always)]
     pub fn mul_add(self, a: Self, b: Self) -> Self {
-        Object(<B as MulAdd>::mul_add(self.0, a.0, b.0))
+        Self(<B as MulAdd>::mul_add(self.0, a.0, b.0))
     }
 
 });
@@ -72,7 +72,7 @@ pub trait MulAddAssign<A = Self, B = Self> {
     fn mul_add_assign(&mut self, a: A, b: B);
 }
 
-impl_simple_trait_as_trait!(MulAddAssign; [Object]; {
+impl_simple_trait_as_trait!(MulAddAssign; [Object, NanminOrdered, NanmaxOrdered]; {
     #[inline(always)]
     fn mul_add_assign(&mut self, a: Self, b: Self) {
         <B as MulAddAssign>::mul_add_assign(&mut self.0, a.0, b.0)
@@ -80,7 +80,7 @@ impl_simple_trait_as_trait!(MulAddAssign; [Object]; {
 
 });
 
-impl_simple_trait_as_inherent!(MulAddAssign; [Object]; {
+impl_simple_trait_as_inherent!(MulAddAssign; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Fused multiply-add assignment. Computes `*self = (*self * a) + b` with
     /// only one rounding error, yielding a more accurate result than an unfused
     /// multiply-add.
@@ -121,19 +121,51 @@ impl_simple_trait_as_trait!(DivRem<Object<B>>, (DivRem<B, Output = B>); [Object]
     fn div_rem(self, other: Self) -> (Self::Output, Self::Output) {
         let (a, b) = <B as DivRem<B>>::div_rem(self.0, other.0);
 
-        (Object(a), Object(b))
+        (Self(a), Self(b))
     }
 
 });
 
-impl_simple_trait_as_inherent!((DivRem<B, Output = B>); [Object]; {
+impl_simple_trait_as_trait!(
+    DivRem<NanminOrdered<B>>,
+    (DivRem<B, Output = B>);
+    [NanminOrdered];
+    {
+        type Output = Self;
+
+        #[inline(always)]
+        fn div_rem(self, other: Self) -> (Self::Output, Self::Output) {
+            let (a, b) = <B as DivRem<B>>::div_rem(self.0, other.0);
+
+            (Self(a), Self(b))
+        }
+    }
+);
+
+impl_simple_trait_as_trait!(
+    DivRem<NanmaxOrdered<B>>,
+    (DivRem<B, Output = B>);
+    [NanmaxOrdered];
+    {
+        type Output = Self;
+
+        #[inline(always)]
+        fn div_rem(self, other: Self) -> (Self::Output, Self::Output) {
+            let (a, b) = <B as DivRem<B>>::div_rem(self.0, other.0);
+
+            (Self(a), Self(b))
+        }
+    }
+);
+
+impl_simple_trait_as_inherent!((DivRem<B, Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Simultaneously computes the quotient and remainder of `self` divided by
     /// `other`.
     #[inline(always)]
     pub fn div_rem(self, other: Self) -> (Self, Self) {
         let (a, b) = <B as DivRem<B>>::div_rem(self.0, other.0);
 
-        (Object(a), Object(b))
+        (Self(a), Self(b))
     }
 
 });
@@ -166,21 +198,21 @@ pub trait DivEuclid<Rhs = Self> {
     fn div_euclid(self, other: Rhs) -> Self::Output;
 }
 
-impl_simple_trait_as_trait!(DivEuclid, (DivEuclid<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(DivEuclid, (DivEuclid<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
     fn div_euclid(self, other: Self) -> Self::Output {
-        Object(<B as DivEuclid>::div_euclid(self.0, other.0))
+        Self(<B as DivEuclid>::div_euclid(self.0, other.0))
     }
 
 });
 
-impl_simple_trait_as_inherent!((DivEuclid<Output = B>); [Object]; {
+impl_simple_trait_as_inherent!((DivEuclid<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Calculates the quotient of Euclidean division of `self` by `other`.
     #[inline(always)]
     pub fn div_euclid(self, other: Self) -> Self {
-        Object(<B as DivEuclid>::div_euclid(self.0, other.0))
+        Self(<B as DivEuclid>::div_euclid(self.0, other.0))
     }
 
 });
@@ -195,7 +227,7 @@ pub trait DivEuclidAssign<Rhs = Self> {
     fn div_euclid_assign(&mut self, other: Rhs);
 }
 
-impl_simple_trait_as_trait!(DivEuclidAssign; [Object]; {
+impl_simple_trait_as_trait!(DivEuclidAssign; [Object, NanminOrdered, NanmaxOrdered]; {
     #[inline(always)]
     fn div_euclid_assign(&mut self, other: Self) {
         <B as DivEuclidAssign>::div_euclid_assign(&mut self.0, other.0)
@@ -203,7 +235,7 @@ impl_simple_trait_as_trait!(DivEuclidAssign; [Object]; {
 
 });
 
-impl_simple_trait_as_inherent!(DivEuclidAssign; [Object]; {
+impl_simple_trait_as_inherent!(DivEuclidAssign; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Calculates the quotient of Euclidean division of `self` by `other`,
     /// writing the result back to `self`.
     #[inline(always)]
@@ -233,22 +265,22 @@ pub trait RemEuclid<Rhs = Self> {
     fn rem_euclid(self, other: Rhs) -> Self::Output;
 }
 
-impl_simple_trait_as_trait!(RemEuclid, (RemEuclid<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(RemEuclid, (RemEuclid<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
     fn rem_euclid(self, other: Self) -> Self::Output {
-        Object(<B as RemEuclid>::rem_euclid(self.0, other.0))
+        Self(<B as RemEuclid>::rem_euclid(self.0, other.0))
     }
 
 });
 
-impl_simple_trait_as_inherent!((RemEuclid<Output = B>); [Object]; {
+impl_simple_trait_as_inherent!((RemEuclid<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Calculates the least nonnegative remainder of `self` when
     /// divided by `other`.
     #[inline(always)]
     pub fn rem_euclid(self, other: Self) -> Self {
-        Object(<B as RemEuclid>::rem_euclid(self.0, other.0))
+        Self(<B as RemEuclid>::rem_euclid(self.0, other.0))
     }
 
 });
@@ -263,7 +295,7 @@ pub trait RemEuclidAssign<Rhs = Self> {
     fn rem_euclid_assign(&mut self, other: Rhs);
 }
 
-impl_simple_trait_as_trait!(RemEuclidAssign; [Object]; {
+impl_simple_trait_as_trait!(RemEuclidAssign; [Object, NanminOrdered, NanmaxOrdered]; {
     #[inline(always)]
     fn rem_euclid_assign(&mut self, other: Self) {
         <B as RemEuclidAssign>::rem_euclid_assign(&mut self.0, other.0)
@@ -271,7 +303,7 @@ impl_simple_trait_as_trait!(RemEuclidAssign; [Object]; {
 
 });
 
-impl_simple_trait_as_inherent!(RemEuclidAssign; [Object]; {
+impl_simple_trait_as_inherent!(RemEuclidAssign; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Calculates the least nonnegative remainder of `self` when divided by
     /// `other`, writing the result back to `self`.
     #[inline(always)]
@@ -294,26 +326,26 @@ pub trait DivRemEuclid<Rhs = Self> {
     fn div_rem_euclid(self, other: Rhs) -> (Self::Output, Self::Output);
 }
 
-impl_simple_trait_as_trait!(DivRemEuclid, (DivRemEuclid<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(DivRemEuclid, (DivRemEuclid<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
     fn div_rem_euclid(self, other: Self) -> (Self::Output, Self::Output) {
         let (a, b) = <B as DivRemEuclid>::div_rem_euclid(self.0, other.0);
 
-        (Object(a), Object(b))
+        (Self(a), Self(b))
     }
 
 });
 
-impl_simple_trait_as_inherent!((DivRemEuclid<Output = B>); [Object]; {
+impl_simple_trait_as_inherent!((DivRemEuclid<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Simultaneously computes the Euclidean quotient and remainder of `self`
     /// divided by `other`.
     #[inline(always)]
     pub fn div_rem_euclid(self, other: Self) -> (Self, Self) {
         let (a, b) = <B as DivRemEuclid>::div_rem_euclid(self.0, other.0);
 
-        (Object(a), Object(b))
+        (Self(a), Self(b))
     }
 
 });
@@ -340,21 +372,21 @@ pub trait Rcp {
     fn rcp(self) -> Self::Output;
 }
 
-impl_simple_trait_as_trait!(Rcp, (Rcp<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(Rcp, (Rcp<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
     fn rcp(self) -> Self::Output {
-        Object(<B as Rcp>::rcp(self.0))
+        Self(<B as Rcp>::rcp(self.0))
     }
 
 });
 
-impl_simple_trait_as_inherent!((Rcp<Output = B>); [Object]; {
+impl_simple_trait_as_inherent!((Rcp<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Reciprocal, also known as the multiplicative inverse. Computes `1 / self` (`= self^-1`).
     #[inline(always)]
     pub fn rcp(self) -> Self {
-        Object(<B as Rcp>::rcp(self.0))
+        Self(<B as Rcp>::rcp(self.0))
     }
 
 });
@@ -369,7 +401,7 @@ pub trait RcpAssign {
     fn rcp_assign(&mut self);
 }
 
-impl_simple_trait_as_trait!(RcpAssign; [Object]; {
+impl_simple_trait_as_trait!(RcpAssign; [Object, NanminOrdered, NanmaxOrdered]; {
     #[inline(always)]
     fn rcp_assign(&mut self) {
         <B as RcpAssign>::rcp_assign(&mut self.0)
@@ -377,7 +409,7 @@ impl_simple_trait_as_trait!(RcpAssign; [Object]; {
 
 });
 
-impl_simple_trait_as_inherent!(RcpAssign; [Object]; {
+impl_simple_trait_as_inherent!(RcpAssign; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Computes reciprocal of `self` in place.
     #[inline(always)]
     pub fn rcp_assign(&mut self) {
@@ -416,7 +448,7 @@ pub trait NegAssign {
     fn neg_assign(&mut self);
 }
 
-impl_simple_trait_as_trait!(NegAssign; [Object]; {
+impl_simple_trait_as_trait!(NegAssign; [Object, NanminOrdered, NanmaxOrdered]; {
     #[inline(always)]
     fn neg_assign(&mut self) {
         <B as NegAssign>::neg_assign(&mut self.0)
@@ -424,7 +456,7 @@ impl_simple_trait_as_trait!(NegAssign; [Object]; {
 
 });
 
-impl_simple_trait_as_inherent!(NegAssign; [Object]; {
+impl_simple_trait_as_inherent!(NegAssign; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Negates `self` in place.
     #[inline(always)]
     pub fn neg_assign(&mut self) {

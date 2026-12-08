@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
-use crate::types::Object;
+use crate::types::{NanmaxOrdered, NanminOrdered, Object};
 
 /// Kit of checked bitwise shift operations.
 pub trait CheckedBitOps: CheckedShl + CheckedShr {}
@@ -19,22 +19,22 @@ pub trait CheckedShl {
     fn checked_shl(self, rhs: u32) -> Option<Self::Output>;
 }
 
-impl_simple_trait_as_trait!(CheckedShl, (CheckedShl<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(CheckedShl, (CheckedShl<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
     fn checked_shl(self, rhs: u32) -> Option<Self::Output> {
-        <B as CheckedShl>::checked_shl(self.0, rhs).map(Object)
+        <B as CheckedShl>::checked_shl(self.0, rhs).map(Self)
     }
 
 });
 
-impl_simple_trait_as_inherent!((CheckedShl<Output = B>); [Object]; {
+impl_simple_trait_as_inherent!((CheckedShl<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Checked shift left. Computes `self << rhs`, returning `None` if `rhs` is larger
     /// than or equal to the number of bits in `self`.
     #[inline(always)]
     pub fn checked_shl(self, rhs: u32) -> Option<Self> {
-        <B as CheckedShl>::checked_shl(self.0, rhs).map(Object)
+        <B as CheckedShl>::checked_shl(self.0, rhs).map(Self)
     }
 
 });
@@ -50,22 +50,22 @@ pub trait CheckedShr {
     fn checked_shr(self, rhs: u32) -> Option<Self::Output>;
 }
 
-impl_simple_trait_as_trait!(CheckedShr, (CheckedShr<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(CheckedShr, (CheckedShr<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
     fn checked_shr(self, rhs: u32) -> Option<Self::Output> {
-        <B as CheckedShr>::checked_shr(self.0, rhs).map(Object)
+        <B as CheckedShr>::checked_shr(self.0, rhs).map(Self)
     }
 
 });
 
-impl_simple_trait_as_inherent!((CheckedShr<Output = B>); [Object]; {
+impl_simple_trait_as_inherent!((CheckedShr<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Checked shift right. Computes `self >> rhs`, returning `None` if `rhs` is
     /// larger than or equal to the number of bits in `self`.
     #[inline(always)]
     pub fn checked_shr(self, rhs: u32) -> Option<Self> {
-        <B as CheckedShr>::checked_shr(self.0, rhs).map(Object)
+        <B as CheckedShr>::checked_shr(self.0, rhs).map(Self)
     }
 
 });

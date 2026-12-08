@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
-use crate::types::Object;
+use crate::types::{NanmaxOrdered, NanminOrdered, Object};
 
 /// Kit of overflowing bitwise shift operations.
 pub trait OverflowingBitOps: OverflowingShl + OverflowingShr {}
@@ -21,25 +21,25 @@ pub trait OverflowingShl {
     fn overflowing_shl(self, rhs: u32) -> (Self::Output, bool);
 }
 
-impl_simple_trait_as_trait!(OverflowingShl, (OverflowingShl<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(OverflowingShl, (OverflowingShl<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
     fn overflowing_shl(self, rhs: u32) -> (Self::Output, bool) {
         let (value, overflow) = <B as OverflowingShl>::overflowing_shl(self.0, rhs);
 
-        (Object(value), overflow)
+        (Self(value), overflow)
     }
 
 });
 
-impl_simple_trait_as_inherent!((OverflowingShl<Output = B>); [Object]; {
+impl_simple_trait_as_inherent!((OverflowingShl<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Shifts self left by `rhs` bits.
     #[inline(always)]
     pub fn overflowing_shl(self, rhs: u32) -> (Self, bool) {
         let (value, overflow) = <B as OverflowingShl>::overflowing_shl(self.0, rhs);
 
-        (Object(value), overflow)
+        (Self(value), overflow)
     }
 
 });
@@ -57,25 +57,25 @@ pub trait OverflowingShr {
     fn overflowing_shr(self, rhs: u32) -> (Self::Output, bool);
 }
 
-impl_simple_trait_as_trait!(OverflowingShr, (OverflowingShr<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(OverflowingShr, (OverflowingShr<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
     fn overflowing_shr(self, rhs: u32) -> (Self::Output, bool) {
         let (value, overflow) = <B as OverflowingShr>::overflowing_shr(self.0, rhs);
 
-        (Object(value), overflow)
+        (Self(value), overflow)
     }
 
 });
 
-impl_simple_trait_as_inherent!((OverflowingShr<Output = B>); [Object]; {
+impl_simple_trait_as_inherent!((OverflowingShr<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Shifts self right by `rhs` bits.
     #[inline(always)]
     pub fn overflowing_shr(self, rhs: u32) -> (Self, bool) {
         let (value, overflow) = <B as OverflowingShr>::overflowing_shr(self.0, rhs);
 
-        (Object(value), overflow)
+        (Self(value), overflow)
     }
 
 });

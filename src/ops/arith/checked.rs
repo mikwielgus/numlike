@@ -6,7 +6,7 @@ use crate::ops::MulAdd;
 
 #[cfg(any(feature = "std", feature = "libm"))]
 use crate::ops::{DivEuclid, RemEuclid};
-use crate::types::Object;
+use crate::types::{NanmaxOrdered, NanminOrdered, Object};
 
 /// Kit of checked arithmetic and fused arithmetic operations.
 pub trait CheckedPlainArithOps<Rhs = Self>:
@@ -29,22 +29,22 @@ pub trait CheckedMulAdd<A = Self, B = Self> {
     fn checked_mul_add(self, a: A, b: B) -> Option<Self::Output>;
 }
 
-impl_simple_trait_as_trait!(CheckedMulAdd, (CheckedMulAdd<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(CheckedMulAdd, (CheckedMulAdd<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
     fn checked_mul_add(self, a: Self, b: Self) -> Option<Self::Output> {
-        <B as CheckedMulAdd>::checked_mul_add(self.0, a.0, b.0).map(Object)
+        <B as CheckedMulAdd>::checked_mul_add(self.0, a.0, b.0).map(Self)
     }
 
 });
 
-impl_simple_trait_as_inherent!((CheckedMulAdd<Output = B>); [Object]; {
+impl_simple_trait_as_inherent!((CheckedMulAdd<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Checked fused multiply-add. Computes `(self * a) + b`, returning `None`
     /// if overflow occurred or the result is not finite.
     #[inline(always)]
     pub fn checked_mul_add(self, a: Self, b: Self) -> Option<Self> {
-        <B as CheckedMulAdd>::checked_mul_add(self.0, a.0, b.0).map(Object)
+        <B as CheckedMulAdd>::checked_mul_add(self.0, a.0, b.0).map(Self)
     }
 
 });
@@ -78,22 +78,22 @@ pub trait CheckedRem<Rhs = Self> {
     fn checked_rem(self, other: Rhs) -> Option<Self::Output>;
 }
 
-impl_simple_trait_as_trait!(CheckedRem, (CheckedRem<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(CheckedRem, (CheckedRem<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
     fn checked_rem(self, other: Self) -> Option<Self::Output> {
-        <B as CheckedRem>::checked_rem(self.0, other.0).map(Object)
+        <B as CheckedRem>::checked_rem(self.0, other.0).map(Self)
     }
 
 });
 
-impl_simple_trait_as_inherent!((CheckedRem<Output = B>); [Object]; {
+impl_simple_trait_as_inherent!((CheckedRem<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Checked remainder. Computes `self % other`, returning `None` if `other
     /// == 0` or the division results in overflow.
     #[inline(always)]
     pub fn checked_rem(self, other: Self) -> Option<Self> {
-        <B as CheckedRem>::checked_rem(self.0, other.0).map(Object)
+        <B as CheckedRem>::checked_rem(self.0, other.0).map(Self)
     }
 
 });
@@ -117,19 +117,49 @@ impl_simple_trait_as_trait!(CheckedDivRem<Object<B>>, (CheckedDivRem<B, Output =
     #[inline(always)]
     fn checked_div_rem(self, other: Self) -> Option<(Self::Output, Self::Output)> {
         <B as CheckedDivRem<B>>::checked_div_rem(self.0, other.0)
-            .map(|(a, b)| (Object(a), Object(b)))
+            .map(|(a, b)| (Self(a), Self(b)))
     }
 
 });
 
-impl_simple_trait_as_inherent!((CheckedDivRem<B, Output = B>); [Object]; {
+impl_simple_trait_as_trait!(
+    CheckedDivRem<NanminOrdered<B>>,
+    (CheckedDivRem<B, Output = B>);
+    [NanminOrdered];
+    {
+        type Output = Self;
+
+        #[inline(always)]
+        fn checked_div_rem(self, other: Self) -> Option<(Self::Output, Self::Output)> {
+            <B as CheckedDivRem<B>>::checked_div_rem(self.0, other.0)
+                .map(|(a, b)| (Self(a), Self(b)))
+        }
+    }
+);
+
+impl_simple_trait_as_trait!(
+    CheckedDivRem<NanmaxOrdered<B>>,
+    (CheckedDivRem<B, Output = B>);
+    [NanmaxOrdered];
+    {
+        type Output = Self;
+
+        #[inline(always)]
+        fn checked_div_rem(self, other: Self) -> Option<(Self::Output, Self::Output)> {
+            <B as CheckedDivRem<B>>::checked_div_rem(self.0, other.0)
+                .map(|(a, b)| (Self(a), Self(b)))
+        }
+    }
+);
+
+impl_simple_trait_as_inherent!((CheckedDivRem<B, Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Checked simultaneous quotient and remainder. Computes
     /// `(self / other, self % other)`, returning `None` if `other == 0` or the
     /// division results in overflow.
     #[inline(always)]
     pub fn checked_div_rem(self, other: Self) -> Option<(Self, Self)> {
         <B as CheckedDivRem<B>>::checked_div_rem(self.0, other.0)
-            .map(|(a, b)| (Object(a), Object(b)))
+            .map(|(a, b)| (Self(a), Self(b)))
     }
 
 });
@@ -155,22 +185,22 @@ pub trait CheckedDivEuclid<Rhs = Self> {
     fn checked_div_euclid(self, other: Rhs) -> Option<Self::Output>;
 }
 
-impl_simple_trait_as_trait!(CheckedDivEuclid, (CheckedDivEuclid<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(CheckedDivEuclid, (CheckedDivEuclid<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
     fn checked_div_euclid(self, other: Self) -> Option<Self::Output> {
-        <B as CheckedDivEuclid>::checked_div_euclid(self.0, other.0).map(Object)
+        <B as CheckedDivEuclid>::checked_div_euclid(self.0, other.0).map(Self)
     }
 
 });
 
-impl_simple_trait_as_inherent!((CheckedDivEuclid<Output = B>); [Object]; {
+impl_simple_trait_as_inherent!((CheckedDivEuclid<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Checked Euclidean division. Computes `self.div_euclid(other)`,
     /// returning `None` if `other == 0` or the division results in overflow.
     #[inline(always)]
     pub fn checked_div_euclid(self, other: Self) -> Option<Self> {
-        <B as CheckedDivEuclid>::checked_div_euclid(self.0, other.0).map(Object)
+        <B as CheckedDivEuclid>::checked_div_euclid(self.0, other.0).map(Self)
     }
 
 });
@@ -186,22 +216,22 @@ pub trait CheckedRemEuclid<Rhs = Self> {
     fn checked_rem_euclid(self, other: Rhs) -> Option<Self::Output>;
 }
 
-impl_simple_trait_as_trait!(CheckedRemEuclid, (CheckedRemEuclid<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(CheckedRemEuclid, (CheckedRemEuclid<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
     fn checked_rem_euclid(self, other: Self) -> Option<Self::Output> {
-        <B as CheckedRemEuclid>::checked_rem_euclid(self.0, other.0).map(Object)
+        <B as CheckedRemEuclid>::checked_rem_euclid(self.0, other.0).map(Self)
     }
 
 });
 
-impl_simple_trait_as_inherent!((CheckedRemEuclid<Output = B>); [Object]; {
+impl_simple_trait_as_inherent!((CheckedRemEuclid<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Checked Euclidean remainder. Computes `self.rem_euclid(other)`,
     /// returning `None` if `other == 0` or the division results in overflow.
     #[inline(always)]
     pub fn checked_rem_euclid(self, other: Self) -> Option<Self> {
-        <B as CheckedRemEuclid>::checked_rem_euclid(self.0, other.0).map(Object)
+        <B as CheckedRemEuclid>::checked_rem_euclid(self.0, other.0).map(Self)
     }
 
 });
@@ -219,25 +249,25 @@ pub trait CheckedDivRemEuclid<Rhs = Self> {
     fn checked_div_rem_euclid(self, other: Rhs) -> Option<(Self::Output, Self::Output)>;
 }
 
-impl_simple_trait_as_trait!(CheckedDivRemEuclid, (CheckedDivRemEuclid<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(CheckedDivRemEuclid, (CheckedDivRemEuclid<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
     fn checked_div_rem_euclid(self, other: Self) -> Option<(Self::Output, Self::Output)> {
         <B as CheckedDivRemEuclid>::checked_div_rem_euclid(self.0, other.0)
-            .map(|(a, b)| (Object(a), Object(b)))
+            .map(|(a, b)| (Self(a), Self(b)))
     }
 
 });
 
-impl_simple_trait_as_inherent!((CheckedDivRemEuclid<Output = B>); [Object]; {
+impl_simple_trait_as_inherent!((CheckedDivRemEuclid<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Checked simultaneous Euclidean quotient and remainder. Computes
     /// `(self.div_euclid(other), self.rem_euclid(other))`, returning `None` if
     /// `other == 0` or the division results in overflow.
     #[inline(always)]
     pub fn checked_div_rem_euclid(self, other: Self) -> Option<(Self, Self)> {
         <B as CheckedDivRemEuclid>::checked_div_rem_euclid(self.0, other.0)
-            .map(|(a, b)| (Object(a), Object(b)))
+            .map(|(a, b)| (Self(a), Self(b)))
     }
 
 });
@@ -263,22 +293,22 @@ pub trait CheckedDiv<Rhs = Self> {
     fn checked_div(self, other: Rhs) -> Option<Self::Output>;
 }
 
-impl_simple_trait_as_trait!(CheckedDiv, (CheckedDiv<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(CheckedDiv, (CheckedDiv<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
     fn checked_div(self, other: Self) -> Option<Self::Output> {
-        <B as CheckedDiv>::checked_div(self.0, other.0).map(Object)
+        <B as CheckedDiv>::checked_div(self.0, other.0).map(Self)
     }
 
 });
 
-impl_simple_trait_as_inherent!((CheckedDiv<Output = B>); [Object]; {
+impl_simple_trait_as_inherent!((CheckedDiv<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Checked division. Computes `self / other`, returning `None` if `other ==
     /// 0` or the division results in overflow.
     #[inline(always)]
     pub fn checked_div(self, other: Self) -> Option<Self> {
-        <B as CheckedDiv>::checked_div(self.0, other.0).map(Object)
+        <B as CheckedDiv>::checked_div(self.0, other.0).map(Self)
     }
 
 });
@@ -294,22 +324,22 @@ pub trait CheckedRcp {
     fn checked_rcp(self) -> Option<Self::Output>;
 }
 
-impl_simple_trait_as_trait!(CheckedRcp, (CheckedRcp<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(CheckedRcp, (CheckedRcp<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
     fn checked_rcp(self) -> Option<Self::Output> {
-        <B as CheckedRcp>::checked_rcp(self.0).map(Object)
+        <B as CheckedRcp>::checked_rcp(self.0).map(Self)
     }
 
 });
 
-impl_simple_trait_as_inherent!((CheckedRcp<Output = B>); [Object]; {
+impl_simple_trait_as_inherent!((CheckedRcp<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Checked reciprocal. Computes `1 / self`, returning `None` if `self == 0`
     /// or the division results in overflow.
     #[inline(always)]
     pub fn checked_rcp(self) -> Option<Self> {
-        <B as CheckedRcp>::checked_rcp(self.0).map(Object)
+        <B as CheckedRcp>::checked_rcp(self.0).map(Self)
     }
 
 });
@@ -344,22 +374,22 @@ pub trait CheckedAdd<Rhs = Self> {
     fn checked_add(self, other: Rhs) -> Option<Self::Output>;
 }
 
-impl_simple_trait_as_trait!(CheckedAdd, (CheckedAdd<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(CheckedAdd, (CheckedAdd<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
     fn checked_add(self, other: Self) -> Option<Self::Output> {
-        <B as CheckedAdd>::checked_add(self.0, other.0).map(Object)
+        <B as CheckedAdd>::checked_add(self.0, other.0).map(Self)
     }
 
 });
 
-impl_simple_trait_as_inherent!((CheckedAdd<Output = B>); [Object]; {
+impl_simple_trait_as_inherent!((CheckedAdd<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Checked addition. Computes `self + other`, returning `None` if overflow
     /// or occurred.
     #[inline(always)]
     pub fn checked_add(self, other: Self) -> Option<Self> {
-        <B as CheckedAdd>::checked_add(self.0, other.0).map(Object)
+        <B as CheckedAdd>::checked_add(self.0, other.0).map(Self)
     }
 
 });
@@ -375,22 +405,22 @@ pub trait CheckedSub<Rhs = Self> {
     fn checked_sub(self, other: Rhs) -> Option<Self::Output>;
 }
 
-impl_simple_trait_as_trait!(CheckedSub, (CheckedSub<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(CheckedSub, (CheckedSub<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
     fn checked_sub(self, other: Self) -> Option<Self::Output> {
-        <B as CheckedSub>::checked_sub(self.0, other.0).map(Object)
+        <B as CheckedSub>::checked_sub(self.0, other.0).map(Self)
     }
 
 });
 
-impl_simple_trait_as_inherent!((CheckedSub<Output = B>); [Object]; {
+impl_simple_trait_as_inherent!((CheckedSub<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Checked subtraction. Computes `self - other`, returning `None` if
     /// overflow occurred.
     #[inline(always)]
     pub fn checked_sub(self, other: Self) -> Option<Self> {
-        <B as CheckedSub>::checked_sub(self.0, other.0).map(Object)
+        <B as CheckedSub>::checked_sub(self.0, other.0).map(Self)
     }
 
 });
@@ -406,22 +436,22 @@ pub trait CheckedMul<Rhs = Self> {
     fn checked_mul(self, other: Rhs) -> Option<Self::Output>;
 }
 
-impl_simple_trait_as_trait!(CheckedMul, (CheckedMul<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(CheckedMul, (CheckedMul<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
     fn checked_mul(self, other: Self) -> Option<Self::Output> {
-        <B as CheckedMul>::checked_mul(self.0, other.0).map(Object)
+        <B as CheckedMul>::checked_mul(self.0, other.0).map(Self)
     }
 
 });
 
-impl_simple_trait_as_inherent!((CheckedMul<Output = B>); [Object]; {
+impl_simple_trait_as_inherent!((CheckedMul<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Checked multiplication. Computes `self * other`, returning `None` if
     /// overflow occurred.
     #[inline(always)]
     pub fn checked_mul(self, other: Self) -> Option<Self> {
-        <B as CheckedMul>::checked_mul(self.0, other.0).map(Object)
+        <B as CheckedMul>::checked_mul(self.0, other.0).map(Self)
     }
 
 });
@@ -435,21 +465,21 @@ pub trait CheckedNeg {
     fn checked_neg(self) -> Option<Self::Output>;
 }
 
-impl_simple_trait_as_trait!(CheckedNeg, (CheckedNeg<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(CheckedNeg, (CheckedNeg<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
     fn checked_neg(self) -> Option<Self::Output> {
-        <B as CheckedNeg>::checked_neg(self.0).map(Object)
+        <B as CheckedNeg>::checked_neg(self.0).map(Self)
     }
 
 });
 
-impl_simple_trait_as_inherent!((CheckedNeg<Output = B>); [Object]; {
+impl_simple_trait_as_inherent!((CheckedNeg<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Checked negation. Computes `-self`, returning `None` if `self == MIN`.
     #[inline(always)]
     pub fn checked_neg(self) -> Option<Self> {
-        <B as CheckedNeg>::checked_neg(self.0).map(Object)
+        <B as CheckedNeg>::checked_neg(self.0).map(Self)
     }
 
 });

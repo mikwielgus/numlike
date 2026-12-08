@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
 use crate::fns::Abs;
-use crate::types::Object;
+use crate::types::{NanmaxOrdered, NanminOrdered, Object};
 
 /// Calculate the greatest common divisor (GCD) and least common multiple (LCM)
 /// together.
@@ -19,19 +19,19 @@ pub trait GcdLcm<Rhs = Self> {
     fn gcd_lcm(self, rhs: Rhs) -> (Self::Output, Self::Output);
 }
 
-impl_rhs_trait_as_trait!(GcdLcm; [Object]; {
-    type Output = Object<<B as GcdLcm<Rhs>>::Output>;
+impl_rhs_trait_as_trait!(GcdLcm, eq_output; [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn gcd_lcm(self, rhs: Rhs) -> (Self::Output, Self::Output) {
         let (gcd, lcm) = <B as GcdLcm<Rhs>>::gcd_lcm(self.0, rhs);
 
-        (Object(gcd), Object(lcm))
+        (Self(gcd), Self(lcm))
     }
 
 });
 
-impl_rhs_trait_as_inherent!(GcdLcm; [Object]; {
+impl_rhs_trait_as_inherent!(GcdLcm; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Calculate the greatest common divisor (GCD) and least common multiple
     /// (LCM) together.
     #[inline(always)]
@@ -39,15 +39,15 @@ impl_rhs_trait_as_inherent!(GcdLcm; [Object]; {
         self,
         rhs: Rhs,
     ) -> (
-        Object<<B as GcdLcm<Rhs>>::Output>,
-        Object<<B as GcdLcm<Rhs>>::Output>,
+        Self,
+        Self,
     )
     where
-        B: GcdLcm<Rhs>,
+        B: GcdLcm<Rhs, Output = B>,
     {
         let (gcd, lcm) = <B as GcdLcm<Rhs>>::gcd_lcm(self.0, rhs);
 
-        (Object(gcd), Object(lcm))
+        (Self(gcd), Self(lcm))
     }
 
 });
@@ -61,24 +61,24 @@ pub trait Gcd<Rhs = Self> {
     fn gcd(self, rhs: Rhs) -> Self::Output;
 }
 
-impl_rhs_trait_as_trait!(Gcd; [Object]; {
-    type Output = Object<<B as Gcd<Rhs>>::Output>;
+impl_rhs_trait_as_trait!(Gcd, eq_output; [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn gcd(self, rhs: Rhs) -> Self::Output {
-        Object(<B as Gcd<Rhs>>::gcd(self.0, rhs))
+        Self(<B as Gcd<Rhs>>::gcd(self.0, rhs))
     }
 
 });
 
-impl_rhs_trait_as_inherent!(Gcd; [Object]; {
+impl_rhs_trait_as_inherent!(Gcd; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Calculate the greatest common divisor (GCD).
     #[inline(always)]
-    pub fn gcd<Rhs>(self, rhs: Rhs) -> Object<<B as Gcd<Rhs>>::Output>
+    pub fn gcd<Rhs>(self, rhs: Rhs) -> Self
     where
-        B: Gcd<Rhs>,
+        B: Gcd<Rhs, Output = B>,
     {
-        Object(<B as Gcd<Rhs>>::gcd(self.0, rhs))
+        Self(<B as Gcd<Rhs>>::gcd(self.0, rhs))
     }
 
 });
@@ -92,24 +92,24 @@ pub trait Lcm<Rhs = Self> {
     fn lcm(self, rhs: Rhs) -> Self::Output;
 }
 
-impl_rhs_trait_as_trait!(Lcm; [Object]; {
-    type Output = Object<<B as Lcm<Rhs>>::Output>;
+impl_rhs_trait_as_trait!(Lcm, eq_output; [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn lcm(self, rhs: Rhs) -> Self::Output {
-        Object(<B as Lcm<Rhs>>::lcm(self.0, rhs))
+        Self(<B as Lcm<Rhs>>::lcm(self.0, rhs))
     }
 
 });
 
-impl_rhs_trait_as_inherent!(Lcm; [Object]; {
+impl_rhs_trait_as_inherent!(Lcm; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Calculate the least common multiple (LCM).
     #[inline(always)]
-    pub fn lcm<Rhs>(self, rhs: Rhs) -> Object<<B as Lcm<Rhs>>::Output>
+    pub fn lcm<Rhs>(self, rhs: Rhs) -> Self
     where
-        B: Lcm<Rhs>,
+        B: Lcm<Rhs, Output = B>,
     {
-        Object(<B as Lcm<Rhs>>::lcm(self.0, rhs))
+        Self(<B as Lcm<Rhs>>::lcm(self.0, rhs))
     }
 
 });

@@ -244,6 +244,17 @@ macro_rules! impl_simple_trait_as_inherent {
 }
 
 macro_rules! impl_rhs_trait_as_trait {
+    ($trait:ident, eq_output; [$first:ident $(, $rest:ident)* $(,)?]; { $($items:item)* }) => {
+        #[allow(missing_docs)]
+        impl<B, Rhs> $trait<Rhs> for $first<B>
+        where
+            B: $trait<Rhs, Output = B>,
+        {
+            $($items)*
+        }
+        impl_rhs_trait_as_trait!($trait, eq_output; [$($rest),*]; { $($items)* });
+    };
+    ($trait:ident, eq_output; []; { $($items:item)* }) => {};
     ($trait:ident; [$first:ident $(, $rest:ident)* $(,)?]; { $($items:item)* }) => {
         #[allow(missing_docs)]
         impl<B, Rhs> $trait<Rhs> for $first<B>

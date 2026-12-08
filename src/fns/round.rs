@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
-use crate::types::Object;
+use crate::types::{NanmaxOrdered, NanminOrdered, Object};
 
 /// Kit of rounding functions.
 pub trait RoundFns: Round + Trunc + RoundTiesEven + Floor + Ceil {}
@@ -21,22 +21,22 @@ pub trait Round {
     fn round(self) -> Self::Output;
 }
 
-impl_simple_trait_as_trait!(Round; [Object]; {
-    type Output = Object<<B as Round>::Output>;
+impl_simple_trait_as_trait!(Round, (Round<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn round(self) -> Self::Output {
-        Object(<B as Round>::round(self.0))
+        Self(<B as Round>::round(self.0))
     }
 
 });
 
-impl_simple_trait_as_inherent!(Round; [Object]; {
+impl_simple_trait_as_inherent!((Round<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns the nearest integer to `self`. If a value is half-way between two
     /// integers, round away from `0.0`.
     #[inline(always)]
-    pub fn round(self) -> Object<<B as Round>::Output> {
-        Object(<B as Round>::round(self.0))
+    pub fn round(self) -> Self {
+        Self(<B as Round>::round(self.0))
     }
 
 });
@@ -54,22 +54,22 @@ pub trait Trunc {
     fn trunc(self) -> Self::Output;
 }
 
-impl_simple_trait_as_trait!(Trunc; [Object]; {
-    type Output = Object<<B as Trunc>::Output>;
+impl_simple_trait_as_trait!(Trunc, (Trunc<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn trunc(self) -> Self::Output {
-        Object(<B as Trunc>::trunc(self.0))
+        Self(<B as Trunc>::trunc(self.0))
     }
 
 });
 
-impl_simple_trait_as_inherent!(Trunc; [Object]; {
+impl_simple_trait_as_inherent!((Trunc<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns the integer part of `self`.
     /// This means that non-integer numbers are always truncated towards zero.
     #[inline(always)]
-    pub fn trunc(self) -> Object<<B as Trunc>::Output> {
-        Object(<B as Trunc>::trunc(self.0))
+    pub fn trunc(self) -> Self {
+        Self(<B as Trunc>::trunc(self.0))
     }
 
 });
@@ -87,22 +87,22 @@ pub trait RoundTiesEven {
     fn round_ties_even(self) -> Self::Output;
 }
 
-impl_simple_trait_as_trait!(RoundTiesEven; [Object]; {
-    type Output = Object<<B as RoundTiesEven>::Output>;
+impl_simple_trait_as_trait!(RoundTiesEven, (RoundTiesEven<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn round_ties_even(self) -> Self::Output {
-        Object(<B as RoundTiesEven>::round_ties_even(self.0))
+        Self(<B as RoundTiesEven>::round_ties_even(self.0))
     }
 
 });
 
-impl_simple_trait_as_inherent!(RoundTiesEven; [Object]; {
+impl_simple_trait_as_inherent!((RoundTiesEven<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns the nearest integer to a number. Rounds half-way cases to the number
     /// with an even least significant digit.
     #[inline(always)]
-    pub fn round_ties_even(self) -> Object<<B as RoundTiesEven>::Output> {
-        Object(<B as RoundTiesEven>::round_ties_even(self.0))
+    pub fn round_ties_even(self) -> Self {
+        Self(<B as RoundTiesEven>::round_ties_even(self.0))
     }
 
 });
@@ -118,21 +118,21 @@ pub trait Floor {
     fn floor(self) -> Self::Output;
 }
 
-impl_simple_trait_as_trait!(Floor; [Object]; {
-    type Output = Object<<B as Floor>::Output>;
+impl_simple_trait_as_trait!(Floor, (Floor<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn floor(self) -> Self::Output {
-        Object(<B as Floor>::floor(self.0))
+        Self(<B as Floor>::floor(self.0))
     }
 
 });
 
-impl_simple_trait_as_inherent!(Floor; [Object]; {
+impl_simple_trait_as_inherent!((Floor<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns the largest integer that is less than or equal to `self`.
     #[inline(always)]
-    pub fn floor(self) -> Object<<B as Floor>::Output> {
-        Object(<B as Floor>::floor(self.0))
+    pub fn floor(self) -> Self {
+        Self(<B as Floor>::floor(self.0))
     }
 
 });
@@ -148,21 +148,21 @@ pub trait Ceil {
     fn ceil(self) -> Self::Output;
 }
 
-impl_simple_trait_as_trait!(Ceil; [Object]; {
-    type Output = Object<<B as Ceil>::Output>;
+impl_simple_trait_as_trait!(Ceil, (Ceil<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn ceil(self) -> Self::Output {
-        Object(<B as Ceil>::ceil(self.0))
+        Self(<B as Ceil>::ceil(self.0))
     }
 
 });
 
-impl_simple_trait_as_inherent!(Ceil; [Object]; {
+impl_simple_trait_as_inherent!((Ceil<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns the smallest integer that is greater than or equal to `self`.
     #[inline(always)]
-    pub fn ceil(self) -> Object<<B as Ceil>::Output> {
-        Object(<B as Ceil>::ceil(self.0))
+    pub fn ceil(self) -> Self {
+        Self(<B as Ceil>::ceil(self.0))
     }
 
 });

@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
-use crate::types::Object;
+use crate::types::{NanmaxOrdered, NanminOrdered, Object};
 
 /// Raises `self` to the power of `rhs`.
 ///
@@ -27,24 +27,24 @@ pub trait Pow<Rhs = Self> {
     fn pow(self, rhs: Rhs) -> Self::Output;
 }
 
-impl_rhs_trait_as_trait!(Pow; [Object]; {
-    type Output = Object<<B as Pow<Rhs>>::Output>;
+impl_rhs_trait_as_trait!(Pow, eq_output; [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn pow(self, rhs: Rhs) -> Self::Output {
-        Object(<B as Pow<Rhs>>::pow(self.0, rhs))
+        Self(<B as Pow<Rhs>>::pow(self.0, rhs))
     }
 
 });
 
-impl_rhs_trait_as_inherent!(Pow; [Object]; {
+impl_rhs_trait_as_inherent!(Pow; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Raises `self` to the power of `rhs`.
     #[inline(always)]
-    pub fn pow<Rhs>(self, rhs: Rhs) -> Object<<B as Pow<Rhs>>::Output>
+    pub fn pow<Rhs>(self, rhs: Rhs) -> Self
     where
-        B: Pow<Rhs>,
+        B: Pow<Rhs, Output = B>,
     {
-        Object(<B as Pow<Rhs>>::pow(self.0, rhs))
+        Self(<B as Pow<Rhs>>::pow(self.0, rhs))
     }
 
 });
@@ -60,25 +60,25 @@ pub trait CheckedPow<Rhs = Self> {
     fn checked_pow(self, rhs: Rhs) -> Option<Self::Output>;
 }
 
-impl_rhs_trait_as_trait!(CheckedPow; [Object]; {
-    type Output = Object<<B as CheckedPow<Rhs>>::Output>;
+impl_rhs_trait_as_trait!(CheckedPow, eq_output; [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn checked_pow(self, rhs: Rhs) -> Option<Self::Output> {
-        <B as CheckedPow<Rhs>>::checked_pow(self.0, rhs).map(Object)
+        <B as CheckedPow<Rhs>>::checked_pow(self.0, rhs).map(|x| Self(x))
     }
 
 });
 
-impl_rhs_trait_as_inherent!(CheckedPow; [Object]; {
+impl_rhs_trait_as_inherent!(CheckedPow; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Checked exponentiation. Computes `self.pow(rhs)`, returning `None` if
     /// overflow occurred or the result is not finite.
     #[inline(always)]
-    pub fn checked_pow<Rhs>(self, rhs: Rhs) -> Option<Object<<B as CheckedPow<Rhs>>::Output>>
+    pub fn checked_pow<Rhs>(self, rhs: Rhs) -> Option<Self>
     where
-        B: CheckedPow<Rhs>,
+        B: CheckedPow<Rhs, Output = B>,
     {
-        <B as CheckedPow<Rhs>>::checked_pow(self.0, rhs).map(Object)
+        <B as CheckedPow<Rhs>>::checked_pow(self.0, rhs).map(|x| Self(x))
     }
 
 });

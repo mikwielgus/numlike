@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
-use crate::types::Object;
+use crate::types::{NanmaxOrdered, NanminOrdered, Object};
 
 /// Kit of overflowing arithmetic and fused arithmetic operations.
 pub trait FullOverflowingArithOps<Rhs = Self>:
@@ -27,25 +27,25 @@ pub trait OverflowingMulAdd<A = Self, B = Self> {
     fn overflowing_mul_add(self, a: A, b: B) -> (Self::Output, bool);
 }
 
-impl_simple_trait_as_trait!(OverflowingMulAdd, (OverflowingMulAdd<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(OverflowingMulAdd, (OverflowingMulAdd<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
     fn overflowing_mul_add(self, a: Self, b: Self) -> (Self::Output, bool) {
         let (value, overflow) = <B as OverflowingMulAdd>::overflowing_mul_add(self.0, a.0, b.0);
 
-        (Object(value), overflow)
+        (Self(value), overflow)
     }
 
 });
 
-impl_simple_trait_as_inherent!((OverflowingMulAdd<Output = B>); [Object]; {
+impl_simple_trait_as_inherent!((OverflowingMulAdd<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Overflowing fused multiply-add. Computes `(self * a) + b`.
     #[inline(always)]
     pub fn overflowing_mul_add(self, a: Self, b: Self) -> (Self, bool) {
         let (value, overflow) = <B as OverflowingMulAdd>::overflowing_mul_add(self.0, a.0, b.0);
 
-        (Object(value), overflow)
+        (Self(value), overflow)
     }
 
 });
@@ -84,25 +84,25 @@ pub trait OverflowingRem<Rhs = Self> {
     fn overflowing_rem(self, other: Rhs) -> (Self::Output, bool);
 }
 
-impl_simple_trait_as_trait!(OverflowingRem, (OverflowingRem<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(OverflowingRem, (OverflowingRem<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
     fn overflowing_rem(self, other: Self) -> (Self::Output, bool) {
         let (value, overflow) = <B as OverflowingRem>::overflowing_rem(self.0, other.0);
 
-        (Object(value), overflow)
+        (Self(value), overflow)
     }
 
 });
 
-impl_simple_trait_as_inherent!((OverflowingRem<Output = B>); [Object]; {
+impl_simple_trait_as_inherent!((OverflowingRem<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Calculates the remainder when `self` is divided by `other`.
     #[inline(always)]
     pub fn overflowing_rem(self, other: Self) -> (Self, bool) {
         let (value, overflow) = <B as OverflowingRem>::overflowing_rem(self.0, other.0);
 
-        (Object(value), overflow)
+        (Self(value), overflow)
     }
 
 });
@@ -130,18 +130,52 @@ impl_simple_trait_as_trait!(OverflowingDivRem<Object<B>>, (OverflowingDivRem<B, 
     fn overflowing_div_rem(self, other: Self) -> ((Self::Output, Self::Output), bool) {
         let ((a, b), overflow) = <B as OverflowingDivRem<B>>::overflowing_div_rem(self.0, other.0);
 
-        ((Object(a), Object(b)), overflow)
+        ((Self(a), Self(b)), overflow)
     }
 
 });
 
-impl_simple_trait_as_inherent!((OverflowingDivRem<B, Output = B>); [Object]; {
+impl_simple_trait_as_trait!(
+    OverflowingDivRem<NanminOrdered<B>>,
+    (OverflowingDivRem<B, Output = B>);
+    [NanminOrdered];
+    {
+        type Output = Self;
+
+        #[inline(always)]
+        fn overflowing_div_rem(self, other: Self) -> ((Self::Output, Self::Output), bool) {
+            let ((a, b), overflow) =
+                <B as OverflowingDivRem<B>>::overflowing_div_rem(self.0, other.0);
+
+            ((Self(a), Self(b)), overflow)
+        }
+    }
+);
+
+impl_simple_trait_as_trait!(
+    OverflowingDivRem<NanmaxOrdered<B>>,
+    (OverflowingDivRem<B, Output = B>);
+    [NanmaxOrdered];
+    {
+        type Output = Self;
+
+        #[inline(always)]
+        fn overflowing_div_rem(self, other: Self) -> ((Self::Output, Self::Output), bool) {
+            let ((a, b), overflow) =
+                <B as OverflowingDivRem<B>>::overflowing_div_rem(self.0, other.0);
+
+            ((Self(a), Self(b)), overflow)
+        }
+    }
+);
+
+impl_simple_trait_as_inherent!((OverflowingDivRem<B, Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Calculates the quotient and remainder when `self` is divided by `other`.
     #[inline(always)]
     pub fn overflowing_div_rem(self, other: Self) -> ((Self, Self), bool) {
         let ((a, b), overflow) = <B as OverflowingDivRem<B>>::overflowing_div_rem(self.0, other.0);
 
-        ((Object(a), Object(b)), overflow)
+        ((Self(a), Self(b)), overflow)
     }
 
 });
@@ -172,7 +206,7 @@ pub trait OverflowingDivEuclid<Rhs = Self> {
     fn overflowing_div_euclid(self, other: Rhs) -> (Self::Output, bool);
 }
 
-impl_simple_trait_as_trait!(OverflowingDivEuclid, (OverflowingDivEuclid<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(OverflowingDivEuclid, (OverflowingDivEuclid<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
@@ -180,19 +214,19 @@ impl_simple_trait_as_trait!(OverflowingDivEuclid, (OverflowingDivEuclid<Output =
         let (value, overflow) =
             <B as OverflowingDivEuclid>::overflowing_div_euclid(self.0, other.0);
 
-        (Object(value), overflow)
+        (Self(value), overflow)
     }
 
 });
 
-impl_simple_trait_as_inherent!((OverflowingDivEuclid<Output = B>); [Object]; {
+impl_simple_trait_as_inherent!((OverflowingDivEuclid<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Calculates the quotient of Euclidean division `self.div_euclid(other)`.
     #[inline(always)]
     pub fn overflowing_div_euclid(self, other: Self) -> (Self, bool) {
         let (value, overflow) =
             <B as OverflowingDivEuclid>::overflowing_div_euclid(self.0, other.0);
 
-        (Object(value), overflow)
+        (Self(value), overflow)
     }
 
 });
@@ -213,7 +247,7 @@ pub trait OverflowingRemEuclid<Rhs = Self> {
     fn overflowing_rem_euclid(self, other: Rhs) -> (Self::Output, bool);
 }
 
-impl_simple_trait_as_trait!(OverflowingRemEuclid, (OverflowingRemEuclid<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(OverflowingRemEuclid, (OverflowingRemEuclid<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
@@ -221,19 +255,19 @@ impl_simple_trait_as_trait!(OverflowingRemEuclid, (OverflowingRemEuclid<Output =
         let (value, overflow) =
             <B as OverflowingRemEuclid>::overflowing_rem_euclid(self.0, other.0);
 
-        (Object(value), overflow)
+        (Self(value), overflow)
     }
 
 });
 
-impl_simple_trait_as_inherent!((OverflowingRemEuclid<Output = B>); [Object]; {
+impl_simple_trait_as_inherent!((OverflowingRemEuclid<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Overflowing Euclidean remainder. Calculates `self.rem_euclid(other)`.
     #[inline(always)]
     pub fn overflowing_rem_euclid(self, other: Self) -> (Self, bool) {
         let (value, overflow) =
             <B as OverflowingRemEuclid>::overflowing_rem_euclid(self.0, other.0);
 
-        (Object(value), overflow)
+        (Self(value), overflow)
     }
 
 });
@@ -254,7 +288,7 @@ pub trait OverflowingDivRemEuclid<Rhs = Self> {
     fn overflowing_div_rem_euclid(self, other: Rhs) -> ((Self::Output, Self::Output), bool);
 }
 
-impl_simple_trait_as_trait!(OverflowingDivRemEuclid, (OverflowingDivRemEuclid<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(OverflowingDivRemEuclid, (OverflowingDivRemEuclid<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
@@ -262,19 +296,19 @@ impl_simple_trait_as_trait!(OverflowingDivRemEuclid, (OverflowingDivRemEuclid<Ou
         let ((a, b), overflow) =
             <B as OverflowingDivRemEuclid>::overflowing_div_rem_euclid(self.0, other.0);
 
-        ((Object(a), Object(b)), overflow)
+        ((Self(a), Self(b)), overflow)
     }
 
 });
 
-impl_simple_trait_as_inherent!((OverflowingDivRemEuclid<Output = B>); [Object]; {
+impl_simple_trait_as_inherent!((OverflowingDivRemEuclid<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Calculates the Euclidean quotient and remainder when `self` is divided by `other`.
     #[inline(always)]
     pub fn overflowing_div_rem_euclid(self, other: Self) -> ((Self, Self), bool) {
         let ((a, b), overflow) =
             <B as OverflowingDivRemEuclid>::overflowing_div_rem_euclid(self.0, other.0);
 
-        ((Object(a), Object(b)), overflow)
+        ((Self(a), Self(b)), overflow)
     }
 
 });
@@ -308,25 +342,25 @@ pub trait OverflowingDiv<Rhs = Self> {
     fn overflowing_div(self, other: Rhs) -> (Self::Output, bool);
 }
 
-impl_simple_trait_as_trait!(OverflowingDiv, (OverflowingDiv<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(OverflowingDiv, (OverflowingDiv<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
     fn overflowing_div(self, other: Self) -> (Self::Output, bool) {
         let (value, overflow) = <B as OverflowingDiv>::overflowing_div(self.0, other.0);
 
-        (Object(value), overflow)
+        (Self(value), overflow)
     }
 
 });
 
-impl_simple_trait_as_inherent!((OverflowingDiv<Output = B>); [Object]; {
+impl_simple_trait_as_inherent!((OverflowingDiv<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Calculates the divisor when `self` is divided by `other`.
     #[inline(always)]
     pub fn overflowing_div(self, other: Self) -> (Self, bool) {
         let (value, overflow) = <B as OverflowingDiv>::overflowing_div(self.0, other.0);
 
-        (Object(value), overflow)
+        (Self(value), overflow)
     }
 
 });
@@ -348,25 +382,25 @@ pub trait OverflowingRcp {
     fn overflowing_rcp(self) -> (Self::Output, bool);
 }
 
-impl_simple_trait_as_trait!(OverflowingRcp, (OverflowingRcp<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(OverflowingRcp, (OverflowingRcp<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
     fn overflowing_rcp(self) -> (Self::Output, bool) {
         let (value, overflow) = <B as OverflowingRcp>::overflowing_rcp(self.0);
 
-        (Object(value), overflow)
+        (Self(value), overflow)
     }
 
 });
 
-impl_simple_trait_as_inherent!((OverflowingRcp<Output = B>); [Object]; {
+impl_simple_trait_as_inherent!((OverflowingRcp<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Calculates the reciprocal of `self`.
     #[inline(always)]
     pub fn overflowing_rcp(self) -> (Self, bool) {
         let (value, overflow) = <B as OverflowingRcp>::overflowing_rcp(self.0);
 
-        (Object(value), overflow)
+        (Self(value), overflow)
     }
 
 });
@@ -411,19 +445,19 @@ pub trait OverflowingAdd<Rhs = Self> {
     fn overflowing_add(self, other: Rhs) -> (Self::Output, bool);
 }
 
-impl_simple_trait_as_trait!(OverflowingAdd, (OverflowingAdd<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(OverflowingAdd, (OverflowingAdd<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
     fn overflowing_add(self, other: Self) -> (Self::Output, bool) {
         let (value, overflow) = <B as OverflowingAdd>::overflowing_add(self.0, other.0);
 
-        (Object(value), overflow)
+        (Self(value), overflow)
     }
 
 });
 
-impl_simple_trait_as_inherent!((OverflowingAdd<Output = B>); [Object]; {
+impl_simple_trait_as_inherent!((OverflowingAdd<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns a tuple of the addition along with a boolean indicating
     /// whether an arithmetic overflow would occur. If an overflow would have
     /// occurred then the wrapped value is returned.
@@ -431,7 +465,7 @@ impl_simple_trait_as_inherent!((OverflowingAdd<Output = B>); [Object]; {
     pub fn overflowing_add(self, other: Self) -> (Self, bool) {
         let (value, overflow) = <B as OverflowingAdd>::overflowing_add(self.0, other.0);
 
-        (Object(value), overflow)
+        (Self(value), overflow)
     }
 
 });
@@ -447,26 +481,26 @@ pub trait OverflowingSub<Rhs = Self> {
     fn overflowing_sub(self, other: Rhs) -> (Self::Output, bool);
 }
 
-impl_simple_trait_as_trait!(OverflowingSub, (OverflowingSub<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(OverflowingSub, (OverflowingSub<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
     fn overflowing_sub(self, other: Self) -> (Self::Output, bool) {
         let (value, overflow) = <B as OverflowingSub>::overflowing_sub(self.0, other.0);
 
-        (Object(value), overflow)
+        (Self(value), overflow)
     }
 
 });
 
-impl_simple_trait_as_inherent!((OverflowingSub<Output = B>); [Object]; {
+impl_simple_trait_as_inherent!((OverflowingSub<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns a tuple of the subtraction along with a boolean indicating whether an arithmetic overflow
     /// would occur. If an overflow would have occurred then the wrapped value is returned.
     #[inline(always)]
     pub fn overflowing_sub(self, other: Self) -> (Self, bool) {
         let (value, overflow) = <B as OverflowingSub>::overflowing_sub(self.0, other.0);
 
-        (Object(value), overflow)
+        (Self(value), overflow)
     }
 
 });
@@ -483,25 +517,25 @@ pub trait OverflowingMul<Rhs = Self> {
     fn overflowing_mul(self, other: Rhs) -> (Self::Output, bool);
 }
 
-impl_simple_trait_as_trait!(OverflowingMul, (OverflowingMul<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(OverflowingMul, (OverflowingMul<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
     fn overflowing_mul(self, other: Self) -> (Self::Output, bool) {
         let (value, overflow) = <B as OverflowingMul>::overflowing_mul(self.0, other.0);
 
-        (Object(value), overflow)
+        (Self(value), overflow)
     }
 
 });
 
-impl_simple_trait_as_inherent!((OverflowingMul<Output = B>); [Object]; {
+impl_simple_trait_as_inherent!((OverflowingMul<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Calculates the multiplication of `self` and `other`.
     #[inline(always)]
     pub fn overflowing_mul(self, other: Self) -> (Self, bool) {
         let (value, overflow) = <B as OverflowingMul>::overflowing_mul(self.0, other.0);
 
-        (Object(value), overflow)
+        (Self(value), overflow)
     }
 
 });
@@ -519,19 +553,19 @@ pub trait OverflowingNeg {
     fn overflowing_neg(self) -> (Self::Output, bool);
 }
 
-impl_simple_trait_as_trait!(OverflowingNeg, (OverflowingNeg<Output = B>); [Object]; {
+impl_simple_trait_as_trait!(OverflowingNeg, (OverflowingNeg<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 
     #[inline(always)]
     fn overflowing_neg(self) -> (Self::Output, bool) {
         let (value, overflow) = <B as OverflowingNeg>::overflowing_neg(self.0);
 
-        (Object(value), overflow)
+        (Self(value), overflow)
     }
 
 });
 
-impl_simple_trait_as_inherent!((OverflowingNeg<Output = B>); [Object]; {
+impl_simple_trait_as_inherent!((OverflowingNeg<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns a tuple of the negated version of self along with a boolean indicating whether an overflow
     /// happened. If `self` is the minimum value, then the minimum value will be returned again and `true`
     /// will be returned for an overflow happening.
@@ -539,7 +573,7 @@ impl_simple_trait_as_inherent!((OverflowingNeg<Output = B>); [Object]; {
     pub fn overflowing_neg(self) -> (Self, bool) {
         let (value, overflow) = <B as OverflowingNeg>::overflowing_neg(self.0);
 
-        (Object(value), overflow)
+        (Self(value), overflow)
     }
 
 });

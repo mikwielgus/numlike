@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
-use crate::types::Object;
+use crate::types::{NanmaxOrdered, NanminOrdered, Object};
 
 /// Kit of exponential functions.
 pub trait ExpFns: Exp + Exp2 + ExpM1 {}
@@ -17,21 +17,21 @@ pub trait Exp {
     fn exp(self) -> Self::Output;
 }
 
-impl_simple_trait_as_trait!(Exp; [Object]; {
-    type Output = Object<<B as Exp>::Output>;
+impl_simple_trait_as_trait!(Exp, (Exp<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn exp(self) -> Self::Output {
-        Object(<B as Exp>::exp(self.0))
+        Self(<B as Exp>::exp(self.0))
     }
 
 });
 
-impl_simple_trait_as_inherent!(Exp; [Object]; {
+impl_simple_trait_as_inherent!((Exp<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns `e^(self)` (the exponential function).
     #[inline(always)]
-    pub fn exp(self) -> Object<<B as Exp>::Output> {
-        Object(<B as Exp>::exp(self.0))
+    pub fn exp(self) -> Self {
+        Self(<B as Exp>::exp(self.0))
     }
 
 });
@@ -45,21 +45,21 @@ pub trait Exp2 {
     fn exp2(self) -> Self::Output;
 }
 
-impl_simple_trait_as_trait!(Exp2; [Object]; {
-    type Output = Object<<B as Exp2>::Output>;
+impl_simple_trait_as_trait!(Exp2, (Exp2<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn exp2(self) -> Self::Output {
-        Object(<B as Exp2>::exp2(self.0))
+        Self(<B as Exp2>::exp2(self.0))
     }
 
 });
 
-impl_simple_trait_as_inherent!(Exp2; [Object]; {
+impl_simple_trait_as_inherent!((Exp2<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns `2^(self)`.
     #[inline(always)]
-    pub fn exp2(self) -> Object<<B as Exp2>::Output> {
-        Object(<B as Exp2>::exp2(self.0))
+    pub fn exp2(self) -> Self {
+        Self(<B as Exp2>::exp2(self.0))
     }
 
 });
@@ -75,22 +75,22 @@ pub trait ExpM1 {
     fn exp_m1(self) -> Self::Output;
 }
 
-impl_simple_trait_as_trait!(ExpM1; [Object]; {
-    type Output = Object<<B as ExpM1>::Output>;
+impl_simple_trait_as_trait!(ExpM1, (ExpM1<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn exp_m1(self) -> Self::Output {
-        Object(<B as ExpM1>::exp_m1(self.0))
+        Self(<B as ExpM1>::exp_m1(self.0))
     }
 
 });
 
-impl_simple_trait_as_inherent!(ExpM1; [Object]; {
+impl_simple_trait_as_inherent!((ExpM1<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns `e^(self) - 1` in a way that is accurate even if the
     /// number is close to zero.
     #[inline(always)]
-    pub fn exp_m1(self) -> Object<<B as ExpM1>::Output> {
-        Object(<B as ExpM1>::exp_m1(self.0))
+    pub fn exp_m1(self) -> Self {
+        Self(<B as ExpM1>::exp_m1(self.0))
     }
 
 });
@@ -110,23 +110,23 @@ pub trait CheckedExp {
     fn checked_exp(self) -> Option<Self::Output>;
 }
 
-impl_simple_trait_as_trait!(CheckedExp; [Object]; {
-    type Output = Object<<B as CheckedExp>::Output>;
+impl_simple_trait_as_trait!(CheckedExp, (CheckedExp<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn checked_exp(self) -> Option<Self::Output> {
-        <B as CheckedExp>::checked_exp(self.0).map(Object)
+        <B as CheckedExp>::checked_exp(self.0).map(|x| Self(x))
     }
 
 });
 
-impl_simple_trait_as_inherent!(CheckedExp; [Object]; {
+impl_simple_trait_as_inherent!((CheckedExp<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns `e^(self)`, (the exponential function).
     ///
     /// Returns `None` if the result is not finite.
     #[inline(always)]
-    pub fn checked_exp(self) -> Option<Object<<B as CheckedExp>::Output>> {
-        <B as CheckedExp>::checked_exp(self.0).map(Object)
+    pub fn checked_exp(self) -> Option<Self> {
+        <B as CheckedExp>::checked_exp(self.0).map(|x| Self(x))
     }
 
 });
@@ -142,23 +142,23 @@ pub trait CheckedExp2 {
     fn checked_exp2(self) -> Option<Self::Output>;
 }
 
-impl_simple_trait_as_trait!(CheckedExp2; [Object]; {
-    type Output = Object<<B as CheckedExp2>::Output>;
+impl_simple_trait_as_trait!(CheckedExp2, (CheckedExp2<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn checked_exp2(self) -> Option<Self::Output> {
-        <B as CheckedExp2>::checked_exp2(self.0).map(Object)
+        <B as CheckedExp2>::checked_exp2(self.0).map(|x| Self(x))
     }
 
 });
 
-impl_simple_trait_as_inherent!(CheckedExp2; [Object]; {
+impl_simple_trait_as_inherent!((CheckedExp2<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns `2^(self)`.
     ///
     /// Returns `None` if the result is not finite.
     #[inline(always)]
-    pub fn checked_exp2(self) -> Option<Object<<B as CheckedExp2>::Output>> {
-        <B as CheckedExp2>::checked_exp2(self.0).map(Object)
+    pub fn checked_exp2(self) -> Option<Self> {
+        <B as CheckedExp2>::checked_exp2(self.0).map(|x| Self(x))
     }
 
 });
@@ -176,24 +176,24 @@ pub trait CheckedExpM1 {
     fn checked_exp_m1(self) -> Option<Self::Output>;
 }
 
-impl_simple_trait_as_trait!(CheckedExpM1; [Object]; {
-    type Output = Object<<B as CheckedExpM1>::Output>;
+impl_simple_trait_as_trait!(CheckedExpM1, (CheckedExpM1<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn checked_exp_m1(self) -> Option<Self::Output> {
-        <B as CheckedExpM1>::checked_exp_m1(self.0).map(Object)
+        <B as CheckedExpM1>::checked_exp_m1(self.0).map(|x| Self(x))
     }
 
 });
 
-impl_simple_trait_as_inherent!(CheckedExpM1; [Object]; {
+impl_simple_trait_as_inherent!((CheckedExpM1<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns `e^(self) - 1` in a way that is accurate even if the
     /// number is close to zero.
     ///
     /// Returns `None` if the result is not finite.
     #[inline(always)]
-    pub fn checked_exp_m1(self) -> Option<Object<<B as CheckedExpM1>::Output>> {
-        <B as CheckedExpM1>::checked_exp_m1(self.0).map(Object)
+    pub fn checked_exp_m1(self) -> Option<Self> {
+        <B as CheckedExpM1>::checked_exp_m1(self.0).map(|x| Self(x))
     }
 
 });

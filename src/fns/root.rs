@@ -4,7 +4,7 @@
 
 #[cfg(any(feature = "std", feature = "libm"))]
 use crate::fns::round::Floor;
-use crate::types::Object;
+use crate::types::{NanmaxOrdered, NanminOrdered, Object};
 
 /// Kit of root-finding functions.
 pub trait RootFns: Sqrt + Cbrt {}
@@ -21,21 +21,21 @@ pub trait Sqrt {
     fn sqrt(self) -> Self::Output;
 }
 
-impl_simple_trait_as_trait!(Sqrt; [Object]; {
-    type Output = Object<<B as Sqrt>::Output>;
+impl_simple_trait_as_trait!(Sqrt, (Sqrt<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn sqrt(self) -> Self::Output {
-        Object(<B as Sqrt>::sqrt(self.0))
+        Self(<B as Sqrt>::sqrt(self.0))
     }
 
 });
 
-impl_simple_trait_as_inherent!(Sqrt; [Object]; {
+impl_simple_trait_as_inherent!((Sqrt<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns the square root of a number.
     #[inline(always)]
-    pub fn sqrt(self) -> Object<<B as Sqrt>::Output> {
-        Object(<B as Sqrt>::sqrt(self.0))
+    pub fn sqrt(self) -> Self {
+        Self(<B as Sqrt>::sqrt(self.0))
     }
 
 });
@@ -49,21 +49,21 @@ pub trait Cbrt {
     fn cbrt(self) -> Self::Output;
 }
 
-impl_simple_trait_as_trait!(Cbrt; [Object]; {
-    type Output = Object<<B as Cbrt>::Output>;
+impl_simple_trait_as_trait!(Cbrt, (Cbrt<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn cbrt(self) -> Self::Output {
-        Object(<B as Cbrt>::cbrt(self.0))
+        Self(<B as Cbrt>::cbrt(self.0))
     }
 
 });
 
-impl_simple_trait_as_inherent!(Cbrt; [Object]; {
+impl_simple_trait_as_inherent!((Cbrt<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns the cube root of a number.
     #[inline(always)]
-    pub fn cbrt(self) -> Object<<B as Cbrt>::Output> {
-        Object(<B as Cbrt>::cbrt(self.0))
+    pub fn cbrt(self) -> Self {
+        Self(<B as Cbrt>::cbrt(self.0))
     }
 
 });
@@ -82,17 +82,17 @@ pub trait CheckedSqrt {
     fn checked_sqrt(self) -> Option<Self::Output>;
 }
 
-impl_simple_trait_as_trait!(CheckedSqrt; [Object]; {
-    type Output = Object<<B as CheckedSqrt>::Output>;
+impl_simple_trait_as_trait!(CheckedSqrt, (CheckedSqrt<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn checked_sqrt(self) -> Option<Self::Output> {
-        <B as CheckedSqrt>::checked_sqrt(self.0).map(Object)
+        <B as CheckedSqrt>::checked_sqrt(self.0).map(|x| Self(x))
     }
 
 });
 
-impl_simple_trait_as_inherent!(CheckedSqrt; [Object]; {
+impl_simple_trait_as_inherent!((CheckedSqrt<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns the square root of a number.
     ///
     /// For floats, this returns `None` if the result is not finite (including when
@@ -100,8 +100,8 @@ impl_simple_trait_as_inherent!(CheckedSqrt; [Object]; {
     ///
     /// For ints, this is the same as `isqrt` and panics if `self` is negative.
     #[inline(always)]
-    pub fn checked_sqrt(self) -> Option<Object<<B as CheckedSqrt>::Output>> {
-        <B as CheckedSqrt>::checked_sqrt(self.0).map(Object)
+    pub fn checked_sqrt(self) -> Option<Self> {
+        <B as CheckedSqrt>::checked_sqrt(self.0).map(|x| Self(x))
     }
 
 });
@@ -123,21 +123,21 @@ pub trait Isqrt {
     fn isqrt(self) -> Self::Output;
 }
 
-impl_simple_trait_as_trait!(Isqrt; [Object]; {
-    type Output = Object<<B as Isqrt>::Output>;
+impl_simple_trait_as_trait!(Isqrt, (Isqrt<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn isqrt(self) -> Self::Output {
-        Object(<B as Isqrt>::isqrt(self.0))
+        Self(<B as Isqrt>::isqrt(self.0))
     }
 
 });
 
-impl_simple_trait_as_inherent!(Isqrt; [Object]; {
+impl_simple_trait_as_inherent!((Isqrt<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns the integer square root of the number, rounded down.
     #[inline(always)]
-    pub fn isqrt(self) -> Object<<B as Isqrt>::Output> {
-        Object(<B as Isqrt>::isqrt(self.0))
+    pub fn isqrt(self) -> Self {
+        Self(<B as Isqrt>::isqrt(self.0))
     }
 
 });
@@ -157,23 +157,23 @@ pub trait CheckedIsqrt {
     fn checked_isqrt(self) -> Option<Self::Output>;
 }
 
-impl_simple_trait_as_trait!(CheckedIsqrt; [Object]; {
-    type Output = Object<<B as CheckedIsqrt>::Output>;
+impl_simple_trait_as_trait!(CheckedIsqrt, (CheckedIsqrt<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn checked_isqrt(self) -> Option<Self::Output> {
-        <B as CheckedIsqrt>::checked_isqrt(self.0).map(Object)
+        <B as CheckedIsqrt>::checked_isqrt(self.0).map(|x| Self(x))
     }
 
 });
 
-impl_simple_trait_as_inherent!(CheckedIsqrt; [Object]; {
+impl_simple_trait_as_inherent!((CheckedIsqrt<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns the integer square root of the number, rounded down.
     ///
     /// Returns `None` if `self` is negative, or if the result is not finite.
     #[inline(always)]
-    pub fn checked_isqrt(self) -> Option<Object<<B as CheckedIsqrt>::Output>> {
-        <B as CheckedIsqrt>::checked_isqrt(self.0).map(Object)
+    pub fn checked_isqrt(self) -> Option<Self> {
+        <B as CheckedIsqrt>::checked_isqrt(self.0).map(|x| Self(x))
     }
 
 });

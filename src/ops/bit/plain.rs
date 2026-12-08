@@ -7,7 +7,7 @@ use core::ops::{
     ShrAssign,
 };
 
-use crate::types::Object;
+use crate::types::{NanmaxOrdered, NanminOrdered, Object};
 
 /// Kit of bitwise operations, including assign variants.
 pub trait FullBitOps<Rhs = Self>: BitOps<Rhs> + BitAssignOps<Rhs> {}
@@ -47,7 +47,7 @@ pub trait NotAssign {
     fn not_assign(&mut self);
 }
 
-impl_simple_trait_as_trait!(NotAssign; [Object]; {
+impl_simple_trait_as_trait!(NotAssign; [Object, NanminOrdered, NanmaxOrdered]; {
     #[inline(always)]
     fn not_assign(&mut self) {
         <B as NotAssign>::not_assign(&mut self.0)
@@ -55,7 +55,7 @@ impl_simple_trait_as_trait!(NotAssign; [Object]; {
 
 });
 
-impl_simple_trait_as_inherent!(NotAssign; [Object]; {
+impl_simple_trait_as_inherent!(NotAssign; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Inverts all bits of `self` in place.
     #[inline(always)]
     pub fn not_assign(&mut self) {

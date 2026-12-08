@@ -4,7 +4,7 @@
 
 pub use crate::elem::{IsOne, IsZero};
 
-use crate::types::Object;
+use crate::types::{NanmaxOrdered, NanminOrdered, Object};
 
 /// Bundle trait of sign-related functions.
 pub trait SignFns: IsPositive + IsNegative + IsZero + Sgn + Abs {}
@@ -16,7 +16,7 @@ pub trait IsPositive {
     fn is_positive(self) -> bool;
 }
 
-impl_simple_trait_as_trait!(IsPositive; [Object]; {
+impl_simple_trait_as_trait!(IsPositive; [Object, NanminOrdered, NanmaxOrdered]; {
     #[inline(always)]
     fn is_positive(self) -> bool {
         <B as IsPositive>::is_positive(self.0)
@@ -24,7 +24,7 @@ impl_simple_trait_as_trait!(IsPositive; [Object]; {
 
 });
 
-impl_simple_trait_as_inherent!(IsPositive; [Object]; {
+impl_simple_trait_as_inherent!(IsPositive; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns `true` if `self` is positive and `false` otherwise.
     #[inline(always)]
     pub fn is_positive(self) -> bool {
@@ -39,7 +39,7 @@ pub trait IsNegative {
     fn is_negative(self) -> bool;
 }
 
-impl_simple_trait_as_trait!(IsNegative; [Object]; {
+impl_simple_trait_as_trait!(IsNegative; [Object, NanminOrdered, NanmaxOrdered]; {
     #[inline(always)]
     fn is_negative(self) -> bool {
         <B as IsNegative>::is_negative(self.0)
@@ -47,7 +47,7 @@ impl_simple_trait_as_trait!(IsNegative; [Object]; {
 
 });
 
-impl_simple_trait_as_inherent!(IsNegative; [Object]; {
+impl_simple_trait_as_inherent!(IsNegative; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns `true` if `self` is negative and `false` otherwise.
     #[inline(always)]
     pub fn is_negative(self) -> bool {
@@ -69,21 +69,21 @@ pub trait Sgn {
     fn sgn(self) -> Self::Output;
 }
 
-impl_simple_trait_as_trait!(Sgn; [Object]; {
-    type Output = Object<<B as Sgn>::Output>;
+impl_simple_trait_as_trait!(Sgn, (Sgn<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn sgn(self) -> Self::Output {
-        Object(<B as Sgn>::sgn(self.0))
+        Self(<B as Sgn>::sgn(self.0))
     }
 
 });
 
-impl_simple_trait_as_inherent!(Sgn; [Object]; {
+impl_simple_trait_as_inherent!((Sgn<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns a number representing sign of `self`.
     #[inline(always)]
-    pub fn sgn(self) -> Object<<B as Sgn>::Output> {
-        Object(<B as Sgn>::sgn(self.0))
+    pub fn sgn(self) -> Self {
+        Self(<B as Sgn>::sgn(self.0))
     }
 
 });
@@ -105,21 +105,21 @@ pub trait Abs {
     fn abs(self) -> Self::Output;
 }
 
-impl_simple_trait_as_trait!(Abs; [Object]; {
-    type Output = Object<<B as Abs>::Output>;
+impl_simple_trait_as_trait!(Abs, (Abs<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn abs(self) -> Self::Output {
-        Object(<B as Abs>::abs(self.0))
+        Self(<B as Abs>::abs(self.0))
     }
 
 });
 
-impl_simple_trait_as_inherent!(Abs; [Object]; {
+impl_simple_trait_as_inherent!((Abs<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Computes the absolute value of `self`.
     #[inline(always)]
-    pub fn abs(self) -> Object<<B as Abs>::Output> {
-        Object(<B as Abs>::abs(self.0))
+    pub fn abs(self) -> Self {
+        Self(<B as Abs>::abs(self.0))
     }
 
 });
@@ -135,22 +135,22 @@ pub trait CheckedAbs {
     fn checked_abs(self) -> Option<Self::Output>;
 }
 
-impl_simple_trait_as_trait!(CheckedAbs; [Object]; {
-    type Output = Object<<B as CheckedAbs>::Output>;
+impl_simple_trait_as_trait!(CheckedAbs, (CheckedAbs<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn checked_abs(self) -> Option<Self::Output> {
-        <B as CheckedAbs>::checked_abs(self.0).map(Object)
+        <B as CheckedAbs>::checked_abs(self.0).map(|x| Self(x))
     }
 
 });
 
-impl_simple_trait_as_inherent!(CheckedAbs; [Object]; {
+impl_simple_trait_as_inherent!((CheckedAbs<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Checked absolute value. Computes `self.abs()`, returning `None` if
     /// `self` is the minimum value of a signed integer type.
     #[inline(always)]
-    pub fn checked_abs(self) -> Option<Object<<B as CheckedAbs>::Output>> {
-        <B as CheckedAbs>::checked_abs(self.0).map(Object)
+    pub fn checked_abs(self) -> Option<Self> {
+        <B as CheckedAbs>::checked_abs(self.0).map(|x| Self(x))
     }
 
 });
@@ -386,7 +386,7 @@ macro_rules! impl_sign_traits_for_unsigned_int_via_inner {
 
             #[inline]
             fn checked_abs(self) -> Option<Self::Output> {
-                CheckedAbs::checked_abs(self.0).map(Self)
+                CheckedAbs::checked_abs(self.0).map(|x| Self(x))
             }
         }
 
@@ -636,7 +636,7 @@ macro_rules! impl_sign_traits_for_signed_int_via_inner {
 
             #[inline]
             fn checked_abs(self) -> Option<Self::Output> {
-                CheckedAbs::checked_abs(self.0).map(Self)
+                CheckedAbs::checked_abs(self.0).map(|x| Self(x))
             }
         }
 

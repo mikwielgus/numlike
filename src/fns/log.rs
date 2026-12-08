@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
-use crate::types::Object;
+use crate::types::{NanmaxOrdered, NanminOrdered, Object};
 
 /// Kit of floating-point logarithm functions.
 pub trait LogFns<Rhs = Self>: Log<Rhs> + Ln + Log2 + Log10 + Ln1p {}
@@ -23,24 +23,24 @@ pub trait Log<Rhs = Self> {
     fn log(self, base: Rhs) -> Self::Output;
 }
 
-impl_rhs_trait_as_trait!(Log; [Object]; {
-    type Output = Object<<B as Log<Rhs>>::Output>;
+impl_rhs_trait_as_trait!(Log, eq_output; [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn log(self, base: Rhs) -> Self::Output {
-        Object(<B as Log<Rhs>>::log(self.0, base))
+        Self(<B as Log<Rhs>>::log(self.0, base))
     }
 
 });
 
-impl_rhs_trait_as_inherent!(Log; [Object]; {
+impl_rhs_trait_as_inherent!(Log; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns the logarithm of the number with respect to an arbitrary base.
     #[inline(always)]
-    pub fn log<Rhs>(self, base: Rhs) -> Object<<B as Log<Rhs>>::Output>
+    pub fn log<Rhs>(self, base: Rhs) -> Self
     where
-        B: Log<Rhs>,
+        B: Log<Rhs, Output = B>,
     {
-        Object(<B as Log<Rhs>>::log(self.0, base))
+        Self(<B as Log<Rhs>>::log(self.0, base))
     }
 
 });
@@ -56,21 +56,21 @@ pub trait Ln {
     fn ln(self) -> Self::Output;
 }
 
-impl_simple_trait_as_trait!(Ln; [Object]; {
-    type Output = Object<<B as Ln>::Output>;
+impl_simple_trait_as_trait!(Ln, (Ln<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn ln(self) -> Self::Output {
-        Object(<B as Ln>::ln(self.0))
+        Self(<B as Ln>::ln(self.0))
     }
 
 });
 
-impl_simple_trait_as_inherent!(Ln; [Object]; {
+impl_simple_trait_as_inherent!((Ln<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns the natural logarithm of the number.
     #[inline(always)]
-    pub fn ln(self) -> Object<<B as Ln>::Output> {
-        Object(<B as Ln>::ln(self.0))
+    pub fn ln(self) -> Self {
+        Self(<B as Ln>::ln(self.0))
     }
 
 });
@@ -86,21 +86,21 @@ pub trait Log2 {
     fn log2(self) -> Self::Output;
 }
 
-impl_simple_trait_as_trait!(Log2; [Object]; {
-    type Output = Object<<B as Log2>::Output>;
+impl_simple_trait_as_trait!(Log2, (Log2<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn log2(self) -> Self::Output {
-        Object(<B as Log2>::log2(self.0))
+        Self(<B as Log2>::log2(self.0))
     }
 
 });
 
-impl_simple_trait_as_inherent!(Log2; [Object]; {
+impl_simple_trait_as_inherent!((Log2<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns the base 2 logarithm of the number.
     #[inline(always)]
-    pub fn log2(self) -> Object<<B as Log2>::Output> {
-        Object(<B as Log2>::log2(self.0))
+    pub fn log2(self) -> Self {
+        Self(<B as Log2>::log2(self.0))
     }
 
 });
@@ -116,21 +116,21 @@ pub trait Log10 {
     fn log10(self) -> Self::Output;
 }
 
-impl_simple_trait_as_trait!(Log10; [Object]; {
-    type Output = Object<<B as Log10>::Output>;
+impl_simple_trait_as_trait!(Log10, (Log10<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn log10(self) -> Self::Output {
-        Object(<B as Log10>::log10(self.0))
+        Self(<B as Log10>::log10(self.0))
     }
 
 });
 
-impl_simple_trait_as_inherent!(Log10; [Object]; {
+impl_simple_trait_as_inherent!((Log10<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns the base 10 logarithm of the number.
     #[inline(always)]
-    pub fn log10(self) -> Object<<B as Log10>::Output> {
-        Object(<B as Log10>::log10(self.0))
+    pub fn log10(self) -> Self {
+        Self(<B as Log10>::log10(self.0))
     }
 
 });
@@ -148,22 +148,22 @@ pub trait Ln1p {
     fn ln_1p(self) -> Self::Output;
 }
 
-impl_simple_trait_as_trait!(Ln1p; [Object]; {
-    type Output = Object<<B as Ln1p>::Output>;
+impl_simple_trait_as_trait!(Ln1p, (Ln1p<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn ln_1p(self) -> Self::Output {
-        Object(<B as Ln1p>::ln_1p(self.0))
+        Self(<B as Ln1p>::ln_1p(self.0))
     }
 
 });
 
-impl_simple_trait_as_inherent!(Ln1p; [Object]; {
+impl_simple_trait_as_inherent!((Ln1p<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns `ln(1+n)` (natural logarithm) more accurately than if
     /// the operations were performed separately.
     #[inline(always)]
-    pub fn ln_1p(self) -> Object<<B as Ln1p>::Output> {
-        Object(<B as Ln1p>::ln_1p(self.0))
+    pub fn ln_1p(self) -> Self {
+        Self(<B as Ln1p>::ln_1p(self.0))
     }
 
 });
@@ -193,26 +193,26 @@ pub trait CheckedLog<Rhs = Self> {
     fn checked_log(self, base: Rhs) -> Option<Self::Output>;
 }
 
-impl_rhs_trait_as_trait!(CheckedLog; [Object]; {
-    type Output = Object<<B as CheckedLog<Rhs>>::Output>;
+impl_rhs_trait_as_trait!(CheckedLog, eq_output; [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn checked_log(self, base: Rhs) -> Option<Self::Output> {
-        <B as CheckedLog<Rhs>>::checked_log(self.0, base).map(Object)
+        <B as CheckedLog<Rhs>>::checked_log(self.0, base).map(|x| Self(x))
     }
 
 });
 
-impl_rhs_trait_as_inherent!(CheckedLog; [Object]; {
+impl_rhs_trait_as_inherent!(CheckedLog; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns the logarithm of the number with respect to an arbitrary base.
     ///
     /// Returns `None` if the result is not finite.
     #[inline(always)]
-    pub fn checked_log<Rhs>(self, base: Rhs) -> Option<Object<<B as CheckedLog<Rhs>>::Output>>
+    pub fn checked_log<Rhs>(self, base: Rhs) -> Option<Self>
     where
-        B: CheckedLog<Rhs>,
+        B: CheckedLog<Rhs, Output = B>,
     {
-        <B as CheckedLog<Rhs>>::checked_log(self.0, base).map(Object)
+        <B as CheckedLog<Rhs>>::checked_log(self.0, base).map(|x| Self(x))
     }
 
 });
@@ -228,23 +228,23 @@ pub trait CheckedLn {
     fn checked_ln(self) -> Option<Self::Output>;
 }
 
-impl_simple_trait_as_trait!(CheckedLn; [Object]; {
-    type Output = Object<<B as CheckedLn>::Output>;
+impl_simple_trait_as_trait!(CheckedLn, (CheckedLn<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn checked_ln(self) -> Option<Self::Output> {
-        <B as CheckedLn>::checked_ln(self.0).map(Object)
+        <B as CheckedLn>::checked_ln(self.0).map(|x| Self(x))
     }
 
 });
 
-impl_simple_trait_as_inherent!(CheckedLn; [Object]; {
+impl_simple_trait_as_inherent!((CheckedLn<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns the natural logarithm of the number.
     ///
     /// Returns `None` if the result is not finite.
     #[inline(always)]
-    pub fn checked_ln(self) -> Option<Object<<B as CheckedLn>::Output>> {
-        <B as CheckedLn>::checked_ln(self.0).map(Object)
+    pub fn checked_ln(self) -> Option<Self> {
+        <B as CheckedLn>::checked_ln(self.0).map(|x| Self(x))
     }
 
 });
@@ -260,23 +260,23 @@ pub trait CheckedLog2 {
     fn checked_log2(self) -> Option<Self::Output>;
 }
 
-impl_simple_trait_as_trait!(CheckedLog2; [Object]; {
-    type Output = Object<<B as CheckedLog2>::Output>;
+impl_simple_trait_as_trait!(CheckedLog2, (CheckedLog2<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn checked_log2(self) -> Option<Self::Output> {
-        <B as CheckedLog2>::checked_log2(self.0).map(Object)
+        <B as CheckedLog2>::checked_log2(self.0).map(|x| Self(x))
     }
 
 });
 
-impl_simple_trait_as_inherent!(CheckedLog2; [Object]; {
+impl_simple_trait_as_inherent!((CheckedLog2<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns the base 2 logarithm of the number.
     ///
     /// Returns `None` if the result is not finite.
     #[inline(always)]
-    pub fn checked_log2(self) -> Option<Object<<B as CheckedLog2>::Output>> {
-        <B as CheckedLog2>::checked_log2(self.0).map(Object)
+    pub fn checked_log2(self) -> Option<Self> {
+        <B as CheckedLog2>::checked_log2(self.0).map(|x| Self(x))
     }
 
 });
@@ -292,23 +292,23 @@ pub trait CheckedLog10 {
     fn checked_log10(self) -> Option<Self::Output>;
 }
 
-impl_simple_trait_as_trait!(CheckedLog10; [Object]; {
-    type Output = Object<<B as CheckedLog10>::Output>;
+impl_simple_trait_as_trait!(CheckedLog10, (CheckedLog10<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn checked_log10(self) -> Option<Self::Output> {
-        <B as CheckedLog10>::checked_log10(self.0).map(Object)
+        <B as CheckedLog10>::checked_log10(self.0).map(|x| Self(x))
     }
 
 });
 
-impl_simple_trait_as_inherent!(CheckedLog10; [Object]; {
+impl_simple_trait_as_inherent!((CheckedLog10<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns the base 10 logarithm of the number.
     ///
     /// Returns `None` if the result is not finite.
     #[inline(always)]
-    pub fn checked_log10(self) -> Option<Object<<B as CheckedLog10>::Output>> {
-        <B as CheckedLog10>::checked_log10(self.0).map(Object)
+    pub fn checked_log10(self) -> Option<Self> {
+        <B as CheckedLog10>::checked_log10(self.0).map(|x| Self(x))
     }
 
 });
@@ -326,24 +326,24 @@ pub trait CheckedLn1p {
     fn checked_ln_1p(self) -> Option<Self::Output>;
 }
 
-impl_simple_trait_as_trait!(CheckedLn1p; [Object]; {
-    type Output = Object<<B as CheckedLn1p>::Output>;
+impl_simple_trait_as_trait!(CheckedLn1p, (CheckedLn1p<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
+    type Output = Self;
 
     #[inline(always)]
     fn checked_ln_1p(self) -> Option<Self::Output> {
-        <B as CheckedLn1p>::checked_ln_1p(self.0).map(Object)
+        <B as CheckedLn1p>::checked_ln_1p(self.0).map(|x| Self(x))
     }
 
 });
 
-impl_simple_trait_as_inherent!(CheckedLn1p; [Object]; {
+impl_simple_trait_as_inherent!((CheckedLn1p<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns `ln(1+n)` (natural logarithm) more accurately than if
     /// the operations were performed separately.
     ///
     /// Returns `None` if the result is not finite.
     #[inline(always)]
-    pub fn checked_ln_1p(self) -> Option<Object<<B as CheckedLn1p>::Output>> {
-        <B as CheckedLn1p>::checked_ln_1p(self.0).map(Object)
+    pub fn checked_ln_1p(self) -> Option<Self> {
+        <B as CheckedLn1p>::checked_ln_1p(self.0).map(|x| Self(x))
     }
 
 });
@@ -421,7 +421,10 @@ impl_simple_trait_as_trait!(Ilog2; [Object]; {
 impl_simple_trait_as_inherent!(Ilog2; [Object]; {
     /// Returns the base 2 logarithm of the number, rounded down.
     #[inline(always)]
-    pub fn ilog2(self) -> Object<<B as Ilog2>::Output> {
+    pub fn ilog2(self) -> Object<<B as Ilog2>::Output>
+    where
+        B: Ilog2,
+    {
         Object(<B as Ilog2>::ilog2(self.0))
     }
 
@@ -453,7 +456,10 @@ impl_simple_trait_as_trait!(Ilog10; [Object]; {
 impl_simple_trait_as_inherent!(Ilog10; [Object]; {
     /// Returns the base 10 logarithm of the number, rounded down.
     #[inline(always)]
-    pub fn ilog10(self) -> Object<<B as Ilog10>::Output> {
+    pub fn ilog10(self) -> Object<<B as Ilog10>::Output>
+    where
+        B: Ilog10,
+    {
         Object(<B as Ilog10>::ilog10(self.0))
     }
 
@@ -531,7 +537,10 @@ impl_simple_trait_as_inherent!(CheckedIlog2; [Object]; {
     ///
     /// Returns `None` if `self` is less than or equal to zero.
     #[inline(always)]
-    pub fn checked_ilog2(self) -> Option<Object<<B as CheckedIlog2>::Output>> {
+    pub fn checked_ilog2(self) -> Option<Object<<B as CheckedIlog2>::Output>>
+    where
+        B: CheckedIlog2,
+    {
         <B as CheckedIlog2>::checked_ilog2(self.0).map(Object)
     }
 
@@ -563,7 +572,10 @@ impl_simple_trait_as_inherent!(CheckedIlog10; [Object]; {
     ///
     /// Returns `None` if `self` is less than or equal to zero.
     #[inline(always)]
-    pub fn checked_ilog10(self) -> Option<Object<<B as CheckedIlog10>::Output>> {
+    pub fn checked_ilog10(self) -> Option<Object<<B as CheckedIlog10>::Output>>
+    where
+        B: CheckedIlog10,
+    {
         <B as CheckedIlog10>::checked_ilog10(self.0).map(Object)
     }
 

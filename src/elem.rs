@@ -6,7 +6,7 @@
 
 use core::num::{Saturating, Wrapping};
 
-use crate::types::Object;
+use crate::types::{NanmaxOrdered, NanminOrdered, Object};
 
 /// Defines a distinguished `0` value.
 ///
@@ -27,16 +27,16 @@ pub trait AssocConstZero {
     const ZERO: Self::Value;
 }
 
-impl_simple_trait_as_trait!(AssocConstZero, (AssocConstZero<Value = B>); [Object]; {
+impl_simple_trait_as_trait!(AssocConstZero, (AssocConstZero<Value = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Value = Self;
 
-    const ZERO: Self::Value = Object(B::ZERO);
+    const ZERO: Self::Value = Self(B::ZERO);
 
 });
 
-impl_simple_trait_as_inherent!((AssocConstZero<Value = B>); [Object]; {
+impl_simple_trait_as_inherent!((AssocConstZero<Value = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// A distinguished `0` value.
-    pub const ZERO: Self = Object(B::ZERO);
+    pub const ZERO: Self = Self(B::ZERO);
 
 });
 
@@ -50,19 +50,19 @@ pub trait FnZero {
     fn zero() -> Self;
 }
 
-impl_simple_trait_as_trait!(FnZero; [Object]; {
+impl_simple_trait_as_trait!(FnZero; [Object, NanminOrdered, NanmaxOrdered]; {
     #[inline(always)]
     fn zero() -> Self {
-        Object(B::zero())
+        Self(B::zero())
     }
 
 });
 
-impl_simple_trait_as_inherent!(FnZero; [Object]; {
+impl_simple_trait_as_inherent!(FnZero; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns a distinguished `0` value.
     #[inline(always)]
     pub fn zero() -> Self {
-        Object(B::zero())
+        Self(B::zero())
     }
 
 });
@@ -73,7 +73,7 @@ pub trait IsZero {
     fn is_zero(self) -> bool;
 }
 
-impl_simple_trait_as_trait!(IsZero; [Object]; {
+impl_simple_trait_as_trait!(IsZero; [Object, NanminOrdered, NanmaxOrdered]; {
     #[inline(always)]
     fn is_zero(self) -> bool {
         <B as IsZero>::is_zero(self.0)
@@ -81,7 +81,7 @@ impl_simple_trait_as_trait!(IsZero; [Object]; {
 
 });
 
-impl_simple_trait_as_inherent!(IsZero; [Object]; {
+impl_simple_trait_as_inherent!(IsZero; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns `true` if `self` is zero and `false` otherwise.
     #[inline(always)]
     pub fn is_zero(self) -> bool {
@@ -108,16 +108,16 @@ pub trait AssocConstOne {
     const ONE: Self::Value;
 }
 
-impl_simple_trait_as_trait!(AssocConstOne, (AssocConstOne<Value = B>); [Object]; {
+impl_simple_trait_as_trait!(AssocConstOne, (AssocConstOne<Value = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Value = Self;
 
-    const ONE: Self::Value = Object(B::ONE);
+    const ONE: Self::Value = Self(B::ONE);
 
 });
 
-impl_simple_trait_as_inherent!((AssocConstOne<Value = B>); [Object]; {
+impl_simple_trait_as_inherent!((AssocConstOne<Value = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// A distinguished `1` value.
-    pub const ONE: Self = Object(B::ONE);
+    pub const ONE: Self = Self(B::ONE);
 
 });
 
@@ -131,19 +131,19 @@ pub trait FnOne {
     fn one() -> Self;
 }
 
-impl_simple_trait_as_trait!(FnOne; [Object]; {
+impl_simple_trait_as_trait!(FnOne; [Object, NanminOrdered, NanmaxOrdered]; {
     #[inline(always)]
     fn one() -> Self {
-        Object(B::one())
+        Self(B::one())
     }
 
 });
 
-impl_simple_trait_as_inherent!(FnOne; [Object]; {
+impl_simple_trait_as_inherent!(FnOne; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns a distinguished `1` value.
     #[inline(always)]
     pub fn one() -> Self {
-        Object(B::one())
+        Self(B::one())
     }
 
 });
@@ -154,7 +154,7 @@ pub trait IsOne {
     fn is_one(self) -> bool;
 }
 
-impl_simple_trait_as_trait!(IsOne; [Object]; {
+impl_simple_trait_as_trait!(IsOne; [Object, NanminOrdered, NanmaxOrdered]; {
     #[inline(always)]
     fn is_one(self) -> bool {
         <B as IsOne>::is_one(self.0)
@@ -162,7 +162,7 @@ impl_simple_trait_as_trait!(IsOne; [Object]; {
 
 });
 
-impl_simple_trait_as_inherent!(IsOne; [Object]; {
+impl_simple_trait_as_inherent!(IsOne; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns `true` if `self` is one and `false` otherwise.
     #[inline(always)]
     pub fn is_one(self) -> bool {
@@ -188,16 +188,16 @@ pub trait AssocConstMinusInfinity {
     const MINUS_INFINITY: Self::Value;
 }
 
-impl_simple_trait_as_trait!(AssocConstMinusInfinity, (AssocConstMinusInfinity<Value = B>); [Object]; {
+impl_simple_trait_as_trait!(AssocConstMinusInfinity, (AssocConstMinusInfinity<Value = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Value = Self;
 
-    const MINUS_INFINITY: Self::Value = Object(B::MINUS_INFINITY);
+    const MINUS_INFINITY: Self::Value = Self(B::MINUS_INFINITY);
 
 });
 
-impl_simple_trait_as_inherent!((AssocConstMinusInfinity<Value = B>); [Object]; {
+impl_simple_trait_as_inherent!((AssocConstMinusInfinity<Value = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Negative infinity (-∞).
-    pub const MINUS_INFINITY: Self = Object(B::MINUS_INFINITY);
+    pub const MINUS_INFINITY: Self = Self(B::MINUS_INFINITY);
 
 });
 
@@ -211,19 +211,19 @@ pub trait FnMinusInfinity {
     fn minus_infinity() -> Self;
 }
 
-impl_simple_trait_as_trait!(FnMinusInfinity; [Object]; {
+impl_simple_trait_as_trait!(FnMinusInfinity; [Object, NanminOrdered, NanmaxOrdered]; {
     #[inline(always)]
     fn minus_infinity() -> Self {
-        Object(B::minus_infinity())
+        Self(B::minus_infinity())
     }
 
 });
 
-impl_simple_trait_as_inherent!(FnMinusInfinity; [Object]; {
+impl_simple_trait_as_inherent!(FnMinusInfinity; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns negative infinity (-∞).
     #[inline(always)]
     pub fn minus_infinity() -> Self {
-        Object(B::minus_infinity())
+        Self(B::minus_infinity())
     }
 
 });
@@ -234,7 +234,7 @@ pub trait IsMinusInfinity {
     fn is_minus_infinity(self) -> bool;
 }
 
-impl_simple_trait_as_trait!(IsMinusInfinity; [Object]; {
+impl_simple_trait_as_trait!(IsMinusInfinity; [Object, NanminOrdered, NanmaxOrdered]; {
     #[inline(always)]
     fn is_minus_infinity(self) -> bool {
         <B as IsMinusInfinity>::is_minus_infinity(self.0)
@@ -242,7 +242,7 @@ impl_simple_trait_as_trait!(IsMinusInfinity; [Object]; {
 
 });
 
-impl_simple_trait_as_inherent!(IsMinusInfinity; [Object]; {
+impl_simple_trait_as_inherent!(IsMinusInfinity; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns `true` if `self` is negative infinity and `false` otherwise.
     #[inline(always)]
     pub fn is_minus_infinity(self) -> bool {
@@ -268,16 +268,16 @@ pub trait AssocConstPlusInfinity {
     const PLUS_INFINITY: Self::Value;
 }
 
-impl_simple_trait_as_trait!(AssocConstPlusInfinity, (AssocConstPlusInfinity<Value = B>); [Object]; {
+impl_simple_trait_as_trait!(AssocConstPlusInfinity, (AssocConstPlusInfinity<Value = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Value = Self;
 
-    const PLUS_INFINITY: Self::Value = Object(B::PLUS_INFINITY);
+    const PLUS_INFINITY: Self::Value = Self(B::PLUS_INFINITY);
 
 });
 
-impl_simple_trait_as_inherent!((AssocConstPlusInfinity<Value = B>); [Object]; {
+impl_simple_trait_as_inherent!((AssocConstPlusInfinity<Value = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Positive infinity (+∞).
-    pub const PLUS_INFINITY: Self = Object(B::PLUS_INFINITY);
+    pub const PLUS_INFINITY: Self = Self(B::PLUS_INFINITY);
 
 });
 
@@ -291,19 +291,19 @@ pub trait FnPlusInfinity {
     fn plus_infinity() -> Self;
 }
 
-impl_simple_trait_as_trait!(FnPlusInfinity; [Object]; {
+impl_simple_trait_as_trait!(FnPlusInfinity; [Object, NanminOrdered, NanmaxOrdered]; {
     #[inline(always)]
     fn plus_infinity() -> Self {
-        Object(B::plus_infinity())
+        Self(B::plus_infinity())
     }
 
 });
 
-impl_simple_trait_as_inherent!(FnPlusInfinity; [Object]; {
+impl_simple_trait_as_inherent!(FnPlusInfinity; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns positive infinity (+∞).
     #[inline(always)]
     pub fn plus_infinity() -> Self {
-        Object(B::plus_infinity())
+        Self(B::plus_infinity())
     }
 
 });
@@ -314,7 +314,7 @@ pub trait IsPlusInfinity {
     fn is_plus_infinity(self) -> bool;
 }
 
-impl_simple_trait_as_trait!(IsPlusInfinity; [Object]; {
+impl_simple_trait_as_trait!(IsPlusInfinity; [Object, NanminOrdered, NanmaxOrdered]; {
     #[inline(always)]
     fn is_plus_infinity(self) -> bool {
         <B as IsPlusInfinity>::is_plus_infinity(self.0)
@@ -322,7 +322,7 @@ impl_simple_trait_as_trait!(IsPlusInfinity; [Object]; {
 
 });
 
-impl_simple_trait_as_inherent!(IsPlusInfinity; [Object]; {
+impl_simple_trait_as_inherent!(IsPlusInfinity; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns `true` if `self` is positive infinity and `false` otherwise.
     #[inline(always)]
     pub fn is_plus_infinity(self) -> bool {
@@ -344,16 +344,16 @@ pub trait AssocConstNan {
     const NAN: Self::Value;
 }
 
-impl_simple_trait_as_trait!(AssocConstNan, (AssocConstNan<Value = B>); [Object]; {
+impl_simple_trait_as_trait!(AssocConstNan, (AssocConstNan<Value = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Value = Self;
 
-    const NAN: Self::Value = Object(B::NAN);
+    const NAN: Self::Value = Self(B::NAN);
 
 });
 
-impl_simple_trait_as_inherent!((AssocConstNan<Value = B>); [Object]; {
+impl_simple_trait_as_inherent!((AssocConstNan<Value = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     /// Not a Number (NaN) value for as an associated constant.
-    pub const NAN: Self = Object(B::NAN);
+    pub const NAN: Self = Self(B::NAN);
 
 });
 
@@ -367,19 +367,19 @@ pub trait FnNan {
     fn nan() -> Self;
 }
 
-impl_simple_trait_as_trait!(FnNan; [Object]; {
+impl_simple_trait_as_trait!(FnNan; [Object, NanminOrdered, NanmaxOrdered]; {
     #[inline(always)]
     fn nan() -> Self {
-        Object(B::nan())
+        Self(B::nan())
     }
 
 });
 
-impl_simple_trait_as_inherent!(FnNan; [Object]; {
+impl_simple_trait_as_inherent!(FnNan; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Not a Number (NaN) value.
     #[inline(always)]
     pub fn nan() -> Self {
-        Object(B::nan())
+        Self(B::nan())
     }
 
 });
@@ -393,7 +393,7 @@ pub trait IsNan {
     fn is_nan(self) -> bool;
 }
 
-impl_simple_trait_as_trait!(IsNan; [Object]; {
+impl_simple_trait_as_trait!(IsNan; [Object, NanminOrdered, NanmaxOrdered]; {
     #[inline(always)]
     fn is_nan(self) -> bool {
         <B as IsNan>::is_nan(self.0)
@@ -401,7 +401,7 @@ impl_simple_trait_as_trait!(IsNan; [Object]; {
 
 });
 
-impl_simple_trait_as_inherent!(IsNan; [Object]; {
+impl_simple_trait_as_inherent!(IsNan; [Object, NanminOrdered, NanmaxOrdered]; {
     /// Returns `true` if `self` is NaN and `false` otherwise.
     #[inline(always)]
     pub fn is_nan(self) -> bool {
