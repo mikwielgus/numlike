@@ -235,10 +235,7 @@ macro_rules! test_gcd_lcm_traits_int_nonnegative {
                 assert_eq!(Gcd::gcd(eight, zero), eight);
                 assert_eq!(Gcd::gcd(twelve, twelve), twelve);
 
-                assert_eq!(
-                    Object::new(twelve).gcd(eight),
-                    Object::new(Gcd::gcd(twelve, eight))
-                );
+                assert_eq!(Object(twelve).gcd(eight), Object(Gcd::gcd(twelve, eight)));
             }
 
             #[test]
@@ -268,10 +265,7 @@ macro_rules! test_gcd_lcm_traits_int_nonnegative {
                 assert_eq!(Lcm::lcm(eight, zero), zero);
                 assert_eq!(Lcm::lcm(twelve, twelve), twelve);
 
-                assert_eq!(
-                    Object::new(twelve).lcm(eight),
-                    Object::new(Lcm::lcm(twelve, eight))
-                );
+                assert_eq!(Object(twelve).lcm(eight), Object(Lcm::lcm(twelve, eight)));
             }
 
             #[test]
@@ -303,10 +297,7 @@ macro_rules! test_gcd_lcm_traits_int_nonnegative {
 
                 let (gcd, lcm) = GcdLcm::gcd_lcm(twelve, eight);
 
-                assert_eq!(
-                    Object::new(twelve).gcd_lcm(eight),
-                    (Object::new(gcd), Object::new(lcm))
-                );
+                assert_eq!(Object(twelve).gcd_lcm(eight), (Object(gcd), Object(lcm)));
             }
         }
     };
@@ -345,10 +336,7 @@ macro_rules! test_gcd_lcm_traits_int_negative {
                 assert_eq!(Gcd::gcd(-eight, zero), eight);
                 assert_eq!(Gcd::gcd(-twelve, -twelve), twelve);
 
-                assert_eq!(
-                    Object::new(twelve).gcd(-eight),
-                    Object::new(Gcd::gcd(twelve, -eight))
-                );
+                assert_eq!(Object(twelve).gcd(-eight), Object(Gcd::gcd(twelve, -eight)));
             }
 
             #[test]
@@ -378,10 +366,7 @@ macro_rules! test_gcd_lcm_traits_int_negative {
                 assert_eq!(Lcm::lcm(-eight, zero), zero);
                 assert_eq!(Lcm::lcm(twelve, twelve), twelve);
 
-                assert_eq!(
-                    Object::new(twelve).lcm(-eight),
-                    Object::new(Lcm::lcm(twelve, -eight))
-                );
+                assert_eq!(Object(twelve).lcm(-eight), Object(Lcm::lcm(twelve, -eight)));
             }
 
             #[test]
@@ -413,10 +398,7 @@ macro_rules! test_gcd_lcm_traits_int_negative {
 
                 let (gcd, lcm) = GcdLcm::gcd_lcm(twelve, -eight);
 
-                assert_eq!(
-                    Object::new(twelve).gcd_lcm(-eight),
-                    (Object::new(gcd), Object::new(lcm))
-                );
+                assert_eq!(Object(twelve).gcd_lcm(-eight), (Object(gcd), Object(lcm)));
             }
         }
     };

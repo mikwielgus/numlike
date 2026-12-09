@@ -1083,10 +1083,10 @@ macro_rules! test_overflowing_arith_traits_int_nonnegative {
                     OverflowingDivRem::overflowing_div_rem(three, two),
                     ((one, one), false)
                 );
-                assert_eq!(Object::new(five).overflowing_div_rem(Object::new(two)), {
+                assert_eq!(Object(five).overflowing_div_rem(Object(two)), {
                     let ((a, b), o) = OverflowingDivRem::overflowing_div_rem(five, two);
 
-                    ((Object::new(a), Object::new(b)), o)
+                    ((Object(a), Object(b)), o)
                 });
             }
 
@@ -1110,14 +1110,11 @@ macro_rules! test_overflowing_arith_traits_int_nonnegative {
                     OverflowingDivEuclid::overflowing_div_euclid(three, two),
                     (one, false)
                 );
-                assert_eq!(
-                    Object::new(five).overflowing_div_euclid(Object::new(two)),
-                    {
-                        let (v, o) = OverflowingDivEuclid::overflowing_div_euclid(five, two);
+                assert_eq!(Object(five).overflowing_div_euclid(Object(two)), {
+                    let (v, o) = OverflowingDivEuclid::overflowing_div_euclid(five, two);
 
-                        (Object::new(v), o)
-                    }
-                );
+                    (Object(v), o)
+                });
             }
 
             #[test]
@@ -1141,14 +1138,11 @@ macro_rules! test_overflowing_arith_traits_int_nonnegative {
                     OverflowingRemEuclid::overflowing_rem_euclid(three, two),
                     (one, false)
                 );
-                assert_eq!(
-                    Object::new(five).overflowing_rem_euclid(Object::new(two)),
-                    {
-                        let (v, o) = OverflowingRemEuclid::overflowing_rem_euclid(five, two);
+                assert_eq!(Object(five).overflowing_rem_euclid(Object(two)), {
+                    let (v, o) = OverflowingRemEuclid::overflowing_rem_euclid(five, two);
 
-                        (Object::new(v), o)
-                    }
-                );
+                    (Object(v), o)
+                });
             }
 
             #[test]
@@ -1167,15 +1161,12 @@ macro_rules! test_overflowing_arith_traits_int_nonnegative {
                     OverflowingDivRemEuclid::overflowing_div_rem_euclid(four, two),
                     ((two, zero), false)
                 );
-                assert_eq!(
-                    Object::new(five).overflowing_div_rem_euclid(Object::new(two)),
-                    {
-                        let ((a, b), o) =
-                            OverflowingDivRemEuclid::overflowing_div_rem_euclid(five, two);
+                assert_eq!(Object(five).overflowing_div_rem_euclid(Object(two)), {
+                    let ((a, b), o) =
+                        OverflowingDivRemEuclid::overflowing_div_rem_euclid(five, two);
 
-                        ((Object::new(a), Object::new(b)), o)
-                    }
-                );
+                    ((Object(a), Object(b)), o)
+                });
             }
 
             #[test]
@@ -1197,14 +1188,11 @@ macro_rules! test_overflowing_arith_traits_int_nonnegative {
                     OverflowingMulAdd::overflowing_mul_add(two, one, two),
                     (four, false)
                 );
-                assert_eq!(
-                    Object::new(two).overflowing_mul_add(Object::new(one), Object::new(two)),
-                    {
-                        let (v, o) = OverflowingMulAdd::overflowing_mul_add(two, one, two);
+                assert_eq!(Object(two).overflowing_mul_add(Object(one), Object(two)), {
+                    let (v, o) = OverflowingMulAdd::overflowing_mul_add(two, one, two);
 
-                        (Object::new(v), o)
-                    }
-                );
+                    (Object(v), o)
+                });
             }
 
             #[test]
@@ -1215,10 +1203,10 @@ macro_rules! test_overflowing_arith_traits_int_nonnegative {
 
                 assert_eq!(OverflowingRcp::overflowing_rcp(one), (one, false));
                 assert_eq!(OverflowingRcp::overflowing_rcp(two), (zero, false));
-                assert_eq!(Object::new(two).overflowing_rcp(), {
+                assert_eq!(Object(two).overflowing_rcp(), {
                     let (v, o) = OverflowingRcp::overflowing_rcp(two);
 
-                    (Object::new(v), o)
+                    (Object(v), o)
                 });
             }
         }
@@ -1254,10 +1242,10 @@ macro_rules! test_overflowing_arith_traits_int_negative {
                     OverflowingDivRem::overflowing_div_rem(<$ty as MinFinite>::MIN_FINITE, -one),
                     ((<$ty as MinFinite>::MIN_FINITE, zero), true)
                 );
-                assert_eq!(Object::new(five).overflowing_div_rem(Object::new(two)), {
+                assert_eq!(Object(five).overflowing_div_rem(Object(two)), {
                     let ((a, b), o) = OverflowingDivRem::overflowing_div_rem(five, two);
 
-                    ((Object::new(a), Object::new(b)), o)
+                    ((Object(a), Object(b)), o)
                 });
             }
 
@@ -1276,14 +1264,11 @@ macro_rules! test_overflowing_arith_traits_int_negative {
                     OverflowingDivEuclid::overflowing_div_euclid(-five, -two),
                     (three, false)
                 );
-                assert_eq!(
-                    Object::new(five).overflowing_div_euclid(Object::new(two)),
-                    {
-                        let (v, o) = OverflowingDivEuclid::overflowing_div_euclid(five, two);
+                assert_eq!(Object(five).overflowing_div_euclid(Object(two)), {
+                    let (v, o) = OverflowingDivEuclid::overflowing_div_euclid(five, two);
 
-                        (Object::new(v), o)
-                    }
-                );
+                    (Object(v), o)
+                });
             }
 
             #[test]
@@ -1302,14 +1287,11 @@ macro_rules! test_overflowing_arith_traits_int_negative {
                     OverflowingRemEuclid::overflowing_rem_euclid(-four, two),
                     (zero, false)
                 );
-                assert_eq!(
-                    Object::new(five).overflowing_rem_euclid(Object::new(two)),
-                    {
-                        let (v, o) = OverflowingRemEuclid::overflowing_rem_euclid(five, two);
+                assert_eq!(Object(five).overflowing_rem_euclid(Object(two)), {
+                    let (v, o) = OverflowingRemEuclid::overflowing_rem_euclid(five, two);
 
-                        (Object::new(v), o)
-                    }
-                );
+                    (Object(v), o)
+                });
             }
 
             #[test]
@@ -1323,15 +1305,12 @@ macro_rules! test_overflowing_arith_traits_int_negative {
                     OverflowingDivRemEuclid::overflowing_div_rem_euclid(-five, two),
                     ((-three, one), false)
                 );
-                assert_eq!(
-                    Object::new(five).overflowing_div_rem_euclid(Object::new(two)),
-                    {
-                        let ((a, b), o) =
-                            OverflowingDivRemEuclid::overflowing_div_rem_euclid(five, two);
+                assert_eq!(Object(five).overflowing_div_rem_euclid(Object(two)), {
+                    let ((a, b), o) =
+                        OverflowingDivRemEuclid::overflowing_div_rem_euclid(five, two);
 
-                        ((Object::new(a), Object::new(b)), o)
-                    }
-                );
+                    ((Object(a), Object(b)), o)
+                });
             }
 
             #[test]
@@ -1346,10 +1325,10 @@ macro_rules! test_overflowing_arith_traits_int_negative {
                     OverflowingNeg::overflowing_neg(<$ty as MinFinite>::MIN_FINITE),
                     (<$ty as MinFinite>::MIN_FINITE, true)
                 );
-                assert_eq!(Object::new(one).overflowing_neg(), {
+                assert_eq!(Object(one).overflowing_neg(), {
                     let (v, o) = OverflowingNeg::overflowing_neg(one);
 
-                    (Object::new(v), o)
+                    (Object(v), o)
                 });
             }
         }

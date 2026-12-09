@@ -997,9 +997,8 @@ macro_rules! test_checked_arith_traits_int_nonnegative {
                 assert_eq!(CheckedDivRem::checked_div_rem(three, two), Some((one, one)));
                 assert_eq!(CheckedDivRem::checked_div_rem(one, zero), None);
                 assert_eq!(
-                    Object::new(five).checked_div_rem(Object::new(two)),
-                    CheckedDivRem::checked_div_rem(five, two)
-                        .map(|(a, b)| (Object::new(a), Object::new(b)))
+                    Object(five).checked_div_rem(Object(two)),
+                    CheckedDivRem::checked_div_rem(five, two).map(|(a, b)| (Object(a), Object(b)))
                 );
             }
 
@@ -1017,8 +1016,8 @@ macro_rules! test_checked_arith_traits_int_nonnegative {
                 assert_eq!(CheckedDivEuclid::checked_div_euclid(three, two), Some(one));
                 assert_eq!(CheckedDivEuclid::checked_div_euclid(one, zero), None);
                 assert_eq!(
-                    Object::new(five).checked_div_euclid(Object::new(two)),
-                    CheckedDivEuclid::checked_div_euclid(five, two).map(Object::new)
+                    Object(five).checked_div_euclid(Object(two)),
+                    CheckedDivEuclid::checked_div_euclid(five, two).map(Object)
                 );
             }
 
@@ -1036,8 +1035,8 @@ macro_rules! test_checked_arith_traits_int_nonnegative {
                 assert_eq!(CheckedRemEuclid::checked_rem_euclid(three, two), Some(one));
                 assert_eq!(CheckedRemEuclid::checked_rem_euclid(one, zero), None);
                 assert_eq!(
-                    Object::new(five).checked_rem_euclid(Object::new(two)),
-                    CheckedRemEuclid::checked_rem_euclid(five, two).map(Object::new)
+                    Object(five).checked_rem_euclid(Object(two)),
+                    CheckedRemEuclid::checked_rem_euclid(five, two).map(Object)
                 );
             }
 
@@ -1059,9 +1058,9 @@ macro_rules! test_checked_arith_traits_int_nonnegative {
                 );
                 assert_eq!(CheckedDivRemEuclid::checked_div_rem_euclid(one, zero), None);
                 assert_eq!(
-                    Object::new(five).checked_div_rem_euclid(Object::new(two)),
+                    Object(five).checked_div_rem_euclid(Object(two)),
                     CheckedDivRemEuclid::checked_div_rem_euclid(five, two)
-                        .map(|(a, b)| (Object::new(a), Object::new(b)))
+                        .map(|(a, b)| (Object(a), Object(b)))
                 );
             }
 
@@ -1076,8 +1075,8 @@ macro_rules! test_checked_arith_traits_int_nonnegative {
                 assert_eq!(CheckedMulAdd::checked_mul_add(one, one, one), Some(two));
                 assert_eq!(CheckedMulAdd::checked_mul_add(two, one, two), Some(four));
                 assert_eq!(
-                    Object::new(two).checked_mul_add(Object::new(one), Object::new(two)),
-                    CheckedMulAdd::checked_mul_add(two, one, two).map(Object::new)
+                    Object(two).checked_mul_add(Object(one), Object(two)),
+                    CheckedMulAdd::checked_mul_add(two, one, two).map(Object)
                 );
             }
 
@@ -1091,8 +1090,8 @@ macro_rules! test_checked_arith_traits_int_nonnegative {
                 assert_eq!(CheckedRcp::checked_rcp(one), Some(one));
                 assert_eq!(CheckedRcp::checked_rcp(two), Some(zero));
                 assert_eq!(
-                    Object::new(two).checked_rcp(),
-                    CheckedRcp::checked_rcp(two).map(Object::new)
+                    Object(two).checked_rcp(),
+                    CheckedRcp::checked_rcp(two).map(Object)
                 );
             }
         }
@@ -1129,9 +1128,8 @@ macro_rules! test_checked_arith_traits_int_negative {
                     None
                 );
                 assert_eq!(
-                    Object::new(five).checked_div_rem(Object::new(two)),
-                    CheckedDivRem::checked_div_rem(five, two)
-                        .map(|(a, b)| (Object::new(a), Object::new(b)))
+                    Object(five).checked_div_rem(Object(two)),
+                    CheckedDivRem::checked_div_rem(five, two).map(|(a, b)| (Object(a), Object(b)))
                 );
             }
 
@@ -1151,8 +1149,8 @@ macro_rules! test_checked_arith_traits_int_negative {
                     Some(three)
                 );
                 assert_eq!(
-                    Object::new(five).checked_div_euclid(Object::new(two)),
-                    CheckedDivEuclid::checked_div_euclid(five, two).map(Object::new)
+                    Object(five).checked_div_euclid(Object(two)),
+                    CheckedDivEuclid::checked_div_euclid(five, two).map(Object)
                 );
             }
 
@@ -1167,8 +1165,8 @@ macro_rules! test_checked_arith_traits_int_negative {
                 assert_eq!(CheckedRemEuclid::checked_rem_euclid(-five, two), Some(one));
                 assert_eq!(CheckedRemEuclid::checked_rem_euclid(-four, two), Some(zero));
                 assert_eq!(
-                    Object::new(five).checked_rem_euclid(Object::new(two)),
-                    CheckedRemEuclid::checked_rem_euclid(five, two).map(Object::new)
+                    Object(five).checked_rem_euclid(Object(two)),
+                    CheckedRemEuclid::checked_rem_euclid(five, two).map(Object)
                 );
             }
 
@@ -1184,9 +1182,9 @@ macro_rules! test_checked_arith_traits_int_negative {
                     Some((-three, one))
                 );
                 assert_eq!(
-                    Object::new(five).checked_div_rem_euclid(Object::new(two)),
+                    Object(five).checked_div_rem_euclid(Object(two)),
                     CheckedDivRemEuclid::checked_div_rem_euclid(five, two)
-                        .map(|(a, b)| (Object::new(a), Object::new(b)))
+                        .map(|(a, b)| (Object(a), Object(b)))
                 );
             }
 
@@ -1203,8 +1201,8 @@ macro_rules! test_checked_arith_traits_int_negative {
                     None
                 );
                 assert_eq!(
-                    Object::new(one).checked_neg(),
-                    CheckedNeg::checked_neg(one).map(Object::new)
+                    Object(one).checked_neg(),
+                    CheckedNeg::checked_neg(one).map(Object)
                 );
             }
         }
@@ -1230,9 +1228,8 @@ macro_rules! test_checked_arith_traits_float_nonnegative {
                 assert_eq!(CheckedDivRem::checked_div_rem(two, one), Some((two, zero)));
                 assert_eq!(CheckedDivRem::checked_div_rem(one, zero), None);
                 assert_eq!(
-                    Object::new(four).checked_div_rem(Object::new(two)),
-                    CheckedDivRem::checked_div_rem(four, two)
-                        .map(|(a, b)| (Object::new(a), Object::new(b)))
+                    Object(four).checked_div_rem(Object(two)),
+                    CheckedDivRem::checked_div_rem(four, two).map(|(a, b)| (Object(a), Object(b)))
                 );
             }
 
@@ -1251,8 +1248,8 @@ macro_rules! test_checked_arith_traits_float_nonnegative {
                 assert_eq!(CheckedDivEuclid::checked_div_euclid(three, two), Some(one));
                 assert_eq!(CheckedDivEuclid::checked_div_euclid(one, zero), None);
                 assert_eq!(
-                    Object::new(five).checked_div_euclid(Object::new(two)),
-                    CheckedDivEuclid::checked_div_euclid(five, two).map(Object::new)
+                    Object(five).checked_div_euclid(Object(two)),
+                    CheckedDivEuclid::checked_div_euclid(five, two).map(Object)
                 );
             }
 
@@ -1271,8 +1268,8 @@ macro_rules! test_checked_arith_traits_float_nonnegative {
                 assert_eq!(CheckedRemEuclid::checked_rem_euclid(three, two), Some(one));
                 assert_eq!(CheckedRemEuclid::checked_rem_euclid(one, zero), None);
                 assert_eq!(
-                    Object::new(five).checked_rem_euclid(Object::new(two)),
-                    CheckedRemEuclid::checked_rem_euclid(five, two).map(Object::new)
+                    Object(five).checked_rem_euclid(Object(two)),
+                    CheckedRemEuclid::checked_rem_euclid(five, two).map(Object)
                 );
             }
 
@@ -1295,9 +1292,9 @@ macro_rules! test_checked_arith_traits_float_nonnegative {
                 );
                 assert_eq!(CheckedDivRemEuclid::checked_div_rem_euclid(one, zero), None);
                 assert_eq!(
-                    Object::new(five).checked_div_rem_euclid(Object::new(two)),
+                    Object(five).checked_div_rem_euclid(Object(two)),
                     CheckedDivRemEuclid::checked_div_rem_euclid(five, two)
-                        .map(|(a, b)| (Object::new(a), Object::new(b)))
+                        .map(|(a, b)| (Object(a), Object(b)))
                 );
             }
 
@@ -1312,8 +1309,8 @@ macro_rules! test_checked_arith_traits_float_nonnegative {
                 assert_eq!(CheckedMulAdd::checked_mul_add(one, one, one), Some(two));
                 assert_eq!(CheckedMulAdd::checked_mul_add(two, one, two), Some(four));
                 assert_eq!(
-                    Object::new(two).checked_mul_add(Object::new(one), Object::new(two)),
-                    CheckedMulAdd::checked_mul_add(two, one, two).map(Object::new)
+                    Object(two).checked_mul_add(Object(one), Object(two)),
+                    CheckedMulAdd::checked_mul_add(two, one, two).map(Object)
                 );
             }
 
@@ -1328,8 +1325,8 @@ macro_rules! test_checked_arith_traits_float_nonnegative {
                 assert_eq!(CheckedRcp::checked_rcp(two), Some(half));
                 assert_eq!(CheckedRcp::checked_rcp(half), Some(two));
                 assert_eq!(
-                    Object::new(two).checked_rcp(),
-                    CheckedRcp::checked_rcp(two).map(Object::new)
+                    Object(two).checked_rcp(),
+                    CheckedRcp::checked_rcp(two).map(Object)
                 );
             }
         }
@@ -1360,9 +1357,8 @@ macro_rules! test_checked_arith_traits_float_negative {
                     Some((-two, zero))
                 );
                 assert_eq!(
-                    Object::new(four).checked_div_rem(Object::new(two)),
-                    CheckedDivRem::checked_div_rem(four, two)
-                        .map(|(a, b)| (Object::new(a), Object::new(b)))
+                    Object(four).checked_div_rem(Object(two)),
+                    CheckedDivRem::checked_div_rem(four, two).map(|(a, b)| (Object(a), Object(b)))
                 );
             }
 
@@ -1383,8 +1379,8 @@ macro_rules! test_checked_arith_traits_float_negative {
                     Some(three)
                 );
                 assert_eq!(
-                    Object::new(five).checked_div_euclid(Object::new(two)),
-                    CheckedDivEuclid::checked_div_euclid(five, two).map(Object::new)
+                    Object(five).checked_div_euclid(Object(two)),
+                    CheckedDivEuclid::checked_div_euclid(five, two).map(Object)
                 );
             }
 
@@ -1400,8 +1396,8 @@ macro_rules! test_checked_arith_traits_float_negative {
                 assert_eq!(CheckedRemEuclid::checked_rem_euclid(-five, two), Some(one));
                 assert_eq!(CheckedRemEuclid::checked_rem_euclid(-four, two), Some(zero));
                 assert_eq!(
-                    Object::new(five).checked_rem_euclid(Object::new(two)),
-                    CheckedRemEuclid::checked_rem_euclid(five, two).map(Object::new)
+                    Object(five).checked_rem_euclid(Object(two)),
+                    CheckedRemEuclid::checked_rem_euclid(five, two).map(Object)
                 );
             }
 
@@ -1418,9 +1414,9 @@ macro_rules! test_checked_arith_traits_float_negative {
                     Some((-three, one))
                 );
                 assert_eq!(
-                    Object::new(five).checked_div_rem_euclid(Object::new(two)),
+                    Object(five).checked_div_rem_euclid(Object(two)),
                     CheckedDivRemEuclid::checked_div_rem_euclid(five, two)
-                        .map(|(a, b)| (Object::new(a), Object::new(b)))
+                        .map(|(a, b)| (Object(a), Object(b)))
                 );
             }
 
@@ -1433,8 +1429,8 @@ macro_rules! test_checked_arith_traits_float_negative {
                 assert_eq!(CheckedNeg::checked_neg(-one), Some(one));
                 assert_eq!(CheckedNeg::checked_neg(zero), Some(zero));
                 assert_eq!(
-                    Object::new(one).checked_neg(),
-                    CheckedNeg::checked_neg(one).map(Object::new)
+                    Object(one).checked_neg(),
+                    CheckedNeg::checked_neg(one).map(Object)
                 );
             }
         }

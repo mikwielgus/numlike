@@ -610,39 +610,39 @@ macro_rules! test_limits_traits_int_nonnegative {
                 assert_eq!(Object::<$ty>::BITS, <$ty as Bits>::BITS);
                 assert_eq!(
                     Object::<$ty>::MIN_FINITE,
-                    Object::new(<$ty as MinFinite>::MIN_FINITE)
+                    Object(<$ty as MinFinite>::MIN_FINITE)
                 );
                 assert_eq!(
                     Object::<$ty>::MAX_FINITE,
-                    Object::new(<$ty as MaxFinite>::MAX_FINITE)
+                    Object(<$ty as MaxFinite>::MAX_FINITE)
                 );
                 assert_eq!(
                     Object::<$ty>::MIN_EXTENDED,
-                    Object::new(<$ty as MinExtended>::MIN_EXTENDED)
+                    Object(<$ty as MinExtended>::MIN_EXTENDED)
                 );
                 assert_eq!(
                     Object::<$ty>::MAX_EXTENDED,
-                    Object::new(<$ty as MaxExtended>::MAX_EXTENDED)
+                    Object(<$ty as MaxExtended>::MAX_EXTENDED)
                 );
                 assert_eq!(
                     Object::<$ty>::MIN_EXACT_INTEGER,
-                    Object::new(<$ty as MinExactInteger>::MIN_EXACT_INTEGER)
+                    Object(<$ty as MinExactInteger>::MIN_EXACT_INTEGER)
                 );
                 assert_eq!(
                     Object::<$ty>::MAX_EXACT_INTEGER,
-                    Object::new(<$ty as MaxExactInteger>::MAX_EXACT_INTEGER)
+                    Object(<$ty as MaxExactInteger>::MAX_EXACT_INTEGER)
                 );
                 assert_eq!(
                     Object::<$ty>::MIN_POSITIVE,
-                    Object::new(<$ty as MinPositive>::MIN_POSITIVE)
+                    Object(<$ty as MinPositive>::MIN_POSITIVE)
                 );
                 assert_eq!(
                     Object::<$ty>::MINIMIZER_DENOM,
-                    Object::new(<$ty as MinimizerDenom>::MINIMIZER_DENOM)
+                    Object(<$ty as MinimizerDenom>::MINIMIZER_DENOM)
                 );
                 assert_eq!(
                     Object::<$ty>::MAXIMIZER_DENOM,
-                    Object::new(<$ty as MaximizerDenom>::MAXIMIZER_DENOM)
+                    Object(<$ty as MaximizerDenom>::MAXIMIZER_DENOM)
                 );
             }
         }
@@ -683,7 +683,7 @@ macro_rules! test_limits_traits_int_negative {
 
                 assert_eq!(
                     Object::<$ty>::MAX_NEGATIVE,
-                    Object::new(<$ty as MaxNegative>::MAX_NEGATIVE)
+                    Object(<$ty as MaxNegative>::MAX_NEGATIVE)
                 );
             }
         }
@@ -985,10 +985,7 @@ macro_rules! test_limits_traits_float_nonnegative {
                     Object::<$ty>::MANTISSA_DIGITS,
                     <$ty as MantissaDigits>::MANTISSA_DIGITS
                 );
-                assert_eq!(
-                    Object::<$ty>::EPSILON,
-                    Object::new(<$ty as Epsilon>::EPSILON)
-                );
+                assert_eq!(Object::<$ty>::EPSILON, Object(<$ty as Epsilon>::EPSILON));
                 assert_eq!(
                     Object::<$ty>::MIN_EXPONENT,
                     <$ty as MinExponent>::MIN_EXPONENT
@@ -1007,27 +1004,27 @@ macro_rules! test_limits_traits_float_nonnegative {
                 );
                 assert_eq!(
                     Object::<$ty>::MAX_FINITE,
-                    Object::new(<$ty as MaxFinite>::MAX_FINITE)
+                    Object(<$ty as MaxFinite>::MAX_FINITE)
                 );
                 assert_eq!(
                     Object::<$ty>::MAX_EXTENDED,
-                    Object::new(<$ty as MaxExtended>::MAX_EXTENDED)
+                    Object(<$ty as MaxExtended>::MAX_EXTENDED)
                 );
                 assert_eq!(
                     Object::<$ty>::MAX_EXACT_INTEGER,
-                    Object::new(<$ty as MaxExactInteger>::MAX_EXACT_INTEGER)
+                    Object(<$ty as MaxExactInteger>::MAX_EXACT_INTEGER)
                 );
                 assert_eq!(
                     Object::<$ty>::MIN_POSITIVE,
-                    Object::new(<$ty as MinPositive>::MIN_POSITIVE)
+                    Object(<$ty as MinPositive>::MIN_POSITIVE)
                 );
                 assert_eq!(
                     Object::<$ty>::MINIMIZER_DENOM,
-                    Object::new(<$ty as MinimizerDenom>::MINIMIZER_DENOM)
+                    Object(<$ty as MinimizerDenom>::MINIMIZER_DENOM)
                 );
                 assert_eq!(
                     Object::<$ty>::MAXIMIZER_DENOM,
-                    Object::new(<$ty as MaximizerDenom>::MAXIMIZER_DENOM)
+                    Object(<$ty as MaximizerDenom>::MAXIMIZER_DENOM)
                 );
             }
 
@@ -1078,19 +1075,19 @@ macro_rules! test_limits_traits_float_negative {
 
                 assert_eq!(
                     Object::<$ty>::MIN_FINITE,
-                    Object::new(<$ty as MinFinite>::MIN_FINITE)
+                    Object(<$ty as MinFinite>::MIN_FINITE)
                 );
                 assert_eq!(
                     Object::<$ty>::MIN_EXTENDED,
-                    Object::new(<$ty as MinExtended>::MIN_EXTENDED)
+                    Object(<$ty as MinExtended>::MIN_EXTENDED)
                 );
                 assert_eq!(
                     Object::<$ty>::MIN_EXACT_INTEGER,
-                    Object::new(<$ty as MinExactInteger>::MIN_EXACT_INTEGER)
+                    Object(<$ty as MinExactInteger>::MIN_EXACT_INTEGER)
                 );
                 assert_eq!(
                     Object::<$ty>::MAX_NEGATIVE,
-                    Object::new(<$ty as MaxNegative>::MAX_NEGATIVE)
+                    Object(<$ty as MaxNegative>::MAX_NEGATIVE)
                 );
             }
 

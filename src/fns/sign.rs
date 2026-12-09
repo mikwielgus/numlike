@@ -236,7 +236,7 @@ macro_rules! sign_traits_nonnegative_tests {
                 assert!(IsPositive::is_positive(two));
                 assert!(IsPositive::is_positive(four));
 
-                assert_eq!(Object::new(two).is_positive(), IsPositive::is_positive(two));
+                assert_eq!(Object(two).is_positive(), IsPositive::is_positive(two));
             }
 
             #[test]
@@ -251,7 +251,7 @@ macro_rules! sign_traits_nonnegative_tests {
                 assert!(!IsNegative::is_negative(two));
                 assert!(!IsNegative::is_negative(four));
 
-                assert_eq!(Object::new(two).is_negative(), IsNegative::is_negative(two));
+                assert_eq!(Object(two).is_negative(), IsNegative::is_negative(two));
             }
 
             #[test]
@@ -264,7 +264,7 @@ macro_rules! sign_traits_nonnegative_tests {
                 assert!(!IsZero::is_zero(one));
                 assert!(!IsZero::is_zero(two));
 
-                assert_eq!(Object::new(zero).is_zero(), IsZero::is_zero(zero));
+                assert_eq!(Object(zero).is_zero(), IsZero::is_zero(zero));
             }
 
             #[test]
@@ -277,7 +277,7 @@ macro_rules! sign_traits_nonnegative_tests {
                 assert!(IsOne::is_one(one));
                 assert!(!IsOne::is_one(two));
 
-                assert_eq!(Object::new(one).is_one(), IsOne::is_one(one));
+                assert_eq!(Object(one).is_one(), IsOne::is_one(one));
             }
 
             #[test]
@@ -292,7 +292,7 @@ macro_rules! sign_traits_nonnegative_tests {
                 assert_eq!(Sgn::sgn(two), one);
                 assert_eq!(Sgn::sgn(four), one);
 
-                assert_eq!(Object::new(two).sgn(), Object::new(Sgn::sgn(two)));
+                assert_eq!(Object(two).sgn(), Object(Sgn::sgn(two)));
             }
 
             #[test]
@@ -307,7 +307,7 @@ macro_rules! sign_traits_nonnegative_tests {
                 assert_eq!(Abs::abs(two), two);
                 assert_eq!(Abs::abs(four), four);
 
-                assert_eq!(Object::new(two).abs(), Object::new(Abs::abs(two)));
+                assert_eq!(Object(two).abs(), Object(Abs::abs(two)));
             }
 
             #[test]
@@ -323,8 +323,8 @@ macro_rules! sign_traits_nonnegative_tests {
                 assert_eq!(CheckedAbs::checked_abs(four), Some(four));
 
                 assert_eq!(
-                    Object::new(two).checked_abs(),
-                    CheckedAbs::checked_abs(two).map(Object::new)
+                    Object(two).checked_abs(),
+                    CheckedAbs::checked_abs(two).map(Object)
                 );
             }
         }
@@ -479,10 +479,7 @@ macro_rules! sign_traits_negative_tests {
                 assert!(!IsPositive::is_positive(-two));
                 assert!(!IsPositive::is_positive(-four));
 
-                assert_eq!(
-                    Object::new(-two).is_positive(),
-                    IsPositive::is_positive(-two)
-                );
+                assert_eq!(Object(-two).is_positive(), IsPositive::is_positive(-two));
             }
 
             #[test]
@@ -497,10 +494,7 @@ macro_rules! sign_traits_negative_tests {
                 assert!(IsNegative::is_negative(-two));
                 assert!(IsNegative::is_negative(-four));
 
-                assert_eq!(
-                    Object::new(-two).is_negative(),
-                    IsNegative::is_negative(-two)
-                );
+                assert_eq!(Object(-two).is_negative(), IsNegative::is_negative(-two));
             }
 
             #[test]
@@ -513,7 +507,7 @@ macro_rules! sign_traits_negative_tests {
                 assert!(!IsZero::is_zero(-one));
                 assert!(!IsZero::is_zero(-two));
 
-                assert_eq!(Object::new(-zero).is_zero(), IsZero::is_zero(-zero));
+                assert_eq!(Object(-zero).is_zero(), IsZero::is_zero(-zero));
             }
 
             #[test]
@@ -527,7 +521,7 @@ macro_rules! sign_traits_negative_tests {
                 assert!(!IsOne::is_one(-two));
                 assert!(IsOne::is_one(one));
 
-                assert_eq!(Object::new(one).is_one(), IsOne::is_one(one));
+                assert_eq!(Object(one).is_one(), IsOne::is_one(one));
             }
 
             #[test]
@@ -544,7 +538,7 @@ macro_rules! sign_traits_negative_tests {
                 assert_eq!(Sgn::sgn(-two), -one);
                 assert_eq!(Sgn::sgn(-four), -one);
 
-                assert_eq!(Object::new(-two).sgn(), Object::new(Sgn::sgn(-two)));
+                assert_eq!(Object(-two).sgn(), Object(Sgn::sgn(-two)));
             }
 
             #[test]
@@ -557,7 +551,7 @@ macro_rules! sign_traits_negative_tests {
                 assert_eq!(Abs::abs(-two), two);
                 assert_eq!(Abs::abs(-four), four);
 
-                assert_eq!(Object::new(-two).abs(), Object::new(Abs::abs(-two)));
+                assert_eq!(Object(-two).abs(), Object(Abs::abs(-two)));
             }
 
             #[test]
@@ -571,8 +565,8 @@ macro_rules! sign_traits_negative_tests {
                 assert_eq!(CheckedAbs::checked_abs(-four), Some(four));
 
                 assert_eq!(
-                    Object::new(-two).checked_abs(),
-                    CheckedAbs::checked_abs(-two).map(Object::new)
+                    Object(-two).checked_abs(),
+                    CheckedAbs::checked_abs(-two).map(Object)
                 );
 
                 // TODO?: make it overflow?

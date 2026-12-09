@@ -16,23 +16,6 @@ use super::nanfix::{NanmaxOrdered, NanminOrdered};
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct Object<B>(pub B);
 
-impl<B> Object<B> {
-    // TODO: Remove constructor and dissolve functions, these aren't typically
-    // provided for all-pub types.
-
-    /// Wrap the backend inside an object type.
-    #[inline(always)]
-    pub fn new(backend: B) -> Self {
-        Self(backend)
-    }
-
-    /// Unwrap the backend out of the object wrapper type.
-    #[inline(always)]
-    pub fn dissolve(self) -> B {
-        self.0
-    }
-}
-
 impl_simple_trait_as_trait!(Add, (Add<Output = B>); [Object, NanminOrdered, NanmaxOrdered]; {
     type Output = Self;
 

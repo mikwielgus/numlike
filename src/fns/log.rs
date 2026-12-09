@@ -719,7 +719,7 @@ macro_rules! test_log_traits_float_nonnegative {
                 let sixteenth = one / sixteen;
 
                 assert_eq!(Ln::ln(one), zero);
-                assert_eq!(Object::new(one).ln(), Object::new(Ln::ln(one)));
+                assert_eq!(Object(one).ln(), Object(Ln::ln(one)));
 
                 let ln_e = Ln::ln(Exp::exp(one));
                 assert!(Abs::abs(ln_e - one) < sixteenth);
@@ -734,7 +734,7 @@ macro_rules! test_log_traits_float_nonnegative {
                 let eight = four + four;
 
                 assert_eq!(Log2::log2(one), zero);
-                assert_eq!(Object::new(one).log2(), Object::new(Log2::log2(one)));
+                assert_eq!(Object(one).log2(), Object(Log2::log2(one)));
                 assert_eq!(Log2::log2(two), one);
                 assert_eq!(Log2::log2(four), two);
                 assert_eq!(Log2::log2(eight), two + one);
@@ -747,7 +747,7 @@ macro_rules! test_log_traits_float_nonnegative {
                 let ten = 10 as $ty;
 
                 assert_eq!(Log10::log10(one), zero);
-                assert_eq!(Object::new(one).log10(), Object::new(Log10::log10(one)));
+                assert_eq!(Object(one).log10(), Object(Log10::log10(one)));
                 assert_eq!(Log10::log10(ten), one);
                 assert_eq!(Log10::log10(ten * ten), one + one);
             }
@@ -760,7 +760,7 @@ macro_rules! test_log_traits_float_nonnegative {
                 let eight = four + four;
 
                 assert_eq!(Log::log(one, two), <$ty as AssocConstZero>::ZERO);
-                assert_eq!(Object::new(one).log(two), Object::new(Log::log(one, two)));
+                assert_eq!(Object(one).log(two), Object(Log::log(one, two)));
                 assert_eq!(Log::log(two, two), one);
                 assert_eq!(Log::log(four, two), two);
                 assert_eq!(Log::log(eight, two), two + one);
@@ -777,7 +777,7 @@ macro_rules! test_log_traits_float_nonnegative {
                 let sixteenth = one / sixteen;
 
                 assert_eq!(Ln1p::ln_1p(zero), zero);
-                assert_eq!(Object::new(zero).ln_1p(), Object::new(Ln1p::ln_1p(zero)));
+                assert_eq!(Object(zero).ln_1p(), Object(Ln1p::ln_1p(zero)));
 
                 let ln_2 = Ln1p::ln_1p(one);
 
@@ -793,8 +793,8 @@ macro_rules! test_log_traits_float_nonnegative {
 
                 assert_eq!(CheckedLn::checked_ln(one), Some(zero));
                 assert_eq!(
-                    Object::new(one).checked_ln(),
-                    CheckedLn::checked_ln(one).map(Object::new)
+                    Object(one).checked_ln(),
+                    CheckedLn::checked_ln(one).map(Object)
                 );
                 assert_eq!(CheckedLn::checked_ln(zero), None);
             }
@@ -808,8 +808,8 @@ macro_rules! test_log_traits_float_nonnegative {
 
                 assert_eq!(CheckedLog2::checked_log2(one), Some(zero));
                 assert_eq!(
-                    Object::new(one).checked_log2(),
-                    CheckedLog2::checked_log2(one).map(Object::new)
+                    Object(one).checked_log2(),
+                    CheckedLog2::checked_log2(one).map(Object)
                 );
                 assert_eq!(CheckedLog2::checked_log2(two), Some(one));
                 assert_eq!(CheckedLog2::checked_log2(four), Some(two));
@@ -824,8 +824,8 @@ macro_rules! test_log_traits_float_nonnegative {
 
                 assert_eq!(CheckedLog10::checked_log10(one), Some(zero));
                 assert_eq!(
-                    Object::new(one).checked_log10(),
-                    CheckedLog10::checked_log10(one).map(Object::new)
+                    Object(one).checked_log10(),
+                    CheckedLog10::checked_log10(one).map(Object)
                 );
                 assert_eq!(CheckedLog10::checked_log10(ten), Some(one));
                 assert_eq!(CheckedLog10::checked_log10(zero), None);
@@ -840,8 +840,8 @@ macro_rules! test_log_traits_float_nonnegative {
 
                 assert_eq!(CheckedLog::checked_log(four, two), Some(two));
                 assert_eq!(
-                    Object::new(four).checked_log(two),
-                    CheckedLog::checked_log(four, two).map(Object::new)
+                    Object(four).checked_log(two),
+                    CheckedLog::checked_log(four, two).map(Object)
                 );
                 assert_eq!(CheckedLog::checked_log(zero, two), None);
             }
@@ -853,8 +853,8 @@ macro_rules! test_log_traits_float_nonnegative {
 
                 assert_eq!(CheckedLn1p::checked_ln_1p(zero), Some(zero));
                 assert_eq!(
-                    Object::new(zero).checked_ln_1p(),
-                    CheckedLn1p::checked_ln_1p(zero).map(Object::new)
+                    Object(zero).checked_ln_1p(),
+                    CheckedLn1p::checked_ln_1p(zero).map(Object)
                 );
                 assert!(CheckedLn1p::checked_ln_1p(one).unwrap() > zero);
                 assert_eq!(CheckedLn1p::checked_ln_1p(-one), None);
@@ -884,7 +884,7 @@ macro_rules! test_log_traits_float_negative {
 
                 let ln_half = Ln::ln(half);
 
-                assert_eq!(Object::new(half).ln(), Object::new(Ln::ln(half)));
+                assert_eq!(Object(half).ln(), Object(Ln::ln(half)));
                 assert!(ln_half < zero);
                 assert!(Abs::abs(ln_half + Ln::ln(two)) < sixteenth);
             }
@@ -898,7 +898,7 @@ macro_rules! test_log_traits_float_negative {
                 let quarter = one / four;
 
                 assert_eq!(Log2::log2(half), -one);
-                assert_eq!(Object::new(half).log2(), Object::new(Log2::log2(half)));
+                assert_eq!(Object(half).log2(), Object(Log2::log2(half)));
                 assert_eq!(Log2::log2(quarter), -two);
             }
 
@@ -909,7 +909,7 @@ macro_rules! test_log_traits_float_negative {
                 let tenth = one / ten;
 
                 assert_eq!(Log10::log10(tenth), -one);
-                assert_eq!(Object::new(tenth).log10(), Object::new(Log10::log10(tenth)));
+                assert_eq!(Object(tenth).log10(), Object(Log10::log10(tenth)));
             }
 
             #[test]
@@ -921,7 +921,7 @@ macro_rules! test_log_traits_float_negative {
                 let quarter = one / four;
 
                 assert_eq!(Log::log(half, two), -one);
-                assert_eq!(Object::new(half).log(two), Object::new(Log::log(half, two)));
+                assert_eq!(Object(half).log(two), Object(Log::log(half, two)));
                 assert_eq!(Log::log(quarter, two), -two);
                 assert_eq!(Log::log(half, four), -one / two);
             }
@@ -938,7 +938,7 @@ macro_rules! test_log_traits_float_negative {
 
                 let ln_1p = Ln1p::ln_1p(-half);
 
-                assert_eq!(Object::new(-half).ln_1p(), Object::new(Ln1p::ln_1p(-half)));
+                assert_eq!(Object(-half).ln_1p(), Object(Ln1p::ln_1p(-half)));
                 assert!(ln_1p < zero);
                 assert!(Abs::abs(ln_1p - Ln::ln(half)) < sixteenth);
             }
@@ -948,8 +948,8 @@ macro_rules! test_log_traits_float_negative {
                 let one = <$ty as AssocConstOne>::ONE;
 
                 assert_eq!(
-                    Object::new(-one).checked_ln(),
-                    CheckedLn::checked_ln(-one).map(Object::new)
+                    Object(-one).checked_ln(),
+                    CheckedLn::checked_ln(-one).map(Object)
                 );
                 assert_eq!(CheckedLn::checked_ln(-one), None);
             }
@@ -962,8 +962,8 @@ macro_rules! test_log_traits_float_negative {
 
                 assert_eq!(CheckedLog2::checked_log2(half), Some(-one));
                 assert_eq!(
-                    Object::new(half).checked_log2(),
-                    CheckedLog2::checked_log2(half).map(Object::new)
+                    Object(half).checked_log2(),
+                    CheckedLog2::checked_log2(half).map(Object)
                 );
                 assert_eq!(CheckedLog2::checked_log2(-one), None);
             }
@@ -976,8 +976,8 @@ macro_rules! test_log_traits_float_negative {
 
                 assert_eq!(CheckedLog10::checked_log10(tenth), Some(-one));
                 assert_eq!(
-                    Object::new(tenth).checked_log10(),
-                    CheckedLog10::checked_log10(tenth).map(Object::new)
+                    Object(tenth).checked_log10(),
+                    CheckedLog10::checked_log10(tenth).map(Object)
                 );
                 assert_eq!(CheckedLog10::checked_log10(-one), None);
             }
@@ -990,8 +990,8 @@ macro_rules! test_log_traits_float_negative {
 
                 assert_eq!(CheckedLog::checked_log(half, two), Some(-one));
                 assert_eq!(
-                    Object::new(half).checked_log(two),
-                    CheckedLog::checked_log(half, two).map(Object::new)
+                    Object(half).checked_log(two),
+                    CheckedLog::checked_log(half, two).map(Object)
                 );
                 assert_eq!(CheckedLog::checked_log(-one, two), None);
             }
@@ -1004,8 +1004,8 @@ macro_rules! test_log_traits_float_negative {
                 let half = one / two;
 
                 assert_eq!(
-                    Object::new(-half).checked_ln_1p(),
-                    CheckedLn1p::checked_ln_1p(-half).map(Object::new)
+                    Object(-half).checked_ln_1p(),
+                    CheckedLn1p::checked_ln_1p(-half).map(Object)
                 );
                 assert!(CheckedLn1p::checked_ln_1p(-half).unwrap() < zero);
                 assert_eq!(CheckedLn1p::checked_ln_1p(-two), None);
@@ -1140,7 +1140,7 @@ macro_rules! test_ilog_traits_nonnegative {
                 let eight = four + four;
 
                 assert_eq!(Ilog2::ilog2(one), 0);
-                assert_eq!(Object::new(one).ilog2(), Object::new(Ilog2::ilog2(one)));
+                assert_eq!(Object(one).ilog2(), Object(Ilog2::ilog2(one)));
                 assert_eq!(Ilog2::ilog2(two), 1);
                 assert_eq!(Ilog2::ilog2(three), 1);
                 assert_eq!(Ilog2::ilog2(four), 2);
@@ -1154,7 +1154,7 @@ macro_rules! test_ilog_traits_nonnegative {
                 let hundred = ten * ten;
 
                 assert_eq!(Ilog10::ilog10(one), 0);
-                assert_eq!(Object::new(one).ilog10(), Object::new(Ilog10::ilog10(one)));
+                assert_eq!(Object(one).ilog10(), Object(Ilog10::ilog10(one)));
                 assert_eq!(Ilog10::ilog10(ten), 1);
                 assert_eq!(Ilog10::ilog10(hundred), 2);
             }
@@ -1168,10 +1168,7 @@ macro_rules! test_ilog_traits_nonnegative {
                 let eight = four + four;
 
                 assert_eq!(Ilog::ilog(one, two), 0);
-                assert_eq!(
-                    Object::new(one).ilog(two),
-                    Object::new(Ilog::ilog(one, two))
-                );
+                assert_eq!(Object(one).ilog(two), Object(Ilog::ilog(one, two)));
                 assert_eq!(Ilog::ilog(two, two), 1);
                 assert_eq!(Ilog::ilog(three, two), 1);
                 assert_eq!(Ilog::ilog(four, two), 2);
@@ -1188,8 +1185,8 @@ macro_rules! test_ilog_traits_nonnegative {
 
                 assert_eq!(CheckedIlog2::checked_ilog2(one), Some(0));
                 assert_eq!(
-                    Object::new(one).checked_ilog2(),
-                    CheckedIlog2::checked_ilog2(one).map(Object::new)
+                    Object(one).checked_ilog2(),
+                    CheckedIlog2::checked_ilog2(one).map(Object)
                 );
                 assert_eq!(CheckedIlog2::checked_ilog2(two), Some(1));
                 assert_eq!(CheckedIlog2::checked_ilog2(four), Some(2));
@@ -1204,8 +1201,8 @@ macro_rules! test_ilog_traits_nonnegative {
 
                 assert_eq!(CheckedIlog10::checked_ilog10(one), Some(0));
                 assert_eq!(
-                    Object::new(one).checked_ilog10(),
-                    CheckedIlog10::checked_ilog10(one).map(Object::new)
+                    Object(one).checked_ilog10(),
+                    CheckedIlog10::checked_ilog10(one).map(Object)
                 );
                 assert_eq!(CheckedIlog10::checked_ilog10(ten), Some(1));
                 assert_eq!(CheckedIlog10::checked_ilog10(zero), None);
@@ -1220,8 +1217,8 @@ macro_rules! test_ilog_traits_nonnegative {
 
                 assert_eq!(CheckedIlog::checked_ilog(eight, two), Some(3));
                 assert_eq!(
-                    Object::new(eight).checked_ilog(two),
-                    CheckedIlog::checked_ilog(eight, two).map(Object::new)
+                    Object(eight).checked_ilog(two),
+                    CheckedIlog::checked_ilog(eight, two).map(Object)
                 );
                 assert_eq!(CheckedIlog::checked_ilog(zero, two), None);
                 assert_eq!(CheckedIlog::checked_ilog(two, one), None);
@@ -1243,8 +1240,8 @@ macro_rules! test_ilog_traits_negative {
                 let one = <$ty as AssocConstOne>::ONE;
 
                 assert_eq!(
-                    Object::new(-one).checked_ilog2(),
-                    CheckedIlog2::checked_ilog2(-one).map(Object::new)
+                    Object(-one).checked_ilog2(),
+                    CheckedIlog2::checked_ilog2(-one).map(Object)
                 );
                 assert_eq!(CheckedIlog2::checked_ilog2(-one), None);
             }
@@ -1254,8 +1251,8 @@ macro_rules! test_ilog_traits_negative {
                 let one = <$ty as AssocConstOne>::ONE;
 
                 assert_eq!(
-                    Object::new(-one).checked_ilog10(),
-                    CheckedIlog10::checked_ilog10(-one).map(Object::new)
+                    Object(-one).checked_ilog10(),
+                    CheckedIlog10::checked_ilog10(-one).map(Object)
                 );
                 assert_eq!(CheckedIlog10::checked_ilog10(-one), None);
             }
@@ -1266,8 +1263,8 @@ macro_rules! test_ilog_traits_negative {
                 let two = one + one;
 
                 assert_eq!(
-                    Object::new(-one).checked_ilog(two),
-                    CheckedIlog::checked_ilog(-one, two).map(Object::new)
+                    Object(-one).checked_ilog(two),
+                    CheckedIlog::checked_ilog(-one, two).map(Object)
                 );
                 assert_eq!(CheckedIlog::checked_ilog(-one, two), None);
             }

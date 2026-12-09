@@ -79,7 +79,7 @@ macro_rules! test_cmp0_trait_nonnegative {
                 assert_eq!(Cmp0::cmp0(&one), Ordering::Greater);
                 assert_eq!(Cmp0::cmp0(&two), Ordering::Greater);
 
-                assert_eq!(Object::new(two).cmp0(), Cmp0::cmp0(&two));
+                assert_eq!(Object(two).cmp0(), Cmp0::cmp0(&two));
             }
         }
     };
@@ -101,7 +101,7 @@ macro_rules! test_cmp0_trait_negative {
                 assert_eq!(Cmp0::cmp0(&-one), Ordering::Less);
                 assert_eq!(Cmp0::cmp0(&-two), Ordering::Less);
 
-                assert_eq!(Object::new(-two).cmp0(), Cmp0::cmp0(&-two));
+                assert_eq!(Object(-two).cmp0(), Cmp0::cmp0(&-two));
             }
         }
     };
@@ -513,7 +513,7 @@ macro_rules! test_nanmin_nanmax_ord_traits_nonnegative {
                 assert_eq!(NanminOrd::nanmin_cmp(&four, &two), Ordering::Greater);
 
                 assert_eq!(
-                    Object::new(zero).nanmin_cmp(&Object::new(one)),
+                    Object(zero).nanmin_cmp(&Object(one)),
                     NanminOrd::nanmin_cmp(&zero, &one)
                 );
             }
@@ -539,7 +539,7 @@ macro_rules! test_nanmin_nanmax_ord_traits_nonnegative {
                 assert_eq!(NanmaxOrd::nanmax_cmp(&four, &two), Ordering::Greater);
 
                 assert_eq!(
-                    Object::new(zero).nanmax_cmp(&Object::new(one)),
+                    Object(zero).nanmax_cmp(&Object(one)),
                     NanmaxOrd::nanmax_cmp(&zero, &one)
                 );
             }
@@ -563,7 +563,7 @@ macro_rules! test_nanmin_nanmax_ord_traits_nonnegative {
                 assert!(!NanminPartialOrd::nanmin_ge(&one, &two));
 
                 assert_eq!(
-                    Object::new(zero).nanmin_lt(&Object::new(one)),
+                    Object(zero).nanmin_lt(&Object(one)),
                     NanminPartialOrd::nanmin_lt(&zero, &one)
                 );
             }
@@ -587,7 +587,7 @@ macro_rules! test_nanmin_nanmax_ord_traits_nonnegative {
                 assert!(!NanmaxPartialOrd::nanmax_ge(&one, &two));
 
                 assert_eq!(
-                    Object::new(zero).nanmax_lt(&Object::new(one)),
+                    Object(zero).nanmax_lt(&Object(one)),
                     NanmaxPartialOrd::nanmax_lt(&zero, &one)
                 );
             }
@@ -611,7 +611,7 @@ macro_rules! test_nanmin_nanmax_ord_traits_nonnegative {
                 );
 
                 assert_eq!(
-                    Object::new(zero).nanmin_partial_cmp(&Object::new(one)),
+                    Object(zero).nanmin_partial_cmp(&Object(one)),
                     NanminPartialOrd::nanmin_partial_cmp(&zero, &one)
                 );
             }
@@ -635,7 +635,7 @@ macro_rules! test_nanmin_nanmax_ord_traits_nonnegative {
                 );
 
                 assert_eq!(
-                    Object::new(zero).nanmax_partial_cmp(&Object::new(one)),
+                    Object(zero).nanmax_partial_cmp(&Object(one)),
                     NanmaxPartialOrd::nanmax_partial_cmp(&zero, &one)
                 );
             }
@@ -672,7 +672,7 @@ macro_rules! test_nanmin_nanmax_ord_traits_negative {
                 assert_eq!(NanminOrd::nanmin_cmp(&one, &(-one)), Ordering::Greater);
 
                 assert_eq!(
-                    Object::new(-two).nanmin_cmp(&Object::new(-one)),
+                    Object(-two).nanmin_cmp(&Object(-one)),
                     NanminOrd::nanmin_cmp(&(-two), &(-one))
                 );
             }
@@ -696,7 +696,7 @@ macro_rules! test_nanmin_nanmax_ord_traits_negative {
                 assert_eq!(NanmaxOrd::nanmax_cmp(&one, &(-one)), Ordering::Greater);
 
                 assert_eq!(
-                    Object::new(-two).nanmax_cmp(&Object::new(-one)),
+                    Object(-two).nanmax_cmp(&Object(-one)),
                     NanmaxOrd::nanmax_cmp(&(-two), &(-one))
                 );
             }
@@ -719,7 +719,7 @@ macro_rules! test_nanmin_nanmax_ord_traits_negative {
                 assert!(!NanminPartialOrd::nanmin_ge(&(-one), &one));
 
                 assert_eq!(
-                    Object::new(-two).nanmin_lt(&Object::new(-one)),
+                    Object(-two).nanmin_lt(&Object(-one)),
                     NanminPartialOrd::nanmin_lt(&(-two), &(-one))
                 );
             }
@@ -742,7 +742,7 @@ macro_rules! test_nanmin_nanmax_ord_traits_negative {
                 assert!(!NanmaxPartialOrd::nanmax_ge(&(-one), &one));
 
                 assert_eq!(
-                    Object::new(-two).nanmax_lt(&Object::new(-one)),
+                    Object(-two).nanmax_lt(&Object(-one)),
                     NanmaxPartialOrd::nanmax_lt(&(-two), &(-one))
                 );
             }
@@ -779,7 +779,7 @@ macro_rules! test_nan_for_nanmin_nanmax_ord_traits {
                 assert_eq!(NanminOrd::nanmin_cmp(&infinity, &nan), Ordering::Greater);
 
                 assert_eq!(
-                    Object::new(nan).nanmin_cmp(&Object::new(zero)),
+                    Object(nan).nanmin_cmp(&Object(zero)),
                     NanminOrd::nanmin_cmp(&nan, &zero)
                 );
             }
@@ -803,7 +803,7 @@ macro_rules! test_nan_for_nanmin_nanmax_ord_traits {
                 assert_eq!(NanmaxOrd::nanmax_cmp(&infinity, &nan), Ordering::Less);
 
                 assert_eq!(
-                    Object::new(nan).nanmax_cmp(&Object::new(zero)),
+                    Object(nan).nanmax_cmp(&Object(zero)),
                     NanmaxOrd::nanmax_cmp(&nan, &zero)
                 );
             }
@@ -825,7 +825,7 @@ macro_rules! test_nan_for_nanmin_nanmax_ord_traits {
                 assert!(!NanminPartialOrd::nanmin_gt(&nan, &zero));
 
                 assert_eq!(
-                    Object::new(nan).nanmin_lt(&Object::new(zero)),
+                    Object(nan).nanmin_lt(&Object(zero)),
                     NanminPartialOrd::nanmin_lt(&nan, &zero)
                 );
             }
@@ -848,7 +848,7 @@ macro_rules! test_nan_for_nanmin_nanmax_ord_traits {
                 assert!(!NanmaxPartialOrd::nanmax_gt(&zero, &nan));
 
                 assert_eq!(
-                    Object::new(zero).nanmax_lt(&Object::new(nan)),
+                    Object(zero).nanmax_lt(&Object(nan)),
                     NanmaxPartialOrd::nanmax_lt(&zero, &nan)
                 );
             }
@@ -904,7 +904,7 @@ macro_rules! test_nanfix_eq_traits_nonnegative {
                 assert!(!NanfixPartialEq::nanfix_eq(&two, &four));
 
                 assert_eq!(
-                    Object::new(two).nanfix_eq(&Object::new(two)),
+                    Object(two).nanfix_eq(&Object(two)),
                     NanfixPartialEq::nanfix_eq(&two, &two)
                 );
             }
@@ -926,7 +926,7 @@ macro_rules! test_nanfix_eq_traits_nonnegative {
                 assert!(NanfixPartialEq::nanfix_ne(&two, &four));
 
                 assert_eq!(
-                    Object::new(two).nanfix_ne(&Object::new(four)),
+                    Object(two).nanfix_ne(&Object(four)),
                     NanfixPartialEq::nanfix_ne(&two, &four)
                 );
             }
@@ -957,7 +957,7 @@ macro_rules! test_nanfix_eq_traits_negative {
                 assert!(!NanfixPartialEq::nanfix_eq(&(-one), &one));
 
                 assert_eq!(
-                    Object::new(-two).nanfix_eq(&Object::new(-two)),
+                    Object(-two).nanfix_eq(&Object(-two)),
                     NanfixPartialEq::nanfix_eq(&(-two), &(-two))
                 );
             }
@@ -977,7 +977,7 @@ macro_rules! test_nanfix_eq_traits_negative {
                 assert!(NanfixPartialEq::nanfix_ne(&(-one), &one));
 
                 assert_eq!(
-                    Object::new(-two).nanfix_ne(&Object::new(-four)),
+                    Object(-two).nanfix_ne(&Object(-four)),
                     NanfixPartialEq::nanfix_ne(&(-two), &(-four))
                 );
             }
@@ -1021,7 +1021,7 @@ macro_rules! test_nanfix_eq_traits_nan {
                 assert!(!NanfixPartialEq::nanfix_eq(&zero, &nan));
 
                 assert_eq!(
-                    Object::new(nan).nanfix_eq(&Object::new(nan)),
+                    Object(nan).nanfix_eq(&Object(nan)),
                     NanfixPartialEq::nanfix_eq(&nan, &nan)
                 );
             }
@@ -1037,7 +1037,7 @@ macro_rules! test_nanfix_eq_traits_nan {
                 assert!(NanfixPartialEq::nanfix_ne(&zero, &nan));
 
                 assert_eq!(
-                    Object::new(nan).nanfix_ne(&Object::new(zero)),
+                    Object(nan).nanfix_ne(&Object(zero)),
                     NanfixPartialEq::nanfix_ne(&nan, &zero)
                 );
             }

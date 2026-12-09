@@ -290,7 +290,7 @@ macro_rules! test_exp_traits_nonnegative {
                 let two = one + one;
 
                 assert_eq!(Exp::exp(zero), one);
-                assert_eq!(Object::new(zero).exp(), Object::new(Exp::exp(zero)));
+                assert_eq!(Object(zero).exp(), Object(Exp::exp(zero)));
 
                 let e = Exp::exp(one);
 
@@ -306,7 +306,7 @@ macro_rules! test_exp_traits_nonnegative {
                 let four = two + two;
 
                 assert_eq!(Exp2::exp2(zero), one);
-                assert_eq!(Object::new(zero).exp2(), Object::new(Exp2::exp2(zero)));
+                assert_eq!(Object(zero).exp2(), Object(Exp2::exp2(zero)));
                 assert_eq!(Exp2::exp2(one), two);
                 assert_eq!(Exp2::exp2(two), four);
             }
@@ -321,7 +321,7 @@ macro_rules! test_exp_traits_nonnegative {
                 let sixteenth = one / sixteen;
 
                 assert_eq!(ExpM1::exp_m1(zero), zero);
-                assert_eq!(Object::new(zero).exp_m1(), Object::new(ExpM1::exp_m1(zero)));
+                assert_eq!(Object(zero).exp_m1(), Object(ExpM1::exp_m1(zero)));
 
                 let e_m1 = ExpM1::exp_m1(one);
 
@@ -338,8 +338,8 @@ macro_rules! test_exp_traits_nonnegative {
 
                 assert_eq!(CheckedExp::checked_exp(zero), Some(one));
                 assert_eq!(
-                    Object::new(zero).checked_exp(),
-                    CheckedExp::checked_exp(zero).map(Object::new)
+                    Object(zero).checked_exp(),
+                    CheckedExp::checked_exp(zero).map(Object)
                 );
 
                 let e = CheckedExp::checked_exp(one).unwrap();
@@ -362,8 +362,8 @@ macro_rules! test_exp_traits_nonnegative {
 
                 assert_eq!(CheckedExp2::checked_exp2(zero), Some(one));
                 assert_eq!(
-                    Object::new(zero).checked_exp2(),
-                    CheckedExp2::checked_exp2(zero).map(Object::new)
+                    Object(zero).checked_exp2(),
+                    CheckedExp2::checked_exp2(zero).map(Object)
                 );
                 assert_eq!(CheckedExp2::checked_exp2(one), Some(two));
                 assert_eq!(CheckedExp2::checked_exp2(two), Some(four));
@@ -382,8 +382,8 @@ macro_rules! test_exp_traits_nonnegative {
 
                 assert_eq!(CheckedExpM1::checked_exp_m1(zero), Some(zero));
                 assert_eq!(
-                    Object::new(zero).checked_exp_m1(),
-                    CheckedExpM1::checked_exp_m1(zero).map(Object::new)
+                    Object(zero).checked_exp_m1(),
+                    CheckedExpM1::checked_exp_m1(zero).map(Object)
                 );
 
                 let e_m1 = CheckedExpM1::checked_exp_m1(one).unwrap();
@@ -420,7 +420,7 @@ macro_rules! test_exp_traits_negative {
 
                 let inv_e = Exp::exp(-one);
 
-                assert_eq!(Object::new(-one).exp(), Object::new(Exp::exp(-one)));
+                assert_eq!(Object(-one).exp(), Object(Exp::exp(-one)));
                 assert!(inv_e > zero);
                 assert!(inv_e < one);
                 assert!(Abs::abs(inv_e * Exp::exp(one) - one) < sixteenth);
@@ -435,7 +435,7 @@ macro_rules! test_exp_traits_negative {
                 let quarter = one / four;
 
                 assert_eq!(Exp2::exp2(-one), half);
-                assert_eq!(Object::new(-one).exp2(), Object::new(Exp2::exp2(-one)));
+                assert_eq!(Object(-one).exp2(), Object(Exp2::exp2(-one)));
                 assert_eq!(Exp2::exp2(-two), quarter);
             }
 
@@ -450,7 +450,7 @@ macro_rules! test_exp_traits_negative {
 
                 let inv_e_m1 = ExpM1::exp_m1(-one);
 
-                assert_eq!(Object::new(-one).exp_m1(), Object::new(ExpM1::exp_m1(-one)));
+                assert_eq!(Object(-one).exp_m1(), Object(ExpM1::exp_m1(-one)));
                 assert!(inv_e_m1 < zero);
                 assert!(inv_e_m1 > -one);
                 assert!(Abs::abs((inv_e_m1 + one) - Exp::exp(-one)) < sixteenth);
@@ -464,8 +464,8 @@ macro_rules! test_exp_traits_negative {
                 let inv_e = CheckedExp::checked_exp(-one).unwrap();
 
                 assert_eq!(
-                    Object::new(-one).checked_exp(),
-                    CheckedExp::checked_exp(-one).map(Object::new)
+                    Object(-one).checked_exp(),
+                    CheckedExp::checked_exp(-one).map(Object)
                 );
                 assert!(inv_e > zero);
                 assert!(inv_e < one);
@@ -481,8 +481,8 @@ macro_rules! test_exp_traits_negative {
 
                 assert_eq!(CheckedExp2::checked_exp2(-one), Some(half));
                 assert_eq!(
-                    Object::new(-one).checked_exp2(),
-                    CheckedExp2::checked_exp2(-one).map(Object::new)
+                    Object(-one).checked_exp2(),
+                    CheckedExp2::checked_exp2(-one).map(Object)
                 );
                 assert_eq!(CheckedExp2::checked_exp2(-two), Some(quarter));
             }
@@ -495,8 +495,8 @@ macro_rules! test_exp_traits_negative {
                 let inv_e_m1 = CheckedExpM1::checked_exp_m1(-one).unwrap();
 
                 assert_eq!(
-                    Object::new(-one).checked_exp_m1(),
-                    CheckedExpM1::checked_exp_m1(-one).map(Object::new)
+                    Object(-one).checked_exp_m1(),
+                    CheckedExpM1::checked_exp_m1(-one).map(Object)
                 );
                 assert!(inv_e_m1 < zero);
                 assert!(inv_e_m1 > -one);

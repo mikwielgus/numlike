@@ -142,8 +142,8 @@ macro_rules! test_checked_bitshift_traits_int_nonnegative {
                 assert_eq!(CheckedShl::checked_shl(one, 2), Some(four));
                 assert_eq!(CheckedShl::checked_shl(one, <$ty>::BITS), None);
                 assert_eq!(
-                    Object::new(one).checked_shl(1),
-                    CheckedShl::checked_shl(one, 1).map(Object::new)
+                    Object(one).checked_shl(1),
+                    CheckedShl::checked_shl(one, 1).map(Object)
                 );
             }
 
@@ -161,8 +161,8 @@ macro_rules! test_checked_bitshift_traits_int_nonnegative {
                 assert_eq!(CheckedShr::checked_shr(four, 2), Some(one));
                 assert_eq!(CheckedShr::checked_shr(one, <$ty>::BITS), None);
                 assert_eq!(
-                    Object::new(four).checked_shr(2),
-                    CheckedShr::checked_shr(four, 2).map(Object::new)
+                    Object(four).checked_shr(2),
+                    CheckedShr::checked_shr(four, 2).map(Object)
                 );
             }
         }
@@ -187,8 +187,8 @@ macro_rules! test_checked_bitshift_traits_int_negative {
                 assert_eq!(CheckedShl::checked_shl(-two, 1), Some(-four));
                 assert_eq!(CheckedShl::checked_shl(-one, <$ty>::BITS), None);
                 assert_eq!(
-                    Object::new(-one).checked_shl(1),
-                    CheckedShl::checked_shl(-one, 1).map(Object::new)
+                    Object(-one).checked_shl(1),
+                    CheckedShl::checked_shl(-one, 1).map(Object)
                 );
             }
 
@@ -203,8 +203,8 @@ macro_rules! test_checked_bitshift_traits_int_negative {
                 assert_eq!(CheckedShr::checked_shr(-four, 2), Some(-one));
                 assert_eq!(CheckedShr::checked_shr(-one, <$ty>::BITS), None);
                 assert_eq!(
-                    Object::new(-four).checked_shr(2),
-                    CheckedShr::checked_shr(-four, 2).map(Object::new)
+                    Object(-four).checked_shr(2),
+                    CheckedShr::checked_shr(-four, 2).map(Object)
                 );
             }
         }

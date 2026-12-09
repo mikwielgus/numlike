@@ -164,8 +164,8 @@ macro_rules! test_wrapping_bitshift_traits_int_nonnegative {
                 assert_eq!(WrappingShl::wrapping_shl(one, 2), four);
                 assert_eq!(WrappingShl::wrapping_shl(one, <$ty>::BITS), one);
                 assert_eq!(
-                    Object::new(one).wrapping_shl(1),
-                    Object::new(WrappingShl::wrapping_shl(one, 1))
+                    Object(one).wrapping_shl(1),
+                    Object(WrappingShl::wrapping_shl(one, 1))
                 );
             }
 
@@ -183,8 +183,8 @@ macro_rules! test_wrapping_bitshift_traits_int_nonnegative {
                 assert_eq!(WrappingShr::wrapping_shr(four, 2), one);
                 assert_eq!(WrappingShr::wrapping_shr(one, <$ty>::BITS), one);
                 assert_eq!(
-                    Object::new(four).wrapping_shr(2),
-                    Object::new(WrappingShr::wrapping_shr(four, 2))
+                    Object(four).wrapping_shr(2),
+                    Object(WrappingShr::wrapping_shr(four, 2))
                 );
             }
         }
@@ -209,8 +209,8 @@ macro_rules! test_wrapping_bitshift_traits_int_negative {
                 assert_eq!(WrappingShl::wrapping_shl(-two, 1), -four);
                 assert_eq!(WrappingShl::wrapping_shl(-one, <$ty>::BITS), -one);
                 assert_eq!(
-                    Object::new(-one).wrapping_shl(1),
-                    Object::new(WrappingShl::wrapping_shl(-one, 1))
+                    Object(-one).wrapping_shl(1),
+                    Object(WrappingShl::wrapping_shl(-one, 1))
                 );
             }
 
@@ -225,8 +225,8 @@ macro_rules! test_wrapping_bitshift_traits_int_negative {
                 assert_eq!(WrappingShr::wrapping_shr(-four, 2), -one);
                 assert_eq!(WrappingShr::wrapping_shr(-one, <$ty>::BITS), -one);
                 assert_eq!(
-                    Object::new(-four).wrapping_shr(2),
-                    Object::new(WrappingShr::wrapping_shr(-four, 2))
+                    Object(-four).wrapping_shr(2),
+                    Object(WrappingShr::wrapping_shr(-four, 2))
                 );
             }
         }

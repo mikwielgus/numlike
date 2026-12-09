@@ -322,8 +322,8 @@ macro_rules! test_round_traits_nonnegative {
                 assert_eq!(Round::round(two_and_half), two + one);
 
                 assert_eq!(
-                    Object::new(one_and_half).round(),
-                    Object::new(Round::round(one_and_half))
+                    Object(one_and_half).round(),
+                    Object(Round::round(one_and_half))
                 );
             }
 
@@ -346,8 +346,8 @@ macro_rules! test_round_traits_nonnegative {
                 assert_eq!(Trunc::trunc(two_and_half), two);
 
                 assert_eq!(
-                    Object::new(one_and_half).trunc(),
-                    Object::new(Trunc::trunc(one_and_half))
+                    Object(one_and_half).trunc(),
+                    Object(Trunc::trunc(one_and_half))
                 );
             }
 
@@ -370,8 +370,8 @@ macro_rules! test_round_traits_nonnegative {
                 assert_eq!(RoundTiesEven::round_ties_even(two_and_half), two);
 
                 assert_eq!(
-                    Object::new(one_and_half).round_ties_even(),
-                    Object::new(RoundTiesEven::round_ties_even(one_and_half))
+                    Object(one_and_half).round_ties_even(),
+                    Object(RoundTiesEven::round_ties_even(one_and_half))
                 );
             }
 
@@ -394,8 +394,8 @@ macro_rules! test_round_traits_nonnegative {
                 assert_eq!(Floor::floor(two_and_half), two);
 
                 assert_eq!(
-                    Object::new(one_and_half).floor(),
-                    Object::new(Floor::floor(one_and_half))
+                    Object(one_and_half).floor(),
+                    Object(Floor::floor(one_and_half))
                 );
             }
 
@@ -418,8 +418,8 @@ macro_rules! test_round_traits_nonnegative {
                 assert_eq!(Ceil::ceil(two_and_half), two + one);
 
                 assert_eq!(
-                    Object::new(one_and_half).ceil(),
-                    Object::new(Ceil::ceil(one_and_half))
+                    Object(one_and_half).ceil(),
+                    Object(Ceil::ceil(one_and_half))
                 );
             }
         }
@@ -450,8 +450,8 @@ macro_rules! test_round_traits_negative {
                 assert_eq!(Round::round(-two_and_half), -(two + one));
 
                 assert_eq!(
-                    Object::new(-one_and_half).round(),
-                    Object::new(Round::round(-one_and_half))
+                    Object(-one_and_half).round(),
+                    Object(Round::round(-one_and_half))
                 );
             }
 
@@ -470,8 +470,8 @@ macro_rules! test_round_traits_negative {
                 assert_eq!(Trunc::trunc(-two_and_half), -two);
 
                 assert_eq!(
-                    Object::new(-one_and_half).trunc(),
-                    Object::new(Trunc::trunc(-one_and_half))
+                    Object(-one_and_half).trunc(),
+                    Object(Trunc::trunc(-one_and_half))
                 );
             }
 
@@ -493,8 +493,8 @@ macro_rules! test_round_traits_negative {
                 assert_eq!(RoundTiesEven::round_ties_even(-two_and_half), -two);
 
                 assert_eq!(
-                    Object::new(-one_and_half).round_ties_even(),
-                    Object::new(RoundTiesEven::round_ties_even(-one_and_half))
+                    Object(-one_and_half).round_ties_even(),
+                    Object(RoundTiesEven::round_ties_even(-one_and_half))
                 );
             }
 
@@ -513,8 +513,8 @@ macro_rules! test_round_traits_negative {
                 assert_eq!(Floor::floor(-two_and_half), -(two + one));
 
                 assert_eq!(
-                    Object::new(-one_and_half).floor(),
-                    Object::new(Floor::floor(-one_and_half))
+                    Object(-one_and_half).floor(),
+                    Object(Floor::floor(-one_and_half))
                 );
             }
 
@@ -533,8 +533,8 @@ macro_rules! test_round_traits_negative {
                 assert_eq!(Ceil::ceil(-two_and_half), -two);
 
                 assert_eq!(
-                    Object::new(-one_and_half).ceil(),
-                    Object::new(Ceil::ceil(-one_and_half))
+                    Object(-one_and_half).ceil(),
+                    Object(Ceil::ceil(-one_and_half))
                 );
             }
         }

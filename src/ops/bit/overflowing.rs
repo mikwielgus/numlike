@@ -158,10 +158,10 @@ macro_rules! test_overflowing_bitshift_traits_int_nonnegative {
                     OverflowingShl::overflowing_shl(one, <$ty>::BITS),
                     (one, true)
                 );
-                assert_eq!(Object::new(one).overflowing_shl(1), {
+                assert_eq!(Object(one).overflowing_shl(1), {
                     let (value, overflow) = OverflowingShl::overflowing_shl(one, 1);
 
-                    (Object::new(value), overflow)
+                    (Object(value), overflow)
                 });
             }
 
@@ -181,10 +181,10 @@ macro_rules! test_overflowing_bitshift_traits_int_nonnegative {
                     OverflowingShr::overflowing_shr(one, <$ty>::BITS),
                     (one, true)
                 );
-                assert_eq!(Object::new(four).overflowing_shr(2), {
+                assert_eq!(Object(four).overflowing_shr(2), {
                     let (value, overflow) = OverflowingShr::overflowing_shr(four, 2);
 
-                    (Object::new(value), overflow)
+                    (Object(value), overflow)
                 });
             }
         }
@@ -211,10 +211,10 @@ macro_rules! test_overflowing_bitshift_traits_int_negative {
                     OverflowingShl::overflowing_shl(-one, <$ty>::BITS),
                     (-one, true)
                 );
-                assert_eq!(Object::new(-one).overflowing_shl(1), {
+                assert_eq!(Object(-one).overflowing_shl(1), {
                     let (value, overflow) = OverflowingShl::overflowing_shl(-one, 1);
 
-                    (Object::new(value), overflow)
+                    (Object(value), overflow)
                 });
             }
 
@@ -231,10 +231,10 @@ macro_rules! test_overflowing_bitshift_traits_int_negative {
                     OverflowingShr::overflowing_shr(-one, <$ty>::BITS),
                     (-one, true)
                 );
-                assert_eq!(Object::new(-four).overflowing_shr(2), {
+                assert_eq!(Object(-four).overflowing_shr(2), {
                     let (value, overflow) = OverflowingShr::overflowing_shr(-four, 2);
 
-                    (Object::new(value), overflow)
+                    (Object(value), overflow)
                 });
             }
         }

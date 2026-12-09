@@ -100,8 +100,8 @@ macro_rules! test_plain_bitshift_traits_int_nonnegative {
                 assert_eq!(Shl::shl(two, one), four);
                 assert_eq!(Shl::shl(one, two), four);
                 assert_eq!(
-                    Shl::shl(Object::new(one), Object::new(one)),
-                    Object::new(Shl::shl(one, one))
+                    Shl::shl(Object(one), Object(one)),
+                    Object(Shl::shl(one, one))
                 );
             }
 
@@ -118,8 +118,8 @@ macro_rules! test_plain_bitshift_traits_int_nonnegative {
                 assert_eq!(Shr::shr(four, one), two);
                 assert_eq!(Shr::shr(four, two), one);
                 assert_eq!(
-                    Shr::shr(Object::new(four), Object::new(two)),
-                    Object::new(Shr::shr(four, two))
+                    Shr::shr(Object(four), Object(two)),
+                    Object(Shr::shr(four, two))
                 );
             }
 
@@ -136,11 +136,11 @@ macro_rules! test_plain_bitshift_traits_int_nonnegative {
                 ShlAssign::shl_assign(&mut value, one);
                 assert_eq!(value, four);
 
-                let mut object_value = Object::new(one);
+                let mut object_value = Object(one);
 
-                ShlAssign::shl_assign(&mut object_value, Object::new(one));
+                ShlAssign::shl_assign(&mut object_value, Object(one));
 
-                assert_eq!(object_value, Object::new(two));
+                assert_eq!(object_value, Object(two));
             }
 
             #[test]
@@ -156,11 +156,11 @@ macro_rules! test_plain_bitshift_traits_int_nonnegative {
                 ShrAssign::shr_assign(&mut value, one);
                 assert_eq!(value, one);
 
-                let mut object_value = Object::new(four);
+                let mut object_value = Object(four);
 
-                ShrAssign::shr_assign(&mut object_value, Object::new(one));
+                ShrAssign::shr_assign(&mut object_value, Object(one));
 
-                assert_eq!(object_value, Object::new(two));
+                assert_eq!(object_value, Object(two));
             }
         }
     };
@@ -184,8 +184,8 @@ macro_rules! test_plain_bitshift_traits_int_negative {
                 assert_eq!(Shl::shl(-one, one), -two);
                 assert_eq!(Shl::shl(-two, one), -four);
                 assert_eq!(
-                    Shl::shl(Object::new(-one), Object::new(one)),
-                    Object::new(Shl::shl(-one, one))
+                    Shl::shl(Object(-one), Object(one)),
+                    Object(Shl::shl(-one, one))
                 );
             }
 
@@ -199,8 +199,8 @@ macro_rules! test_plain_bitshift_traits_int_negative {
                 assert_eq!(Shr::shr(-four, one), -two);
                 assert_eq!(Shr::shr(-four, two), -one);
                 assert_eq!(
-                    Shr::shr(Object::new(-four), Object::new(two)),
-                    Object::new(Shr::shr(-four, two))
+                    Shr::shr(Object(-four), Object(two)),
+                    Object(Shr::shr(-four, two))
                 );
             }
 
@@ -217,11 +217,11 @@ macro_rules! test_plain_bitshift_traits_int_negative {
                 ShlAssign::shl_assign(&mut value, one);
                 assert_eq!(value, -four);
 
-                let mut object_value = Object::new(-one);
+                let mut object_value = Object(-one);
 
-                ShlAssign::shl_assign(&mut object_value, Object::new(one));
+                ShlAssign::shl_assign(&mut object_value, Object(one));
 
-                assert_eq!(object_value, Object::new(-two));
+                assert_eq!(object_value, Object(-two));
             }
 
             #[test]
@@ -237,11 +237,11 @@ macro_rules! test_plain_bitshift_traits_int_negative {
                 ShrAssign::shr_assign(&mut value, one);
                 assert_eq!(value, -one);
 
-                let mut object_value = Object::new(-four);
+                let mut object_value = Object(-four);
 
-                ShrAssign::shr_assign(&mut object_value, Object::new(one));
+                ShrAssign::shr_assign(&mut object_value, Object(one));
 
-                assert_eq!(object_value, Object::new(-two));
+                assert_eq!(object_value, Object(-two));
             }
         }
     };

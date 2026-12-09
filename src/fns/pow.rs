@@ -168,7 +168,7 @@ macro_rules! test_pow_traits_for_int_nonnegative {
                 assert_eq!(Pow::pow(two, 2u16), four);
                 assert_eq!(Pow::pow(two, 2u32), four);
 
-                assert_eq!(Object::new(two).pow(3u8), Object::new(Pow::pow(two, 3u8)));
+                assert_eq!(Object(two).pow(3u8), Object(Pow::pow(two, 3u8)));
             }
 
             #[test]
@@ -191,8 +191,8 @@ macro_rules! test_pow_traits_for_int_nonnegative {
                 assert_eq!(CheckedPow::checked_pow(two, 128u8), None);
 
                 assert_eq!(
-                    Object::new(two).checked_pow(3u8),
-                    CheckedPow::checked_pow(two, 3u8).map(Object::new)
+                    Object(two).checked_pow(3u8),
+                    CheckedPow::checked_pow(two, 3u8).map(Object)
                 );
             }
         }
@@ -223,7 +223,7 @@ macro_rules! test_pow_traits_for_int_negative {
                 assert_eq!(Pow::pow(-two, 2u16), four);
                 assert_eq!(Pow::pow(-two, 3u32), -eight);
 
-                assert_eq!(Object::new(-two).pow(3u8), Object::new(Pow::pow(-two, 3u8)));
+                assert_eq!(Object(-two).pow(3u8), Object(Pow::pow(-two, 3u8)));
             }
 
             #[test]
@@ -241,8 +241,8 @@ macro_rules! test_pow_traits_for_int_negative {
                 assert_eq!(CheckedPow::checked_pow(-two, 128u8), None);
 
                 assert_eq!(
-                    Object::new(-two).checked_pow(3u8),
-                    CheckedPow::checked_pow(-two, 3u8).map(Object::new)
+                    Object(-two).checked_pow(3u8),
+                    CheckedPow::checked_pow(-two, 3u8).map(Object)
                 );
             }
         }
@@ -343,7 +343,7 @@ macro_rules! test_pow_traits_float_nonnegative {
                 assert_eq!(Pow::pow(two, 2u32), four);
                 assert_eq!(Pow::pow(two, two), four);
 
-                assert_eq!(Object::new(two).pow(3), Object::new(Pow::pow(two, 3)));
+                assert_eq!(Object(two).pow(3), Object(Pow::pow(two, 3)));
             }
 
             #[test]
@@ -365,8 +365,8 @@ macro_rules! test_pow_traits_float_nonnegative {
                 );
 
                 assert_eq!(
-                    Object::new(two).checked_pow(3),
-                    CheckedPow::checked_pow(two, 3).map(Object::new)
+                    Object(two).checked_pow(3),
+                    CheckedPow::checked_pow(two, 3).map(Object)
                 );
             }
         }
@@ -402,7 +402,7 @@ macro_rules! test_pow_traits_float_negative {
                 assert_eq!(Pow::pow(two, -one), half);
                 assert_eq!(Pow::pow(four, -one), quarter);
 
-                assert_eq!(Object::new(-two).pow(3), Object::new(Pow::pow(-two, 3)));
+                assert_eq!(Object(-two).pow(3), Object(Pow::pow(-two, 3)));
             }
 
             #[test]
@@ -421,8 +421,8 @@ macro_rules! test_pow_traits_float_negative {
                 assert_eq!(CheckedPow::checked_pow(two, -one), Some(half));
 
                 assert_eq!(
-                    Object::new(-two).checked_pow(3),
-                    CheckedPow::checked_pow(-two, 3).map(Object::new)
+                    Object(-two).checked_pow(3),
+                    CheckedPow::checked_pow(-two, 3).map(Object)
                 );
             }
         }

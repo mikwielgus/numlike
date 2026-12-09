@@ -409,20 +409,20 @@ macro_rules! test_bytes_traits_nonnegative {
                     four
                 );
 
-                assert_eq!(Object::new(two).to_be_bytes(), ToBeBytes::to_be_bytes(two));
-                assert_eq!(Object::new(two).to_le_bytes(), ToLeBytes::to_le_bytes(two));
-                assert_eq!(Object::new(two).to_ne_bytes(), ToNeBytes::to_ne_bytes(two));
+                assert_eq!(Object(two).to_be_bytes(), ToBeBytes::to_be_bytes(two));
+                assert_eq!(Object(two).to_le_bytes(), ToLeBytes::to_le_bytes(two));
+                assert_eq!(Object(two).to_ne_bytes(), ToNeBytes::to_ne_bytes(two));
                 assert_eq!(
                     Object::<$ty>::from_be_bytes(ToBeBytes::to_be_bytes(two)),
-                    Object::new(FromBeBytes::from_be_bytes(ToBeBytes::to_be_bytes(two)))
+                    Object(FromBeBytes::from_be_bytes(ToBeBytes::to_be_bytes(two)))
                 );
                 assert_eq!(
                     Object::<$ty>::from_le_bytes(ToLeBytes::to_le_bytes(two)),
-                    Object::new(FromLeBytes::from_le_bytes(ToLeBytes::to_le_bytes(two)))
+                    Object(FromLeBytes::from_le_bytes(ToLeBytes::to_le_bytes(two)))
                 );
                 assert_eq!(
                     Object::<$ty>::from_ne_bytes(ToNeBytes::to_ne_bytes(two)),
-                    Object::new(FromNeBytes::from_ne_bytes(ToNeBytes::to_ne_bytes(two)))
+                    Object(FromNeBytes::from_ne_bytes(ToNeBytes::to_ne_bytes(two)))
                 );
             }
 
@@ -501,29 +501,20 @@ macro_rules! test_bytes_traits_negative {
                     -four
                 );
 
-                assert_eq!(
-                    Object::new(-two).to_be_bytes(),
-                    ToBeBytes::to_be_bytes(-two)
-                );
-                assert_eq!(
-                    Object::new(-two).to_le_bytes(),
-                    ToLeBytes::to_le_bytes(-two)
-                );
-                assert_eq!(
-                    Object::new(-two).to_ne_bytes(),
-                    ToNeBytes::to_ne_bytes(-two)
-                );
+                assert_eq!(Object(-two).to_be_bytes(), ToBeBytes::to_be_bytes(-two));
+                assert_eq!(Object(-two).to_le_bytes(), ToLeBytes::to_le_bytes(-two));
+                assert_eq!(Object(-two).to_ne_bytes(), ToNeBytes::to_ne_bytes(-two));
                 assert_eq!(
                     Object::<$ty>::from_be_bytes(ToBeBytes::to_be_bytes(-two)),
-                    Object::new(FromBeBytes::from_be_bytes(ToBeBytes::to_be_bytes(-two)))
+                    Object(FromBeBytes::from_be_bytes(ToBeBytes::to_be_bytes(-two)))
                 );
                 assert_eq!(
                     Object::<$ty>::from_le_bytes(ToLeBytes::to_le_bytes(-two)),
-                    Object::new(FromLeBytes::from_le_bytes(ToLeBytes::to_le_bytes(-two)))
+                    Object(FromLeBytes::from_le_bytes(ToLeBytes::to_le_bytes(-two)))
                 );
                 assert_eq!(
                     Object::<$ty>::from_ne_bytes(ToNeBytes::to_ne_bytes(-two)),
-                    Object::new(FromNeBytes::from_ne_bytes(ToNeBytes::to_ne_bytes(-two)))
+                    Object(FromNeBytes::from_ne_bytes(ToNeBytes::to_ne_bytes(-two)))
                 );
             }
 

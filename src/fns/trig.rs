@@ -541,7 +541,7 @@ macro_rules! test_trig_traits_nonnegative {
                 let sixteenth = one / sixteen;
 
                 assert_eq!(Sin::sin(zero), zero);
-                assert_eq!(Object::new(zero).sin(), Object::new(Sin::sin(zero)));
+                assert_eq!(Object(zero).sin(), Object(Sin::sin(zero)));
 
                 let sin_half = Sin::sin(half);
 
@@ -561,7 +561,7 @@ macro_rules! test_trig_traits_nonnegative {
                 let sixteenth = one / sixteen;
 
                 assert_eq!(Cos::cos(zero), one);
-                assert_eq!(Object::new(zero).cos(), Object::new(Cos::cos(zero)));
+                assert_eq!(Object(zero).cos(), Object(Cos::cos(zero)));
 
                 let cos_half = Cos::cos(half);
 
@@ -581,7 +581,7 @@ macro_rules! test_trig_traits_nonnegative {
                 let sixteenth = one / sixteen;
 
                 assert_eq!(Tan::tan(zero), zero);
-                assert_eq!(Object::new(zero).tan(), Object::new(Tan::tan(zero)));
+                assert_eq!(Object(zero).tan(), Object(Tan::tan(zero)));
 
                 let tan_half = Tan::tan(half);
 
@@ -603,10 +603,7 @@ macro_rules! test_trig_traits_nonnegative {
 
                 let (sin_zero, cos_zero) = SinCos::sin_cos(zero);
 
-                assert_eq!(
-                    Object::new(zero).sin_cos(),
-                    (Object::new(sin_zero), Object::new(cos_zero))
-                );
+                assert_eq!(Object(zero).sin_cos(), (Object(sin_zero), Object(cos_zero)));
 
                 let (sin_half, cos_half) = SinCos::sin_cos(half);
 
@@ -625,7 +622,7 @@ macro_rules! test_trig_traits_nonnegative {
                 let sixteenth = one / sixteen;
 
                 assert_eq!(Asin::asin(zero), zero);
-                assert_eq!(Object::new(zero).asin(), Object::new(Asin::asin(zero)));
+                assert_eq!(Object(zero).asin(), Object(Asin::asin(zero)));
 
                 let asin_half = Asin::asin(half);
 
@@ -645,7 +642,7 @@ macro_rules! test_trig_traits_nonnegative {
                 let sixteenth = one / sixteen;
 
                 assert_eq!(Acos::acos(one), zero);
-                assert_eq!(Object::new(one).acos(), Object::new(Acos::acos(one)));
+                assert_eq!(Object(one).acos(), Object(Acos::acos(one)));
 
                 let acos_half = Acos::acos(half);
 
@@ -665,7 +662,7 @@ macro_rules! test_trig_traits_nonnegative {
                 let sixteenth = one / sixteen;
 
                 assert_eq!(Atan::atan(zero), zero);
-                assert_eq!(Object::new(zero).atan(), Object::new(Atan::atan(zero)));
+                assert_eq!(Object(zero).atan(), Object(Atan::atan(zero)));
 
                 let atan_half = Atan::atan(half);
 
@@ -684,10 +681,7 @@ macro_rules! test_trig_traits_nonnegative {
                 let sixteenth = one / sixteen;
 
                 assert_eq!(Atan2::atan2(zero, one), zero);
-                assert_eq!(
-                    Object::new(zero).atan2(one),
-                    Object::new(Atan2::atan2(zero, one))
-                );
+                assert_eq!(Object(zero).atan2(one), Object(Atan2::atan2(zero, one)));
 
                 let atan2_one_zero = Atan2::atan2(one, zero);
 
@@ -709,8 +703,8 @@ macro_rules! test_trig_traits_nonnegative {
 
                 assert_eq!(CheckedTan::checked_tan(zero), Some(zero));
                 assert_eq!(
-                    Object::new(zero).checked_tan(),
-                    CheckedTan::checked_tan(zero).map(Object::new)
+                    Object(zero).checked_tan(),
+                    CheckedTan::checked_tan(zero).map(Object)
                 );
 
                 let tan_half = CheckedTan::checked_tan(half).unwrap();
@@ -732,8 +726,8 @@ macro_rules! test_trig_traits_nonnegative {
 
                 assert_eq!(CheckedAsin::checked_asin(zero), Some(zero));
                 assert_eq!(
-                    Object::new(zero).checked_asin(),
-                    CheckedAsin::checked_asin(zero).map(Object::new)
+                    Object(zero).checked_asin(),
+                    CheckedAsin::checked_asin(zero).map(Object)
                 );
                 assert!(CheckedAsin::checked_asin(half).unwrap() > zero);
                 assert_eq!(CheckedAsin::checked_asin(two), None);
@@ -748,8 +742,8 @@ macro_rules! test_trig_traits_nonnegative {
 
                 assert_eq!(CheckedAcos::checked_acos(one), Some(zero));
                 assert_eq!(
-                    Object::new(one).checked_acos(),
-                    CheckedAcos::checked_acos(one).map(Object::new)
+                    Object(one).checked_acos(),
+                    CheckedAcos::checked_acos(one).map(Object)
                 );
                 assert!(CheckedAcos::checked_acos(half).unwrap() > one);
                 assert_eq!(CheckedAcos::checked_acos(two), None);
@@ -777,7 +771,7 @@ macro_rules! test_trig_traits_negative {
                 let sixteen = four * four;
                 let sixteenth = one / sixteen;
 
-                assert_eq!(Object::new(-half).sin(), Object::new(Sin::sin(-half)));
+                assert_eq!(Object(-half).sin(), Object(Sin::sin(-half)));
                 assert!(Abs::abs(Sin::sin(-half) + Sin::sin(half)) < sixteenth);
             }
 
@@ -790,7 +784,7 @@ macro_rules! test_trig_traits_negative {
                 let sixteen = four * four;
                 let sixteenth = one / sixteen;
 
-                assert_eq!(Object::new(-half).cos(), Object::new(Cos::cos(-half)));
+                assert_eq!(Object(-half).cos(), Object(Cos::cos(-half)));
                 assert!(Abs::abs(Cos::cos(-half) - Cos::cos(half)) < sixteenth);
             }
 
@@ -803,7 +797,7 @@ macro_rules! test_trig_traits_negative {
                 let sixteen = four * four;
                 let sixteenth = one / sixteen;
 
-                assert_eq!(Object::new(-half).tan(), Object::new(Tan::tan(-half)));
+                assert_eq!(Object(-half).tan(), Object(Tan::tan(-half)));
                 assert!(Abs::abs(Tan::tan(-half) + Tan::tan(half)) < sixteenth);
             }
 
@@ -819,8 +813,8 @@ macro_rules! test_trig_traits_negative {
                 let (sin_neg_half, cos_neg_half) = SinCos::sin_cos(-half);
 
                 assert_eq!(
-                    Object::new(-half).sin_cos(),
-                    (Object::new(sin_neg_half), Object::new(cos_neg_half))
+                    Object(-half).sin_cos(),
+                    (Object(sin_neg_half), Object(cos_neg_half))
                 );
                 assert!(Abs::abs(sin_neg_half + Sin::sin(half)) < sixteenth);
                 assert!(Abs::abs(cos_neg_half - Cos::cos(half)) < sixteenth);
@@ -835,7 +829,7 @@ macro_rules! test_trig_traits_negative {
                 let sixteen = four * four;
                 let sixteenth = one / sixteen;
 
-                assert_eq!(Object::new(-half).asin(), Object::new(Asin::asin(-half)));
+                assert_eq!(Object(-half).asin(), Object(Asin::asin(-half)));
                 assert!(Abs::abs(Asin::asin(-half) + Asin::asin(half)) < sixteenth);
             }
 
@@ -851,7 +845,7 @@ macro_rules! test_trig_traits_negative {
 
                 let acos_neg_half = Acos::acos(-half);
 
-                assert_eq!(Object::new(-half).acos(), Object::new(Acos::acos(-half)));
+                assert_eq!(Object(-half).acos(), Object(Acos::acos(-half)));
                 assert!(acos_neg_half > one);
                 assert!(
                     Abs::abs((Acos::acos(half) + acos_neg_half) - Acos::acos(-one)) < sixteenth
@@ -868,7 +862,7 @@ macro_rules! test_trig_traits_negative {
                 let sixteen = four * four;
                 let sixteenth = one / sixteen;
 
-                assert_eq!(Object::new(-half).atan(), Object::new(Atan::atan(-half)));
+                assert_eq!(Object(-half).atan(), Object(Atan::atan(-half)));
                 assert!(Abs::abs(Atan::atan(-half) + Atan::atan(half)) < sixteenth);
             }
 
@@ -883,10 +877,7 @@ macro_rules! test_trig_traits_negative {
 
                 let atan2_neg_half = Atan2::atan2(-one, zero);
 
-                assert_eq!(
-                    Object::new(-one).atan2(zero),
-                    Object::new(Atan2::atan2(-one, zero))
-                );
+                assert_eq!(Object(-one).atan2(zero), Object(Atan2::atan2(-one, zero)));
                 assert!(atan2_neg_half < zero);
                 assert!(Abs::abs(atan2_neg_half + Asin::asin(one)) < sixteenth);
                 assert!(Abs::abs(Atan2::atan2(-one, one) + Atan::atan(one)) < sixteenth);
@@ -902,8 +893,8 @@ macro_rules! test_trig_traits_negative {
                 let sixteenth = one / sixteen;
 
                 assert_eq!(
-                    Object::new(-half).checked_tan(),
-                    CheckedTan::checked_tan(-half).map(Object::new)
+                    Object(-half).checked_tan(),
+                    CheckedTan::checked_tan(-half).map(Object)
                 );
                 assert!(
                     Abs::abs(CheckedTan::checked_tan(-half).unwrap() + Tan::tan(half)) < sixteenth
@@ -921,8 +912,8 @@ macro_rules! test_trig_traits_negative {
                 let half = one / two;
 
                 assert_eq!(
-                    Object::new(-half).checked_asin(),
-                    CheckedAsin::checked_asin(-half).map(Object::new)
+                    Object(-half).checked_asin(),
+                    CheckedAsin::checked_asin(-half).map(Object)
                 );
                 assert!(CheckedAsin::checked_asin(-half).unwrap() < <$ty as AssocConstZero>::ZERO);
                 assert_eq!(CheckedAsin::checked_asin(-two), None);
@@ -934,8 +925,8 @@ macro_rules! test_trig_traits_negative {
                 let two = one + one;
 
                 assert_eq!(
-                    Object::new(-one).checked_acos(),
-                    CheckedAcos::checked_acos(-one).map(Object::new)
+                    Object(-one).checked_acos(),
+                    CheckedAcos::checked_acos(-one).map(Object)
                 );
                 assert!(CheckedAcos::checked_acos(-one).unwrap() > one);
                 assert_eq!(CheckedAcos::checked_acos(-two), None);

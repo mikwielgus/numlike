@@ -958,10 +958,10 @@ macro_rules! test_wrapping_arith_traits_int_nonnegative {
                 assert_eq!(WrappingDivRem::wrapping_div_rem(four, two), (two, zero));
                 assert_eq!(WrappingDivRem::wrapping_div_rem(five, two), (two, one));
                 assert_eq!(WrappingDivRem::wrapping_div_rem(three, two), (one, one));
-                assert_eq!(Object::new(five).wrapping_div_rem(Object::new(two)), {
+                assert_eq!(Object(five).wrapping_div_rem(Object(two)), {
                     let (a, b) = WrappingDivRem::wrapping_div_rem(five, two);
 
-                    (Object::new(a), Object::new(b))
+                    (Object(a), Object(b))
                 });
             }
 
@@ -977,8 +977,8 @@ macro_rules! test_wrapping_arith_traits_int_nonnegative {
                 assert_eq!(WrappingDivEuclid::wrapping_div_euclid(five, two), two);
                 assert_eq!(WrappingDivEuclid::wrapping_div_euclid(three, two), one);
                 assert_eq!(
-                    Object::new(five).wrapping_div_euclid(Object::new(two)),
-                    Object::new(WrappingDivEuclid::wrapping_div_euclid(five, two))
+                    Object(five).wrapping_div_euclid(Object(two)),
+                    Object(WrappingDivEuclid::wrapping_div_euclid(five, two))
                 );
             }
 
@@ -995,8 +995,8 @@ macro_rules! test_wrapping_arith_traits_int_nonnegative {
                 assert_eq!(WrappingRemEuclid::wrapping_rem_euclid(five, two), one);
                 assert_eq!(WrappingRemEuclid::wrapping_rem_euclid(three, two), one);
                 assert_eq!(
-                    Object::new(five).wrapping_rem_euclid(Object::new(two)),
-                    Object::new(WrappingRemEuclid::wrapping_rem_euclid(five, two))
+                    Object(five).wrapping_rem_euclid(Object(two)),
+                    Object(WrappingRemEuclid::wrapping_rem_euclid(five, two))
                 );
             }
 
@@ -1016,14 +1016,11 @@ macro_rules! test_wrapping_arith_traits_int_nonnegative {
                     WrappingDivRemEuclid::wrapping_div_rem_euclid(four, two),
                     (two, zero)
                 );
-                assert_eq!(
-                    Object::new(five).wrapping_div_rem_euclid(Object::new(two)),
-                    {
-                        let (a, b) = WrappingDivRemEuclid::wrapping_div_rem_euclid(five, two);
+                assert_eq!(Object(five).wrapping_div_rem_euclid(Object(two)), {
+                    let (a, b) = WrappingDivRemEuclid::wrapping_div_rem_euclid(five, two);
 
-                        (Object::new(a), Object::new(b))
-                    }
-                );
+                    (Object(a), Object(b))
+                });
             }
 
             #[test]
@@ -1037,8 +1034,8 @@ macro_rules! test_wrapping_arith_traits_int_nonnegative {
                 assert_eq!(WrappingMulAdd::wrapping_mul_add(one, one, one), two);
                 assert_eq!(WrappingMulAdd::wrapping_mul_add(two, one, two), four);
                 assert_eq!(
-                    Object::new(two).wrapping_mul_add(Object::new(one), Object::new(two)),
-                    Object::new(WrappingMulAdd::wrapping_mul_add(two, one, two))
+                    Object(two).wrapping_mul_add(Object(one), Object(two)),
+                    Object(WrappingMulAdd::wrapping_mul_add(two, one, two))
                 );
             }
         }
@@ -1068,10 +1065,10 @@ macro_rules! test_wrapping_arith_traits_int_negative {
                     WrappingDivRem::wrapping_div_rem(<$ty as MinFinite>::MIN_FINITE, -one),
                     (<$ty as MinFinite>::MIN_FINITE, zero)
                 );
-                assert_eq!(Object::new(five).wrapping_div_rem(Object::new(two)), {
+                assert_eq!(Object(five).wrapping_div_rem(Object(two)), {
                     let (a, b) = WrappingDivRem::wrapping_div_rem(five, two);
 
-                    (Object::new(a), Object::new(b))
+                    (Object(a), Object(b))
                 });
             }
 
@@ -1085,8 +1082,8 @@ macro_rules! test_wrapping_arith_traits_int_negative {
                 assert_eq!(WrappingDivEuclid::wrapping_div_euclid(-five, two), -three);
                 assert_eq!(WrappingDivEuclid::wrapping_div_euclid(-five, -two), three);
                 assert_eq!(
-                    Object::new(five).wrapping_div_euclid(Object::new(two)),
-                    Object::new(WrappingDivEuclid::wrapping_div_euclid(five, two))
+                    Object(five).wrapping_div_euclid(Object(two)),
+                    Object(WrappingDivEuclid::wrapping_div_euclid(five, two))
                 );
             }
 
@@ -1101,8 +1098,8 @@ macro_rules! test_wrapping_arith_traits_int_negative {
                 assert_eq!(WrappingRemEuclid::wrapping_rem_euclid(-five, two), one);
                 assert_eq!(WrappingRemEuclid::wrapping_rem_euclid(-four, two), zero);
                 assert_eq!(
-                    Object::new(five).wrapping_rem_euclid(Object::new(two)),
-                    Object::new(WrappingRemEuclid::wrapping_rem_euclid(five, two))
+                    Object(five).wrapping_rem_euclid(Object(two)),
+                    Object(WrappingRemEuclid::wrapping_rem_euclid(five, two))
                 );
             }
 
@@ -1117,14 +1114,11 @@ macro_rules! test_wrapping_arith_traits_int_negative {
                     WrappingDivRemEuclid::wrapping_div_rem_euclid(-five, two),
                     (-three, one)
                 );
-                assert_eq!(
-                    Object::new(five).wrapping_div_rem_euclid(Object::new(two)),
-                    {
-                        let (a, b) = WrappingDivRemEuclid::wrapping_div_rem_euclid(five, two);
+                assert_eq!(Object(five).wrapping_div_rem_euclid(Object(two)), {
+                    let (a, b) = WrappingDivRemEuclid::wrapping_div_rem_euclid(five, two);
 
-                        (Object::new(a), Object::new(b))
-                    }
-                );
+                    (Object(a), Object(b))
+                });
             }
 
             #[test]
@@ -1140,8 +1134,8 @@ macro_rules! test_wrapping_arith_traits_int_negative {
                     <$ty as MinFinite>::MIN_FINITE
                 );
                 assert_eq!(
-                    Object::new(one).wrapping_neg(),
-                    Object::new(WrappingNeg::wrapping_neg(one))
+                    Object(one).wrapping_neg(),
+                    Object(WrappingNeg::wrapping_neg(one))
                 );
             }
         }

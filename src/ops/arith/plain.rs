@@ -770,10 +770,10 @@ macro_rules! test_plain_arith_traits_int_nonnegative {
                 assert_eq!(DivRem::div_rem(five, two), (two, one));
                 assert_eq!(DivRem::div_rem(three, two), (one, one));
 
-                assert_eq!(Object::new(five).div_rem(Object::new(two)), {
+                assert_eq!(Object(five).div_rem(Object(two)), {
                     let (a, b) = DivRem::div_rem(five, two);
 
-                    (Object::new(a), Object::new(b))
+                    (Object(a), Object(b))
                 });
             }
 
@@ -790,8 +790,8 @@ macro_rules! test_plain_arith_traits_int_nonnegative {
                 assert_eq!(DivEuclid::div_euclid(three, two), one);
 
                 assert_eq!(
-                    Object::new(five).div_euclid(Object::new(two)),
-                    Object::new(DivEuclid::div_euclid(five, two))
+                    Object(five).div_euclid(Object(two)),
+                    Object(DivEuclid::div_euclid(five, two))
                 );
             }
 
@@ -808,8 +808,8 @@ macro_rules! test_plain_arith_traits_int_nonnegative {
                 assert_eq!(RemEuclid::rem_euclid(five, two), one);
                 assert_eq!(RemEuclid::rem_euclid(three, two), one);
                 assert_eq!(
-                    Object::new(five).rem_euclid(Object::new(two)),
-                    Object::new(RemEuclid::rem_euclid(five, two))
+                    Object(five).rem_euclid(Object(two)),
+                    Object(RemEuclid::rem_euclid(five, two))
                 );
             }
 
@@ -823,10 +823,10 @@ macro_rules! test_plain_arith_traits_int_nonnegative {
 
                 assert_eq!(DivRemEuclid::div_rem_euclid(five, two), (two, one));
                 assert_eq!(DivRemEuclid::div_rem_euclid(four, two), (two, zero));
-                assert_eq!(Object::new(five).div_rem_euclid(Object::new(two)), {
+                assert_eq!(Object(five).div_rem_euclid(Object(two)), {
                     let (a, b) = DivRemEuclid::div_rem_euclid(five, two);
 
-                    (Object::new(a), Object::new(b))
+                    (Object(a), Object(b))
                 });
             }
 
@@ -840,11 +840,11 @@ macro_rules! test_plain_arith_traits_int_nonnegative {
                 DivEuclidAssign::div_euclid_assign(&mut value, two);
 
                 assert_eq!(value, two);
-                let mut object_value = Object::new(five);
+                let mut object_value = Object(five);
 
-                object_value.div_euclid_assign(Object::new(two));
+                object_value.div_euclid_assign(Object(two));
 
-                assert_eq!(object_value, Object::new(two));
+                assert_eq!(object_value, Object(two));
             }
 
             #[test]
@@ -857,11 +857,11 @@ macro_rules! test_plain_arith_traits_int_nonnegative {
                 RemEuclidAssign::rem_euclid_assign(&mut value, two);
 
                 assert_eq!(value, one);
-                let mut object_value = Object::new(five);
+                let mut object_value = Object(five);
 
-                object_value.rem_euclid_assign(Object::new(two));
+                object_value.rem_euclid_assign(Object(two));
 
-                assert_eq!(object_value, Object::new(one));
+                assert_eq!(object_value, Object(one));
             }
 
             #[test]
@@ -875,8 +875,8 @@ macro_rules! test_plain_arith_traits_int_nonnegative {
                 assert_eq!(MulAdd::mul_add(one, one, one), two);
                 assert_eq!(MulAdd::mul_add(two, one, two), four);
                 assert_eq!(
-                    Object::new(two).mul_add(Object::new(one), Object::new(two)),
-                    Object::new(MulAdd::mul_add(two, one, two))
+                    Object(two).mul_add(Object(one), Object(two)),
+                    Object(MulAdd::mul_add(two, one, two))
                 );
             }
 
@@ -890,11 +890,11 @@ macro_rules! test_plain_arith_traits_int_nonnegative {
                 MulAddAssign::mul_add_assign(&mut value, one, two);
 
                 assert_eq!(value, four);
-                let mut object_value = Object::new(two);
+                let mut object_value = Object(two);
 
-                object_value.mul_add_assign(Object::new(one), Object::new(two));
+                object_value.mul_add_assign(Object(one), Object(two));
 
-                assert_eq!(object_value, Object::new(four));
+                assert_eq!(object_value, Object(four));
             }
 
             #[test]
@@ -905,7 +905,7 @@ macro_rules! test_plain_arith_traits_int_nonnegative {
 
                 assert_eq!(Rcp::rcp(one), one);
                 assert_eq!(Rcp::rcp(two), zero);
-                assert_eq!(Object::new(two).rcp(), Object::new(Rcp::rcp(two)));
+                assert_eq!(Object(two).rcp(), Object(Rcp::rcp(two)));
             }
 
             #[test]
@@ -919,11 +919,11 @@ macro_rules! test_plain_arith_traits_int_nonnegative {
 
                 assert_eq!(value, zero);
 
-                let mut object_value = Object::new(one);
+                let mut object_value = Object(one);
 
                 object_value.rcp_assign();
 
-                assert_eq!(object_value, Object::new(one));
+                assert_eq!(object_value, Object(one));
             }
         }
     };
@@ -947,10 +947,10 @@ macro_rules! test_plain_arith_traits_int_negative {
 
                 assert_eq!(DivRem::div_rem(-five, two), (-two, -one));
                 assert_eq!(DivRem::div_rem(-four, two), (-two, zero));
-                assert_eq!(Object::new(five).div_rem(Object::new(two)), {
+                assert_eq!(Object(five).div_rem(Object(two)), {
                     let (a, b) = DivRem::div_rem(five, two);
 
-                    (Object::new(a), Object::new(b))
+                    (Object(a), Object(b))
                 });
             }
 
@@ -964,8 +964,8 @@ macro_rules! test_plain_arith_traits_int_negative {
                 assert_eq!(DivEuclid::div_euclid(-five, two), -three);
                 assert_eq!(DivEuclid::div_euclid(-five, -two), three);
                 assert_eq!(
-                    Object::new(five).div_euclid(Object::new(two)),
-                    Object::new(DivEuclid::div_euclid(five, two))
+                    Object(five).div_euclid(Object(two)),
+                    Object(DivEuclid::div_euclid(five, two))
                 );
             }
 
@@ -980,8 +980,8 @@ macro_rules! test_plain_arith_traits_int_negative {
                 assert_eq!(RemEuclid::rem_euclid(-five, two), one);
                 assert_eq!(RemEuclid::rem_euclid(-four, two), zero);
                 assert_eq!(
-                    Object::new(five).rem_euclid(Object::new(two)),
-                    Object::new(RemEuclid::rem_euclid(five, two))
+                    Object(five).rem_euclid(Object(two)),
+                    Object(RemEuclid::rem_euclid(five, two))
                 );
             }
 
@@ -993,10 +993,10 @@ macro_rules! test_plain_arith_traits_int_negative {
                 let five = two + two + one;
 
                 assert_eq!(DivRemEuclid::div_rem_euclid(-five, two), (-three, one));
-                assert_eq!(Object::new(five).div_rem_euclid(Object::new(two)), {
+                assert_eq!(Object(five).div_rem_euclid(Object(two)), {
                     let (a, b) = DivRemEuclid::div_rem_euclid(five, two);
 
-                    (Object::new(a), Object::new(b))
+                    (Object(a), Object(b))
                 });
             }
 
@@ -1015,11 +1015,11 @@ macro_rules! test_plain_arith_traits_int_negative {
                 let mut zero_value = zero;
                 NegAssign::neg_assign(&mut zero_value);
                 assert_eq!(zero_value, zero);
-                let mut object_value = Object::new(one);
+                let mut object_value = Object(one);
 
                 object_value.neg_assign();
 
-                assert_eq!(object_value, Object::new(-one));
+                assert_eq!(object_value, Object(-one));
             }
         }
     };
@@ -1042,10 +1042,10 @@ macro_rules! test_plain_arith_traits_float_nonnegative {
 
                 assert_eq!(DivRem::div_rem(four, two), (two, zero));
                 assert_eq!(DivRem::div_rem(two, one), (two, zero));
-                assert_eq!(Object::new(four).div_rem(Object::new(two)), {
+                assert_eq!(Object(four).div_rem(Object(two)), {
                     let (a, b) = DivRem::div_rem(four, two);
 
-                    (Object::new(a), Object::new(b))
+                    (Object(a), Object(b))
                 });
             }
 
@@ -1062,8 +1062,8 @@ macro_rules! test_plain_arith_traits_float_nonnegative {
                 assert_eq!(DivEuclid::div_euclid(five, two), two);
                 assert_eq!(DivEuclid::div_euclid(three, two), one);
                 assert_eq!(
-                    Object::new(five).div_euclid(Object::new(two)),
-                    Object::new(DivEuclid::div_euclid(five, two))
+                    Object(five).div_euclid(Object(two)),
+                    Object(DivEuclid::div_euclid(five, two))
                 );
             }
 
@@ -1081,8 +1081,8 @@ macro_rules! test_plain_arith_traits_float_nonnegative {
                 assert_eq!(RemEuclid::rem_euclid(five, two), one);
                 assert_eq!(RemEuclid::rem_euclid(three, two), one);
                 assert_eq!(
-                    Object::new(five).rem_euclid(Object::new(two)),
-                    Object::new(RemEuclid::rem_euclid(five, two))
+                    Object(five).rem_euclid(Object(two)),
+                    Object(RemEuclid::rem_euclid(five, two))
                 );
             }
 
@@ -1097,10 +1097,10 @@ macro_rules! test_plain_arith_traits_float_nonnegative {
 
                 assert_eq!(DivRemEuclid::div_rem_euclid(five, two), (two, one));
                 assert_eq!(DivRemEuclid::div_rem_euclid(four, two), (two, zero));
-                assert_eq!(Object::new(five).div_rem_euclid(Object::new(two)), {
+                assert_eq!(Object(five).div_rem_euclid(Object(two)), {
                     let (a, b) = DivRemEuclid::div_rem_euclid(five, two);
 
-                    (Object::new(a), Object::new(b))
+                    (Object(a), Object(b))
                 });
             }
 
@@ -1112,7 +1112,7 @@ macro_rules! test_plain_arith_traits_float_nonnegative {
 
                 assert_eq!(Rcp::rcp(two), half);
                 assert_eq!(Rcp::rcp(half), two);
-                assert_eq!(Object::new(two).rcp(), Object::new(Rcp::rcp(two)));
+                assert_eq!(Object(two).rcp(), Object(Rcp::rcp(two)));
             }
 
             #[test]
@@ -1126,11 +1126,11 @@ macro_rules! test_plain_arith_traits_float_nonnegative {
 
                 assert_eq!(value, half);
 
-                let mut object_value = Object::new(two);
+                let mut object_value = Object(two);
 
                 object_value.rcp_assign();
 
-                assert_eq!(object_value, Object::new(half));
+                assert_eq!(object_value, Object(half));
             }
 
             #[cfg(any(feature = "std", feature = "libm"))]
@@ -1144,11 +1144,11 @@ macro_rules! test_plain_arith_traits_float_nonnegative {
                 DivEuclidAssign::div_euclid_assign(&mut value, two);
 
                 assert_eq!(value, two);
-                let mut object_value = Object::new(five);
+                let mut object_value = Object(five);
 
-                object_value.div_euclid_assign(Object::new(two));
+                object_value.div_euclid_assign(Object(two));
 
-                assert_eq!(object_value, Object::new(two));
+                assert_eq!(object_value, Object(two));
             }
 
             #[cfg(any(feature = "std", feature = "libm"))]
@@ -1162,11 +1162,11 @@ macro_rules! test_plain_arith_traits_float_nonnegative {
                 RemEuclidAssign::rem_euclid_assign(&mut value, two);
 
                 assert_eq!(value, one);
-                let mut object_value = Object::new(five);
+                let mut object_value = Object(five);
 
-                object_value.rem_euclid_assign(Object::new(two));
+                object_value.rem_euclid_assign(Object(two));
 
-                assert_eq!(object_value, Object::new(one));
+                assert_eq!(object_value, Object(one));
             }
 
             #[test]
@@ -1180,8 +1180,8 @@ macro_rules! test_plain_arith_traits_float_nonnegative {
                 assert_eq!(MulAdd::mul_add(one, one, one), two);
                 assert_eq!(MulAdd::mul_add(two, one, two), four);
                 assert_eq!(
-                    Object::new(two).mul_add(Object::new(one), Object::new(two)),
-                    Object::new(MulAdd::mul_add(two, one, two))
+                    Object(two).mul_add(Object(one), Object(two)),
+                    Object(MulAdd::mul_add(two, one, two))
                 );
             }
 
@@ -1194,11 +1194,11 @@ macro_rules! test_plain_arith_traits_float_nonnegative {
 
                 MulAddAssign::mul_add_assign(&mut value, one, two);
                 assert_eq!(value, four);
-                let mut object_value = Object::new(two);
+                let mut object_value = Object(two);
 
-                object_value.mul_add_assign(Object::new(one), Object::new(two));
+                object_value.mul_add_assign(Object(one), Object(two));
 
-                assert_eq!(object_value, Object::new(four));
+                assert_eq!(object_value, Object(four));
             }
         }
     };
@@ -1221,10 +1221,10 @@ macro_rules! test_plain_arith_traits_float_negative {
 
                 assert_eq!(DivRem::div_rem(-four, two), (-two, zero));
                 assert_eq!(DivRem::div_rem(-two, one), (-two, zero));
-                assert_eq!(Object::new(four).div_rem(Object::new(two)), {
+                assert_eq!(Object(four).div_rem(Object(two)), {
                     let (a, b) = DivRem::div_rem(four, two);
 
-                    (Object::new(a), Object::new(b))
+                    (Object(a), Object(b))
                 });
             }
 
@@ -1239,8 +1239,8 @@ macro_rules! test_plain_arith_traits_float_negative {
                 assert_eq!(DivEuclid::div_euclid(-five, two), -three);
                 assert_eq!(DivEuclid::div_euclid(-five, -two), three);
                 assert_eq!(
-                    Object::new(five).div_euclid(Object::new(two)),
-                    Object::new(DivEuclid::div_euclid(five, two))
+                    Object(five).div_euclid(Object(two)),
+                    Object(DivEuclid::div_euclid(five, two))
                 );
             }
 
@@ -1256,8 +1256,8 @@ macro_rules! test_plain_arith_traits_float_negative {
                 assert_eq!(RemEuclid::rem_euclid(-five, two), one);
                 assert_eq!(RemEuclid::rem_euclid(-four, two), zero);
                 assert_eq!(
-                    Object::new(five).rem_euclid(Object::new(two)),
-                    Object::new(RemEuclid::rem_euclid(five, two))
+                    Object(five).rem_euclid(Object(two)),
+                    Object(RemEuclid::rem_euclid(five, two))
                 );
             }
 
@@ -1270,10 +1270,10 @@ macro_rules! test_plain_arith_traits_float_negative {
                 let five = two + two + one;
 
                 assert_eq!(DivRemEuclid::div_rem_euclid(-five, two), (-three, one));
-                assert_eq!(Object::new(five).div_rem_euclid(Object::new(two)), {
+                assert_eq!(Object(five).div_rem_euclid(Object(two)), {
                     let (a, b) = DivRemEuclid::div_rem_euclid(five, two);
 
-                    (Object::new(a), Object::new(b))
+                    (Object(a), Object(b))
                 });
             }
 
@@ -1292,11 +1292,11 @@ macro_rules! test_plain_arith_traits_float_negative {
                 let mut zero_value = zero;
                 NegAssign::neg_assign(&mut zero_value);
                 assert_eq!(zero_value, zero);
-                let mut object_value = Object::new(one);
+                let mut object_value = Object(one);
 
                 object_value.neg_assign();
 
-                assert_eq!(object_value, Object::new(-one));
+                assert_eq!(object_value, Object(-one));
             }
         }
     };

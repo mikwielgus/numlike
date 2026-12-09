@@ -255,7 +255,7 @@ macro_rules! test_root_traits_float_nonnegative {
                 let four = two + two;
 
                 assert_eq!(Sqrt::sqrt(zero), zero);
-                assert_eq!(Object::new(zero).sqrt(), Object::new(Sqrt::sqrt(zero)));
+                assert_eq!(Object(zero).sqrt(), Object(Sqrt::sqrt(zero)));
                 assert_eq!(Sqrt::sqrt(one), one);
                 assert_eq!(Sqrt::sqrt(four), two);
             }
@@ -269,7 +269,7 @@ macro_rules! test_root_traits_float_nonnegative {
                 let eight = four + four;
 
                 assert_eq!(Cbrt::cbrt(zero), zero);
-                assert_eq!(Object::new(zero).cbrt(), Object::new(Cbrt::cbrt(zero)));
+                assert_eq!(Object(zero).cbrt(), Object(Cbrt::cbrt(zero)));
                 assert_eq!(Cbrt::cbrt(one), one);
                 assert_eq!(Cbrt::cbrt(eight), two);
             }
@@ -282,7 +282,7 @@ macro_rules! test_root_traits_float_nonnegative {
                 let four = two + two;
 
                 assert_eq!(Isqrt::isqrt(zero), zero);
-                assert_eq!(Object::new(zero).isqrt(), Object::new(Isqrt::isqrt(zero)));
+                assert_eq!(Object(zero).isqrt(), Object(Isqrt::isqrt(zero)));
                 assert_eq!(Isqrt::isqrt(one), one);
                 assert_eq!(Isqrt::isqrt(two), one);
                 assert_eq!(Isqrt::isqrt(four), two);
@@ -297,8 +297,8 @@ macro_rules! test_root_traits_float_nonnegative {
 
                 assert_eq!(CheckedSqrt::checked_sqrt(zero), Some(zero));
                 assert_eq!(
-                    Object::new(zero).checked_sqrt(),
-                    CheckedSqrt::checked_sqrt(zero).map(Object::new)
+                    Object(zero).checked_sqrt(),
+                    CheckedSqrt::checked_sqrt(zero).map(Object)
                 );
                 assert_eq!(CheckedSqrt::checked_sqrt(one), Some(one));
                 assert_eq!(CheckedSqrt::checked_sqrt(four), Some(two));
@@ -313,8 +313,8 @@ macro_rules! test_root_traits_float_nonnegative {
 
                 assert_eq!(CheckedIsqrt::checked_isqrt(zero), Some(zero));
                 assert_eq!(
-                    Object::new(zero).checked_isqrt(),
-                    CheckedIsqrt::checked_isqrt(zero).map(Object::new)
+                    Object(zero).checked_isqrt(),
+                    CheckedIsqrt::checked_isqrt(zero).map(Object)
                 );
                 assert_eq!(CheckedIsqrt::checked_isqrt(one), Some(one));
                 assert_eq!(CheckedIsqrt::checked_isqrt(two), Some(one));
@@ -341,7 +341,7 @@ macro_rules! test_root_traits_float_negative {
                 let eight = four + four;
 
                 assert_eq!(Cbrt::cbrt(-one), -one);
-                assert_eq!(Object::new(-one).cbrt(), Object::new(Cbrt::cbrt(-one)));
+                assert_eq!(Object(-one).cbrt(), Object(Cbrt::cbrt(-one)));
                 assert_eq!(Cbrt::cbrt(-eight), -two);
             }
 
@@ -350,8 +350,8 @@ macro_rules! test_root_traits_float_negative {
                 let one = <$ty as AssocConstOne>::ONE;
 
                 assert_eq!(
-                    Object::new(-one).checked_sqrt(),
-                    CheckedSqrt::checked_sqrt(-one).map(Object::new)
+                    Object(-one).checked_sqrt(),
+                    CheckedSqrt::checked_sqrt(-one).map(Object)
                 );
                 assert_eq!(CheckedSqrt::checked_sqrt(-one), None);
             }
@@ -361,8 +361,8 @@ macro_rules! test_root_traits_float_negative {
                 let one = <$ty as AssocConstOne>::ONE;
 
                 assert_eq!(
-                    Object::new(-one).checked_isqrt(),
-                    CheckedIsqrt::checked_isqrt(-one).map(Object::new)
+                    Object(-one).checked_isqrt(),
+                    CheckedIsqrt::checked_isqrt(-one).map(Object)
                 );
                 assert_eq!(CheckedIsqrt::checked_isqrt(-one), None);
             }
@@ -523,7 +523,7 @@ macro_rules! test_isqrt_traits_nonnegative {
                 let nine = eight + one;
 
                 assert_eq!(Sqrt::sqrt(zero), zero);
-                assert_eq!(Object::new(zero).sqrt(), Object::new(Sqrt::sqrt(zero)));
+                assert_eq!(Object(zero).sqrt(), Object(Sqrt::sqrt(zero)));
                 assert_eq!(Sqrt::sqrt(one), one);
                 assert_eq!(Sqrt::sqrt(two), one);
                 assert_eq!(Sqrt::sqrt(three), one);
@@ -543,7 +543,7 @@ macro_rules! test_isqrt_traits_nonnegative {
                 let nine = eight + one;
 
                 assert_eq!(Isqrt::isqrt(zero), zero);
-                assert_eq!(Object::new(zero).isqrt(), Object::new(Isqrt::isqrt(zero)));
+                assert_eq!(Object(zero).isqrt(), Object(Isqrt::isqrt(zero)));
                 assert_eq!(Isqrt::isqrt(one), one);
                 assert_eq!(Isqrt::isqrt(two), one);
                 assert_eq!(Isqrt::isqrt(three), one);
@@ -563,8 +563,8 @@ macro_rules! test_isqrt_traits_nonnegative {
 
                 assert_eq!(CheckedSqrt::checked_sqrt(zero), Some(zero));
                 assert_eq!(
-                    Object::new(zero).checked_sqrt(),
-                    CheckedSqrt::checked_sqrt(zero).map(Object::new)
+                    Object(zero).checked_sqrt(),
+                    CheckedSqrt::checked_sqrt(zero).map(Object)
                 );
                 assert_eq!(CheckedSqrt::checked_sqrt(one), Some(one));
                 assert_eq!(CheckedSqrt::checked_sqrt(two), Some(one));
@@ -583,8 +583,8 @@ macro_rules! test_isqrt_traits_nonnegative {
 
                 assert_eq!(CheckedIsqrt::checked_isqrt(zero), Some(zero));
                 assert_eq!(
-                    Object::new(zero).checked_isqrt(),
-                    CheckedIsqrt::checked_isqrt(zero).map(Object::new)
+                    Object(zero).checked_isqrt(),
+                    CheckedIsqrt::checked_isqrt(zero).map(Object)
                 );
                 assert_eq!(CheckedIsqrt::checked_isqrt(one), Some(one));
                 assert_eq!(CheckedIsqrt::checked_isqrt(two), Some(one));
@@ -608,8 +608,8 @@ macro_rules! test_isqrt_traits_negative {
                 let one = <$ty as AssocConstOne>::ONE;
 
                 assert_eq!(
-                    Object::new(-one).checked_sqrt(),
-                    CheckedSqrt::checked_sqrt(-one).map(Object::new)
+                    Object(-one).checked_sqrt(),
+                    CheckedSqrt::checked_sqrt(-one).map(Object)
                 );
                 assert_eq!(CheckedSqrt::checked_sqrt(-one), None);
             }
@@ -619,8 +619,8 @@ macro_rules! test_isqrt_traits_negative {
                 let one = <$ty as AssocConstOne>::ONE;
 
                 assert_eq!(
-                    Object::new(-one).checked_isqrt(),
-                    CheckedIsqrt::checked_isqrt(-one).map(Object::new)
+                    Object(-one).checked_isqrt(),
+                    CheckedIsqrt::checked_isqrt(-one).map(Object)
                 );
                 assert_eq!(CheckedIsqrt::checked_isqrt(-one), None);
             }

@@ -488,7 +488,7 @@ macro_rules! test_hyp_traits_nonnegative {
                 let sixteenth = one / sixteen;
 
                 assert_eq!(Sinh::sinh(zero), zero);
-                assert_eq!(Object::new(zero).sinh(), Object::new(Sinh::sinh(zero)));
+                assert_eq!(Object(zero).sinh(), Object(Sinh::sinh(zero)));
 
                 let sinh_one = Sinh::sinh(one);
 
@@ -507,7 +507,7 @@ macro_rules! test_hyp_traits_nonnegative {
                 let sixteenth = one / sixteen;
 
                 assert_eq!(Cosh::cosh(zero), one);
-                assert_eq!(Object::new(zero).cosh(), Object::new(Cosh::cosh(zero)));
+                assert_eq!(Object(zero).cosh(), Object(Cosh::cosh(zero)));
 
                 let cosh_one = Cosh::cosh(one);
 
@@ -526,7 +526,7 @@ macro_rules! test_hyp_traits_nonnegative {
                 let sixteenth = one / sixteen;
 
                 assert_eq!(Tanh::tanh(zero), zero);
-                assert_eq!(Object::new(zero).tanh(), Object::new(Tanh::tanh(zero)));
+                assert_eq!(Object(zero).tanh(), Object(Tanh::tanh(zero)));
 
                 let tanh_one = Tanh::tanh(one);
 
@@ -545,7 +545,7 @@ macro_rules! test_hyp_traits_nonnegative {
                 let sixteenth = one / sixteen;
 
                 assert_eq!(Asinh::asinh(zero), zero);
-                assert_eq!(Object::new(zero).asinh(), Object::new(Asinh::asinh(zero)));
+                assert_eq!(Object(zero).asinh(), Object(Asinh::asinh(zero)));
 
                 let asinh_one = Asinh::asinh(one);
 
@@ -564,7 +564,7 @@ macro_rules! test_hyp_traits_nonnegative {
                 let sixteenth = one / sixteen;
 
                 assert_eq!(Acosh::acosh(one), zero);
-                assert_eq!(Object::new(one).acosh(), Object::new(Acosh::acosh(one)));
+                assert_eq!(Object(one).acosh(), Object(Acosh::acosh(one)));
 
                 let acosh_two = Acosh::acosh(two);
 
@@ -584,7 +584,7 @@ macro_rules! test_hyp_traits_nonnegative {
                 let sixteenth = one / sixteen;
 
                 assert_eq!(Atanh::atanh(zero), zero);
-                assert_eq!(Object::new(zero).atanh(), Object::new(Atanh::atanh(zero)));
+                assert_eq!(Object(zero).atanh(), Object(Atanh::atanh(zero)));
 
                 let atanh_half = Atanh::atanh(half);
 
@@ -600,8 +600,8 @@ macro_rules! test_hyp_traits_nonnegative {
 
                 assert_eq!(CheckedSinh::checked_sinh(zero), Some(zero));
                 assert_eq!(
-                    Object::new(zero).checked_sinh(),
-                    CheckedSinh::checked_sinh(zero).map(Object::new)
+                    Object(zero).checked_sinh(),
+                    CheckedSinh::checked_sinh(zero).map(Object)
                 );
                 assert!(CheckedSinh::checked_sinh(one).unwrap() > one);
                 assert_eq!(
@@ -617,8 +617,8 @@ macro_rules! test_hyp_traits_nonnegative {
 
                 assert_eq!(CheckedCosh::checked_cosh(zero), Some(one));
                 assert_eq!(
-                    Object::new(zero).checked_cosh(),
-                    CheckedCosh::checked_cosh(zero).map(Object::new)
+                    Object(zero).checked_cosh(),
+                    CheckedCosh::checked_cosh(zero).map(Object)
                 );
                 assert!(CheckedCosh::checked_cosh(one).unwrap() > one);
                 assert_eq!(
@@ -635,8 +635,8 @@ macro_rules! test_hyp_traits_nonnegative {
 
                 assert_eq!(CheckedAcosh::checked_acosh(one), Some(zero));
                 assert_eq!(
-                    Object::new(one).checked_acosh(),
-                    CheckedAcosh::checked_acosh(one).map(Object::new)
+                    Object(one).checked_acosh(),
+                    CheckedAcosh::checked_acosh(one).map(Object)
                 );
                 assert!(CheckedAcosh::checked_acosh(two).unwrap() > one);
                 assert_eq!(CheckedAcosh::checked_acosh(zero), None);
@@ -651,8 +651,8 @@ macro_rules! test_hyp_traits_nonnegative {
 
                 assert_eq!(CheckedAtanh::checked_atanh(zero), Some(zero));
                 assert_eq!(
-                    Object::new(zero).checked_atanh(),
-                    CheckedAtanh::checked_atanh(zero).map(Object::new)
+                    Object(zero).checked_atanh(),
+                    CheckedAtanh::checked_atanh(zero).map(Object)
                 );
                 assert!(CheckedAtanh::checked_atanh(half).unwrap() > zero);
                 assert_eq!(CheckedAtanh::checked_atanh(one), None);
@@ -679,7 +679,7 @@ macro_rules! test_hyp_traits_negative {
                 let sixteen = four * four;
                 let sixteenth = one / sixteen;
 
-                assert_eq!(Object::new(-one).sinh(), Object::new(Sinh::sinh(-one)));
+                assert_eq!(Object(-one).sinh(), Object(Sinh::sinh(-one)));
                 assert!(Abs::abs(Sinh::sinh(-one) + Sinh::sinh(one)) < sixteenth);
             }
 
@@ -691,7 +691,7 @@ macro_rules! test_hyp_traits_negative {
                 let sixteen = four * four;
                 let sixteenth = one / sixteen;
 
-                assert_eq!(Object::new(-one).cosh(), Object::new(Cosh::cosh(-one)));
+                assert_eq!(Object(-one).cosh(), Object(Cosh::cosh(-one)));
                 assert!(Abs::abs(Cosh::cosh(-one) - Cosh::cosh(one)) < sixteenth);
             }
 
@@ -703,7 +703,7 @@ macro_rules! test_hyp_traits_negative {
                 let sixteen = four * four;
                 let sixteenth = one / sixteen;
 
-                assert_eq!(Object::new(-one).tanh(), Object::new(Tanh::tanh(-one)));
+                assert_eq!(Object(-one).tanh(), Object(Tanh::tanh(-one)));
                 assert!(Abs::abs(Tanh::tanh(-one) + Tanh::tanh(one)) < sixteenth);
             }
 
@@ -715,7 +715,7 @@ macro_rules! test_hyp_traits_negative {
                 let sixteen = four * four;
                 let sixteenth = one / sixteen;
 
-                assert_eq!(Object::new(-one).asinh(), Object::new(Asinh::asinh(-one)));
+                assert_eq!(Object(-one).asinh(), Object(Asinh::asinh(-one)));
                 assert!(Abs::abs(Asinh::asinh(-one) + Asinh::asinh(one)) < sixteenth);
             }
 
@@ -728,7 +728,7 @@ macro_rules! test_hyp_traits_negative {
                 let sixteen = four * four;
                 let sixteenth = one / sixteen;
 
-                assert_eq!(Object::new(-half).atanh(), Object::new(Atanh::atanh(-half)));
+                assert_eq!(Object(-half).atanh(), Object(Atanh::atanh(-half)));
                 assert!(Abs::abs(Atanh::atanh(-half) + Atanh::atanh(half)) < sixteenth);
             }
 
@@ -737,8 +737,8 @@ macro_rules! test_hyp_traits_negative {
                 let one = <$ty as AssocConstOne>::ONE;
 
                 assert_eq!(
-                    Object::new(-one).checked_sinh(),
-                    CheckedSinh::checked_sinh(-one).map(Object::new)
+                    Object(-one).checked_sinh(),
+                    CheckedSinh::checked_sinh(-one).map(Object)
                 );
                 assert!(CheckedSinh::checked_sinh(-one).unwrap() < -one);
                 assert_eq!(
@@ -752,8 +752,8 @@ macro_rules! test_hyp_traits_negative {
                 let one = <$ty as AssocConstOne>::ONE;
 
                 assert_eq!(
-                    Object::new(-one).checked_cosh(),
-                    CheckedCosh::checked_cosh(-one).map(Object::new)
+                    Object(-one).checked_cosh(),
+                    CheckedCosh::checked_cosh(-one).map(Object)
                 );
                 assert!(CheckedCosh::checked_cosh(-one).unwrap() > one);
                 assert_eq!(
@@ -767,8 +767,8 @@ macro_rules! test_hyp_traits_negative {
                 let one = <$ty as AssocConstOne>::ONE;
 
                 assert_eq!(
-                    Object::new(-one).checked_acosh(),
-                    CheckedAcosh::checked_acosh(-one).map(Object::new)
+                    Object(-one).checked_acosh(),
+                    CheckedAcosh::checked_acosh(-one).map(Object)
                 );
                 assert_eq!(CheckedAcosh::checked_acosh(-one), None);
             }
@@ -780,8 +780,8 @@ macro_rules! test_hyp_traits_negative {
                 let half = one / two;
 
                 assert_eq!(
-                    Object::new(-half).checked_atanh(),
-                    CheckedAtanh::checked_atanh(-half).map(Object::new)
+                    Object(-half).checked_atanh(),
+                    CheckedAtanh::checked_atanh(-half).map(Object)
                 );
                 assert!(
                     CheckedAtanh::checked_atanh(-half).unwrap() < <$ty as AssocConstZero>::ZERO
