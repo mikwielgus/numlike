@@ -13,23 +13,6 @@ use crate::cmp::{
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct NanminOrdered<B>(pub B);
 
-impl<B> NanminOrdered<B> {
-    // TODO: Remove constructor and dissolve functions, these aren't typically
-    // provided for all-pub types.
-
-    /// Wrap the backend inside the wrapper type.
-    #[inline(always)]
-    pub fn new(backend: B) -> Self {
-        Self(backend)
-    }
-
-    /// Unwrap the backend out of the wrapper type.
-    #[inline(always)]
-    pub fn dissolve(self) -> B {
-        self.0
-    }
-}
-
 impl<B: NanfixPartialEq> PartialEq for NanminOrdered<B> {
     fn eq(&self, other: &Self) -> bool {
         self.nanfix_eq(other)
@@ -54,23 +37,6 @@ impl<B: NanminOrd> Ord for NanminOrdered<B> {
 #[derive(Clone, Copy, Debug, Default)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct NanmaxOrdered<B>(pub B);
-
-impl<B> NanmaxOrdered<B> {
-    // TODO: Remove constructor and dissolve functions, these aren't typically
-    // provided for all-pub types.
-
-    /// Wrap the backend inside the wrapper type.
-    #[inline(always)]
-    pub fn new(backend: B) -> Self {
-        Self(backend)
-    }
-
-    /// Unwrap the backend out of the wrapper type.
-    #[inline(always)]
-    pub fn dissolve(self) -> B {
-        self.0
-    }
-}
 
 impl<B: NanfixPartialEq> PartialEq for NanmaxOrdered<B> {
     fn eq(&self, other: &Self) -> bool {
