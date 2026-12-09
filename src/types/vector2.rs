@@ -7,7 +7,7 @@
 use core::ops::{Add, AddAssign, Div, DivAssign, Mul, MulAssign, Neg, Sub, SubAssign};
 
 use crate::{
-    fns::Sqrt,
+    fns::{Mag, SqrMag, Sqrt},
     ops::{CheckedAdd, CheckedDiv, CheckedNeg, CheckedSub, NegAssign},
 };
 
@@ -52,11 +52,29 @@ impl<T> Vector2<T> {
     }
 }
 
+impl<T: Add<Output = T> + Clone + Mul<Output = T>> SqrMag for Vector2<T> {
+    type Output = T;
+
+    #[inline]
+    fn sqr_mag(self) -> T {
+        Vector2::sqr_mag(self)
+    }
+}
+
 impl<T: Add<Output = T> + Clone + Mul<Output = T>> Vector2<T> {
     /// Returns the squared magnitude of the vector.
     #[inline]
     pub fn sqr_mag(self) -> T {
         self.x.clone() * self.x + self.y.clone() * self.y
+    }
+}
+
+impl<T: Add<Output = T> + Clone + Mul<Output = T> + Sqrt<Output = T>> Mag for Vector2<T> {
+    type Output = T;
+
+    #[inline]
+    fn mag(self) -> T {
+        Vector2::mag(self)
     }
 }
 
