@@ -7,6 +7,7 @@
 use core::ops::{Add, AddAssign, Div, DivAssign, Mul, MulAssign, Neg, Sub, SubAssign};
 
 use crate::{
+    convert::CastFrom,
     fns::{Mag, SqrMag, Sqrt},
     ops::{CheckedAdd, CheckedDiv, CheckedNeg, CheckedSub, NegAssign},
 };
@@ -260,6 +261,16 @@ impl<T: CheckedNeg<Output = T> + Clone> CheckedNeg for Vector2<T> {
             x: self.x.clone().checked_neg()?,
             y: self.y.checked_neg()?,
         })
+    }
+}
+
+impl<T, U: CastFrom<T>> CastFrom<Vector2<T>> for Vector2<U> {
+    #[inline]
+    fn cast_from(vector: Vector2<T>) -> Self {
+        Vector2 {
+            x: U::cast_from(vector.x),
+            y: U::cast_from(vector.y),
+        }
     }
 }
 
