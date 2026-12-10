@@ -15,42 +15,10 @@ use crate::{
 /// A two-dimensional vector, with arbitrary numeric type as field.
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
 pub struct Vector2<T> {
-    x: T,
-    y: T,
-}
-
-impl<T: Clone> Vector2<T> {
-    /// Returns the vector's X coordinate.
-    #[inline]
-    pub fn x(&self) -> T {
-        self.x.clone()
-    }
-
-    /// Returns the vector's Y coordinate.
-    #[inline]
-    pub fn y(&self) -> T {
-        self.y.clone()
-    }
-}
-
-impl<T> Vector2<T> {
-    /// Returns the vector's X coordinate as immutable reference.
-    #[inline]
-    pub fn x_ref(&self) -> &T {
-        &self.x
-    }
-
-    /// Returns the vector's Y coordinate as immutable reference.
-    #[inline]
-    pub fn y_ref(&self) -> &T {
-        &self.y
-    }
-
-    /// Create a vector from its components.
-    #[inline]
-    pub fn new(x: T, y: T) -> Self {
-        Self { x, y }
-    }
+    /// The X (horizontal) coordinate (aka. the abscissa).
+    pub x: T,
+    /// The Y (vertical) coordinate (aka. the ordinate).
+    pub y: T,
 }
 
 impl<T: Add<Output = T> + Clone + Mul<Output = T>> SqrMag for Vector2<T> {
