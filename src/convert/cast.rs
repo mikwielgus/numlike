@@ -4,6 +4,10 @@
 
 //! Lossy conversions between numeric types.
 
+/// Bundle trait for cast conversions from and into.
+pub trait Cast<T>: CastFrom<T> + CastInto<T> {}
+impl<T, U: CastFrom<T> + CastInto<T>> Cast<T> for U {}
+
 /// Convert a value from one type to this type, typically using Rust's `as`
 /// keyword casting.
 ///

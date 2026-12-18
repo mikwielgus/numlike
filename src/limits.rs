@@ -214,11 +214,11 @@ impl_simple_trait_as_inherent!(Bits; [Object, NanminOrdered, NanmaxOrdered]; {
 
 });
 
-/// Kit of all defined minimum and maximum value limits for a numeric type.
+/// Bundle trait for all defined minimum and maximum value limits for a numeric type.
 pub trait Bounds: FiniteBounds + ExtendedBounds + ExactIntegerBounds {}
 impl<T: FiniteBounds + ExtendedBounds + ExactIntegerBounds> Bounds for T {}
 
-/// Kit of the finite minimum and maximum values of a numeric type.
+/// Bundle trait for the finite minimum and maximum values of a numeric type.
 pub trait FiniteBounds: MinFinite + MaxFinite {}
 impl<T: MinFinite + MaxFinite> FiniteBounds for T {}
 
