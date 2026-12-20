@@ -232,6 +232,39 @@ impl<T: CheckedNeg<Output = T> + Clone> CheckedNeg for Vector2<T> {
     }
 }
 
+impl<T> From<[T; 2]> for Vector2<T> {
+    #[inline]
+    fn from(coords: [T; 2]) -> Self {
+        let [x, y] = coords;
+
+        Self { x, y }
+    }
+}
+
+impl<T> From<Vector2<T>> for [T; 2] {
+    #[inline]
+    fn from(vector: Vector2<T>) -> Self {
+        [vector.x, vector.y]
+    }
+}
+
+impl<T> From<(T, T)> for Vector2<T> {
+    #[inline]
+    fn from(coords: (T, T)) -> Self {
+        Self {
+            x: coords.0,
+            y: coords.1,
+        }
+    }
+}
+
+impl<T> From<Vector2<T>> for (T, T) {
+    #[inline]
+    fn from(vector: Vector2<T>) -> Self {
+        (vector.x, vector.y)
+    }
+}
+
 impl<T, U: CastFrom<T>> CastFrom<Vector2<T>> for Vector2<U> {
     #[inline]
     fn cast_from(vector: Vector2<T>) -> Self {
