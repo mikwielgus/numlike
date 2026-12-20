@@ -297,9 +297,29 @@ impl<T> From<Vector2<T>> for [T; 2] {
     }
 }
 
+impl<T: Copy> From<&[T; 2]> for Vector2<T> {
+    #[inline]
+    fn from(coords: &[T; 2]) -> Self {
+        Self {
+            x: coords[0],
+            y: coords[1],
+        }
+    }
+}
+
 impl<T> From<(T, T)> for Vector2<T> {
     #[inline]
     fn from(coords: (T, T)) -> Self {
+        Self {
+            x: coords.0,
+            y: coords.1,
+        }
+    }
+}
+
+impl<T: Copy> From<&(T, T)> for Vector2<T> {
+    #[inline]
+    fn from(coords: &(T, T)) -> Self {
         Self {
             x: coords.0,
             y: coords.1,
