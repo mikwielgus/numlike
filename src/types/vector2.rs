@@ -8,7 +8,8 @@ use core::ops::{Add, AddAssign, Div, DivAssign, Mul, MulAssign, Neg, Sub, SubAss
 
 use crate::{
     convert::CastFrom,
-    fns::{Mag, SqrMag, Sqrt},
+    elem::{AssocConstOne, AssocConstZero, FnOne, FnZero},
+    fns::{IsOne, IsZero, Mag, SqrMag, Sqrt},
     ops::{CheckedAdd, CheckedDiv, CheckedNeg, CheckedSub, NegAssign},
 };
 
@@ -19,6 +20,54 @@ pub struct Vector2<T> {
     pub x: T,
     /// The Y (vertical) coordinate (aka. the ordinate).
     pub y: T,
+}
+
+impl<T: AssocConstZero<Value = T>> AssocConstZero for Vector2<T> {
+    type Value = Self;
+
+    const ZERO: Self::Value = Self {
+        x: <T as AssocConstZero>::ZERO,
+        y: <T as AssocConstZero>::ZERO,
+    };
+}
+
+impl<T: FnZero> FnZero for Vector2<T> {
+    fn zero() -> Self {
+        Self {
+            x: T::zero(),
+            y: T::zero(),
+        }
+    }
+}
+
+impl<T: IsZero> IsZero for Vector2<T> {
+    fn is_zero(self) -> bool {
+        self.x.is_zero() && self.y.is_zero()
+    }
+}
+
+impl<T: AssocConstOne<Value = T>> AssocConstOne for Vector2<T> {
+    type Value = Self;
+
+    const ONE: Self::Value = Self {
+        x: <T as AssocConstOne>::ONE,
+        y: <T as AssocConstOne>::ONE,
+    };
+}
+
+impl<T: FnOne> FnOne for Vector2<T> {
+    fn one() -> Self {
+        Self {
+            x: T::one(),
+            y: T::one(),
+        }
+    }
+}
+
+impl<T: IsOne> IsOne for Vector2<T> {
+    fn is_one(self) -> bool {
+        self.x.is_one() && self.y.is_one()
+    }
 }
 
 impl<T: Add<Output = T> + Clone + Mul<Output = T>> SqrMag for Vector2<T> {
