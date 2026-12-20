@@ -297,12 +297,12 @@ impl<T> From<Vector2<T>> for [T; 2] {
     }
 }
 
-impl<T: Copy> From<&[T; 2]> for Vector2<T> {
+impl<T: Clone> From<&[T; 2]> for Vector2<T> {
     #[inline]
     fn from(coords: &[T; 2]) -> Self {
         Self {
-            x: coords[0],
-            y: coords[1],
+            x: coords[0].clone(),
+            y: coords[1].clone(),
         }
     }
 }
@@ -317,12 +317,12 @@ impl<T> From<(T, T)> for Vector2<T> {
     }
 }
 
-impl<T: Copy> From<&(T, T)> for Vector2<T> {
+impl<T: Clone> From<&(T, T)> for Vector2<T> {
     #[inline]
     fn from(coords: &(T, T)) -> Self {
         Self {
-            x: coords.0,
-            y: coords.1,
+            x: coords.0.clone(),
+            y: coords.1.clone(),
         }
     }
 }
