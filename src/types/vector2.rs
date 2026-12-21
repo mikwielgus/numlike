@@ -14,7 +14,7 @@ use crate::{
 };
 
 /// A two-dimensional vector, with arbitrary numeric type as field.
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, PartialOrd, Ord)]
 pub struct Vector2<T> {
     /// The X (horizontal) coordinate (aka. the abscissa).
     pub x: T,
